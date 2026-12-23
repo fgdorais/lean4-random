@@ -1,10 +1,9 @@
-name = "batteries-cell-test"
-defaultTargets = ["BatteriesCell"]
+name = "«lean4-random»"
+defaultTargets = ["Random", "RandomTest"]
+testDriver = "RandomTest"
 
 [[lean_lib]]
-name = "BatteriesCell"
+name = "Random"
 
-[[require]]
-name = "batteries"
-git = "https://github.com/leanprover-community/batteries"
-rev = "main"
+[[lean_lib]]
+name = "RandomTest"
