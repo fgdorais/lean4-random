@@ -136,7 +136,7 @@ instance (cfg) : Std.Stream (State cfg) (BitVec cfg.wordSize) where
   next? s := s.next
 
 /-- 32 bit Mersenne Twister (MT19937) configuration. -/
-@[expose] def mt19937 : Config where
+@[expose, reducible] def mt19937 : Config where
   wordSize := 32
   stateSize := 624
   shiftSize := 397
@@ -148,7 +148,7 @@ instance (cfg) : Std.Stream (State cfg) (BitVec cfg.wordSize) where
   initSeed := 4357
 
 /-- 64 bit Mersenne Twister (MT19937-64) configuration. -/
-@[expose] def mt19937_64 : Config where
+@[expose, reducible] def mt19937_64 : Config where
   wordSize := 64
   stateSize := 312
   shiftSize := 156

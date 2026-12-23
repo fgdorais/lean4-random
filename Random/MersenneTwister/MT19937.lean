@@ -6,6 +6,7 @@ Authors: François G. Dorais
 module
 
 public import Random.MersenneTwister
+import all Random.MersenneTwister
 
 public section
 
@@ -16,6 +17,9 @@ Implementations of the standard 32-bit MT19937 and 64-bit MT19937-64 Mersenne Tw
 `Random.MersenneTwister` with the configurations `mt19937` and `mt19937_64`, but are much faster
 since they avoid `BitVec` arithmetic. Both `Std.Stream` interfaces are provided, as well as
 conversions to and from the generic states.
+
+The agreement with the generic implementation is proved: `toState` commutes with `init`, `twist`,
+`update` and `next`, and the outputs of `next` agree after `toBitVec`.
 
 Sample usage:
 ```
@@ -85,6 +89,87 @@ def toState (s : MT19937) : State mt19937 := ⟨s.data.map UInt32.toBitVec, s.in
 /-- Convert from a generic `mt19937` state. -/
 def ofState (s : State mt19937) : MT19937 := ⟨s.data.map UInt32.ofBitVec, s.index⟩
 
+/-! ### Agreement with the generic implementation -/
+
+private theorem uMask_eq : mt19937.uMask = 0x80000000#32 := rfl
+private theorem lMask_eq : mt19937.lMask = 0x7fffffff#32 := rfl
+
+private theorem and_one_eq_zero (y : UInt32) : (y &&& 1 = 0) ↔ y.toBitVec[0] = false := by
+  rw [← UInt32.toBitVec_inj]
+  simp only [UInt32.toBitVec_and]
+  constructor
+  · intro h; have := congrArg (·[0]) h; simpa using this
+  · intro h; ext j hj
+    simp
+    rintro hy rfl; simp_all
+
+private theorem twist_word (a b c : UInt32) :
+    (c ^^^ (a &&& 0x80000000 ||| b &&& 0x7fffffff) >>> 1 ^^^
+      (if (a &&& 0x80000000 ||| b &&& 0x7fffffff) &&& 1 == 0 then 0 else 0x9908b0df)).toBitVec =
+    c.toBitVec ^^^
+      (let y := a.toBitVec &&& 0x80000000#32 ||| b.toBitVec &&& 0x7fffffff#32
+       bif y[0] then y >>> 1 ^^^ 0x9908b0df#32 else y >>> 1) := by
+  generalize hy : a &&& 0x80000000 ||| b &&& 0x7fffffff = y
+  have : a.toBitVec &&& 0x80000000#32 ||| b.toBitVec &&& 0x7fffffff#32 = y.toBitVec := by
+    rw [← hy]; simp
+  simp only [this]
+  by_cases h : y.toBitVec[0] <;> simp [h, and_one_eq_zero, BitVec.xor_assoc]
+
+theorem toState_twist (s : MT19937) : s.twist.toState = s.toState.twist := by
+  cases s with | mk data i =>
+  have hm (j : Fin 624) : (data.map UInt32.toBitVec)[j] = data[j].toBitVec :=
+    Vector.getElem_map _ j.isLt
+  simp only [twist, toState, State.twist, uMask_eq, lMask_eq]
+  simp only [mt19937]
+  simp only [Vector.map_set, hm]
+  rw [twist_word]
+  rfl
+
+private theorem temper_eq (x : UInt32) :
+    (temper x).toBitVec = State.next.temper (cfg := mt19937) x.toBitVec := by
+  simp only [temper, State.next.temper, mt19937]
+  have (y : BitVec 32) : y &&& 4294967295#32 = y := by
+    rw [show (4294967295#32) = BitVec.allOnes 32 from rfl, BitVec.and_allOnes]
+  simp [this]
+
+theorem toBitVec_next_fst (s : MT19937) : s.next.1.toBitVec = s.toState.next.1 := by
+  simp only [next, State.next, ← toState_twist, temper_eq]
+  cases s with | mk data i =>
+  simp [toState]
+
+theorem toState_next_snd (s : MT19937) : s.next.2.toState = s.toState.next.2 := by
+  simp only [next, State.next, toState_twist]
+
+private theorem toState_init_loop (w : UInt32) (v : Array UInt32) (h : v.size ≤ 624) :
+    (init.loop w v h).map UInt32.toBitVec =
+      Config.init.loop mt19937 w.toBitVec (v.map UInt32.toBitVec) (by simpa using h) := by
+  fun_induction init.loop w v h with
+  | case1 w v h heq =>
+    rw [Config.init.loop.eq_def]
+    simp [heq]
+  | case2 w v h hne v' w' ih =>
+    rw [Config.init.loop.eq_def]
+    rw [ih]
+    simp [hne, w', v']
+    congr 2
+    rw [UInt32.toBitVec_ofNat', BitVec.ofNat_add]
+
+theorem toState_init (seed : UInt32) : (init seed).toState = mt19937.init seed.toBitVec := by
+  simp only [init, toState, Config.init, toState_init_loop]
+  simp [Array.mkEmpty]
+
+theorem toState_update (s : MT19937) (n : Nat) : (s.update n).toState = s.toState.update n := by
+  induction n generalizing s with
+  | zero => rfl
+  | succ n ih => simp only [update, State.update, ih, toState_twist]
+
+@[simp] theorem toState_ofState (s : State mt19937) : (ofState s).toState = s := by
+  cases s; simp [toState, ofState, Vector.map_map, Function.comp_def]
+
+@[simp] theorem ofState_toState (s : MT19937) : ofState s.toState = s := by
+  cases s; simp [toState, ofState, Vector.map_map, Function.comp_def]
+
+
 end MT19937
 
 /-- State of the standard 64-bit Mersenne Twister (MT19937-64) on `UInt64` words. -/
@@ -141,5 +226,85 @@ def toState (s : MT19937_64) : State mt19937_64 := ⟨s.data.map UInt64.toBitVec
 
 /-- Convert from a generic `mt19937_64` state. -/
 def ofState (s : State mt19937_64) : MT19937_64 := ⟨s.data.map UInt64.ofBitVec, s.index⟩
+
+/-! ### Agreement with the generic implementation -/
+
+private theorem uMask_eq : mt19937_64.uMask = 0xffffffff80000000#64 := rfl
+private theorem lMask_eq : mt19937_64.lMask = 0x7fffffff#64 := rfl
+
+private theorem and_one_eq_zero (y : UInt64) : (y &&& 1 = 0) ↔ y.toBitVec[0] = false := by
+  rw [← UInt64.toBitVec_inj]
+  simp only [UInt64.toBitVec_and]
+  constructor
+  · intro h; have := congrArg (·[0]) h; simpa using this
+  · intro h; ext j hj
+    simp
+    rintro hy rfl; simp_all
+
+private theorem twist_word (a b c : UInt64) :
+    (c ^^^ (a &&& 0xffffffff80000000 ||| b &&& 0x7fffffff) >>> 1 ^^^
+      (if (a &&& 0xffffffff80000000 ||| b &&& 0x7fffffff) &&& 1 == 0 then 0
+        else 0xb5026f5aa96619e9)).toBitVec =
+    c.toBitVec ^^^
+      (let y := a.toBitVec &&& 0xffffffff80000000#64 ||| b.toBitVec &&& 0x7fffffff#64
+       bif y[0] then y >>> 1 ^^^ 0xb5026f5aa96619e9#64 else y >>> 1) := by
+  generalize hy : a &&& 0xffffffff80000000 ||| b &&& 0x7fffffff = y
+  have : a.toBitVec &&& 0xffffffff80000000#64 ||| b.toBitVec &&& 0x7fffffff#64 = y.toBitVec := by
+    rw [← hy]; simp
+  simp only [this]
+  by_cases h : y.toBitVec[0] <;> simp [h, and_one_eq_zero, BitVec.xor_assoc]
+
+theorem toState_twist (s : MT19937_64) : s.twist.toState = s.toState.twist := by
+  cases s with | mk data i =>
+  have hm (j : Fin 312) : (data.map UInt64.toBitVec)[j] = data[j].toBitVec :=
+    Vector.getElem_map _ j.isLt
+  simp only [twist, toState, State.twist, uMask_eq, lMask_eq]
+  simp only [mt19937_64]
+  simp only [Vector.map_set, hm]
+  rw [twist_word]
+  rfl
+
+private theorem temper_eq (x : UInt64) :
+    (temper x).toBitVec = State.next.temper (cfg := mt19937_64) x.toBitVec := by
+  simp only [temper, State.next.temper, mt19937_64]
+  simp
+
+theorem toBitVec_next_fst (s : MT19937_64) : s.next.1.toBitVec = s.toState.next.1 := by
+  simp only [next, State.next, ← toState_twist, temper_eq]
+  cases s with | mk data i =>
+  simp [toState]
+
+theorem toState_next_snd (s : MT19937_64) : s.next.2.toState = s.toState.next.2 := by
+  simp only [next, State.next, toState_twist]
+
+private theorem toState_init_loop (w : UInt64) (v : Array UInt64) (h : v.size ≤ 312) :
+    (init.loop w v h).map UInt64.toBitVec =
+      Config.init.loop mt19937_64 w.toBitVec (v.map UInt64.toBitVec) (by simpa using h) := by
+  fun_induction init.loop w v h with
+  | case1 w v h heq =>
+    rw [Config.init.loop.eq_def]
+    simp [heq]
+  | case2 w v h hne v' w' ih =>
+    rw [Config.init.loop.eq_def]
+    rw [ih]
+    simp [hne, w', v']
+    congr 2
+    rw [UInt64.toBitVec_ofNat', BitVec.ofNat_add]
+
+theorem toState_init (seed : UInt64) : (init seed).toState = mt19937_64.init seed.toBitVec := by
+  simp only [init, toState, Config.init, toState_init_loop]
+  simp [Array.mkEmpty]
+
+theorem toState_update (s : MT19937_64) (n : Nat) : (s.update n).toState = s.toState.update n := by
+  induction n generalizing s with
+  | zero => rfl
+  | succ n ih => simp only [update, State.update, ih, toState_twist]
+
+@[simp] theorem toState_ofState (s : State mt19937_64) : (ofState s).toState = s := by
+  cases s; simp [toState, ofState, Vector.map_map, Function.comp_def]
+
+@[simp] theorem ofState_toState (s : MT19937_64) : ofState s.toState = s := by
+  cases s; simp [toState, ofState, Vector.map_map, Function.comp_def]
+
 
 end MT19937_64
