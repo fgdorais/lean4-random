@@ -2,22 +2,25 @@
  "schema": 1,
  "repo": "fgdorais/lean4-random",
  "branch": "main",
- "sha": "12bed27f77671e1eafd1fe2b8f679b39ad367cd2",
- "run": "https://github.com/fgdorais/lean4-random/actions/runs/51522197469",
- "time": "2026-12-24T05:58:44+00:00",
+ "sha": "9eab878ce9cb426609738d6bb498ee4b1b6f958e",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51609602824",
+ "time": "2026-12-24T14:58:35+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [],
  "modules": [
   "Random",
   "Random.MersenneTwister",
   "Random.MersenneTwister.MT19937",
+  "Random.Philox",
+  "Random.Philox.Philox4",
   "RandomTest",
   "RandomTest.MT19937",
-  "RandomTest.MersenneTwister"
+  "RandomTest.MersenneTwister",
+  "RandomTest.Philox"
  ],
  "declarations": {
-  "count": 222,
-  "sha256": "4019f047a749728ec682c9fc21bd387f2028ac21a574553673b58822998e8477",
+  "count": 427,
+  "sha256": "29f64a7e1211447893c27a9bf3e3d015cbc217d3339651498d7211445137e57a",
   "file": "main.decls.txt"
  }
 }

@@ -136,4 +136,151 @@ Random.MersenneTwister.State.update	11357023877847563620
 Random.MersenneTwister.instStreamStateBitVecWordSize
 Random.MersenneTwister.mt19937
 Random.MersenneTwister.mt19937_64
+Random.Philox.Config
+Random.Philox.Config.Block
+Random.Philox.Config.Key
+Random.Philox.Config.casesOn
+Random.Philox.Config.ctorIdx
+Random.Philox.Config.defaultSeed
+Random.Philox.Config.incr
+Random.Philox.Config.incr.loop
+Random.Philox.Config.incr.loop.eq_def	12602379442241234957
+Random.Philox.Config.init
+Random.Philox.Config.keyCount
+Random.Philox.Config.lastIndex
+Random.Philox.Config.mk
+Random.Philox.Config.mk.inj	11318883864951114317
+Random.Philox.Config.mk.injEq	12247804180680120791
+Random.Philox.Config.mk.noConfusion
+Random.Philox.Config.mk.sizeOf_spec	4274574112524300061
+Random.Philox.Config.multipliers
+Random.Philox.Config.noConfusion
+Random.Philox.Config.noConfusionType
+Random.Philox.Config.ofKey
+Random.Philox.Config.philox
+Random.Philox.Config.philox.loop
+Random.Philox.Config.rec
+Random.Philox.Config.recOn
+Random.Philox.Config.round
+Random.Philox.Config.roundConsts
+Random.Philox.Config.roundCount
+Random.Philox.Config.wordCount
+Random.Philox.Config.wordCount_eq	16799616130849222579
+Random.Philox.Config.wordCount_eq_two_mul	9073869512131402471
+Random.Philox.Config.wordSize
+Random.Philox.Config.zero_lt_keyCount	7628171619863321302
+Random.Philox.Philox4x32
+Random.Philox.Philox4x32.casesOn
+Random.Philox.Philox4x32.ctorIdx
+Random.Philox.Philox4x32.generate	6214210286998708871
+Random.Philox.Philox4x32.get	7367066520518592266
+Random.Philox.Philox4x32.incr	6214210286998708871
+Random.Philox.Philox4x32.index
+Random.Philox.Philox4x32.init	11602552759012635148
+Random.Philox.Philox4x32.instStreamUInt32
+Random.Philox.Philox4x32.k0
+Random.Philox.Philox4x32.k1
+Random.Philox.Philox4x32.map_philox	12793884891252465883
+Random.Philox.Philox4x32.mk
+Random.Philox.Philox4x32.mk.inj	4497757481988526401
+Random.Philox.Philox4x32.mk.injEq	15162874665166701041
+Random.Philox.Philox4x32.mk.noConfusion
+Random.Philox.Philox4x32.mk.sizeOf_spec	4409112053457910595
+Random.Philox.Philox4x32.next	9544377049656854534
+Random.Philox.Philox4x32.noConfusion
+Random.Philox.Philox4x32.noConfusionType
+Random.Philox.Philox4x32.ofKey	7510983432312450541
+Random.Philox.Philox4x32.ofState	3734354666764450660
+Random.Philox.Philox4x32.ofState_toState	6628744697425428318
+Random.Philox.Philox4x32.philox	5065375042765908537
+Random.Philox.Philox4x32.rec
+Random.Philox.Philox4x32.recOn
+Random.Philox.Philox4x32.toBitVec_next_fst	7921392221120583851
+Random.Philox.Philox4x32.toState	11100985199931976195
+Random.Philox.Philox4x32.toState_generate	10976965216022061036
+Random.Philox.Philox4x32.toState_incr	11395786249594990939
+Random.Philox.Philox4x32.toState_init	18227043086095719690
+Random.Philox.Philox4x32.toState_next	10777833976667982774
+Random.Philox.Philox4x32.toState_next_snd	15823880453605004342
+Random.Philox.Philox4x32.toState_ofKey	4756259253885137196
+Random.Philox.Philox4x32.toState_ofState	4219823313595224381
+Random.Philox.Philox4x32.toState_update	15362912733115204164
+Random.Philox.Philox4x32.update	16100067959163086952
+Random.Philox.Philox4x32.x0
+Random.Philox.Philox4x32.x1
+Random.Philox.Philox4x32.x2
+Random.Philox.Philox4x32.x3
+Random.Philox.Philox4x32.y0
+Random.Philox.Philox4x32.y1
+Random.Philox.Philox4x32.y2
+Random.Philox.Philox4x32.y3
+Random.Philox.Philox4x64
+Random.Philox.Philox4x64.casesOn
+Random.Philox.Philox4x64.ctorIdx
+Random.Philox.Philox4x64.generate	9084118145419335732
+Random.Philox.Philox4x64.get	2468879137941161127
+Random.Philox.Philox4x64.incr	9084118145419335732
+Random.Philox.Philox4x64.index
+Random.Philox.Philox4x64.init	11913441701284225268
+Random.Philox.Philox4x64.instStreamUInt64
+Random.Philox.Philox4x64.k0
+Random.Philox.Philox4x64.k1
+Random.Philox.Philox4x64.map_philox	4780753274279638457
+Random.Philox.Philox4x64.mk
+Random.Philox.Philox4x64.mk.inj	7024345759338495938
+Random.Philox.Philox4x64.mk.injEq	16151775006711758982
+Random.Philox.Philox4x64.mk.noConfusion
+Random.Philox.Philox4x64.mk.sizeOf_spec	1156726402221534364
+Random.Philox.Philox4x64.next	14422104852094259085
+Random.Philox.Philox4x64.noConfusion
+Random.Philox.Philox4x64.noConfusionType
+Random.Philox.Philox4x64.ofKey	1149327611223343575
+Random.Philox.Philox4x64.ofState	17318245694839205295
+Random.Philox.Philox4x64.ofState_toState	13796057210330884239
+Random.Philox.Philox4x64.philox	10239465406713017072
+Random.Philox.Philox4x64.rec
+Random.Philox.Philox4x64.recOn
+Random.Philox.Philox4x64.toBitVec_next_fst	3107534057100429737
+Random.Philox.Philox4x64.toState	17552161316666054150
+Random.Philox.Philox4x64.toState_generate	5727956530304081327
+Random.Philox.Philox4x64.toState_incr	8650805304353447603
+Random.Philox.Philox4x64.toState_init	17917197757136258928
+Random.Philox.Philox4x64.toState_next	12432405305161556795
+Random.Philox.Philox4x64.toState_next_snd	16691263261354228945
+Random.Philox.Philox4x64.toState_ofKey	10038537934379817434
+Random.Philox.Philox4x64.toState_ofState	7572479717103795900
+Random.Philox.Philox4x64.toState_update	9607159932068866404
+Random.Philox.Philox4x64.update	4968136288175200440
+Random.Philox.Philox4x64.x0
+Random.Philox.Philox4x64.x1
+Random.Philox.Philox4x64.x2
+Random.Philox.Philox4x64.x3
+Random.Philox.Philox4x64.y0
+Random.Philox.Philox4x64.y1
+Random.Philox.Philox4x64.y2
+Random.Philox.Philox4x64.y3
+Random.Philox.State
+Random.Philox.State.casesOn
+Random.Philox.State.counter
+Random.Philox.State.ctorIdx
+Random.Philox.State.index
+Random.Philox.State.key
+Random.Philox.State.mk
+Random.Philox.State.mk.inj	4545794005582412409
+Random.Philox.State.mk.injEq	10788978542698667113
+Random.Philox.State.mk.noConfusion
+Random.Philox.State.mk.sizeOf_spec	14586106427210710543
+Random.Philox.State.next
+Random.Philox.State.noConfusion
+Random.Philox.State.noConfusionType
+Random.Philox.State.output
+Random.Philox.State.rec
+Random.Philox.State.recOn
+Random.Philox.State.update
+Random.Philox.instStreamStateBitVecWordSize
+Random.Philox.mulHi
+Random.Philox.philox2x32
+Random.Philox.philox2x64
+Random.Philox.philox4x32
+Random.Philox.philox4x64
 Vector.uget.congr_simp	17931240956082132122
