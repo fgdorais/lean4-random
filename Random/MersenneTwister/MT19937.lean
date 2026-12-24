@@ -566,6 +566,18 @@ theorem fill_succ (s : MT19937) (n : Nat) (out : Array UInt32) :
     s.fill (n + 1) out = s.next.2.fill n (out.push s.next.1) :=
   fold_succ ..
 
+instance : Engine MT19937 UInt32 where
+  next := next
+  toNat := UInt32.toNat
+  min := 0
+  max := -1
+
+/-- `toState` as a map of engines. -/
+@[expose] def toStateHom : Engine.Hom MT19937 (State mt19937) where
+  state := toState
+  output := UInt32.toBitVec
+  next_state s := Prod.ext (toBitVec_next_fst s).symm (toState_next_snd s).symm
+
 end MT19937
 
 /-- State of the standard 64-bit Mersenne Twister (MT19937-64) on `UInt64` words. -/
@@ -1072,5 +1084,17 @@ theorem fold_succ (s : MT19937_64) (n : Nat) (init : β) (f : β → UInt64 → 
 theorem fill_succ (s : MT19937_64) (n : Nat) (out : Array UInt64) :
     s.fill (n + 1) out = s.next.2.fill n (out.push s.next.1) :=
   fold_succ ..
+
+instance : Engine MT19937_64 UInt64 where
+  next := next
+  toNat := UInt64.toNat
+  min := 0
+  max := -1
+
+/-- `toState` as a map of engines. -/
+@[expose] def toStateHom : Engine.Hom MT19937_64 (State mt19937_64) where
+  state := toState
+  output := UInt64.toBitVec
+  next_state s := Prod.ext (toBitVec_next_fst s).symm (toState_next_snd s).symm
 
 end MT19937_64
