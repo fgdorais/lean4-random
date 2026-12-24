@@ -2,22 +2,25 @@
  "schema": 1,
  "repo": "fgdorais/lean4-random",
  "branch": "nightly-testing",
- "sha": "94e89e458291d818a6724bb9a2c40630d110cefc",
- "run": "https://github.com/fgdorais/lean4-random/actions/runs/51522321240",
- "time": "2026-12-24T05:59:52+00:00",
+ "sha": "c0339fe3c5e0980a3f96f19e2a9c721b014f2870",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51609740399",
+ "time": "2026-12-24T14:59:20+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-22",
  "packages": [],
  "modules": [
   "Random",
   "Random.MersenneTwister",
   "Random.MersenneTwister.MT19937",
+  "Random.Philox",
+  "Random.Philox.Philox4",
   "RandomTest",
   "RandomTest.MT19937",
-  "RandomTest.MersenneTwister"
+  "RandomTest.MersenneTwister",
+  "RandomTest.Philox"
  ],
  "declarations": {
-  "count": 222,
-  "sha256": "4019f047a749728ec682c9fc21bd387f2028ac21a574553673b58822998e8477",
+  "count": 427,
+  "sha256": "29f64a7e1211447893c27a9bf3e3d015cbc217d3339651498d7211445137e57a",
   "file": "nightly-testing.decls.txt"
  }
 }
