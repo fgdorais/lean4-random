@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/lean4-random",
  "branch": "main",
- "sha": "beaca64250708522a2fefd2388c525ac4af7c464",
- "run": "https://github.com/fgdorais/lean4-random/actions/runs/51678934559",
- "time": "2026-12-24T22:34:00+00:00",
+ "sha": "165471b5429e28261ee038b4fbb709ae8a1bbe25",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51684132391",
+ "time": "2026-12-24T23:13:16+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [
   {
@@ -21,25 +21,32 @@
   "Random.DiscardBlock.Ranlux",
   "Random.Engine",
   "Random.IndependentBits",
+  "Random.Java",
   "Random.LinearCongruential",
   "Random.LinearCongruential.MinStd",
   "Random.MersenneTwister",
+  "Random.MersenneTwister.InitByArray",
   "Random.MersenneTwister.MT19937",
   "Random.Philox",
   "Random.Philox.Philox4",
+  "Random.Python",
+  "Random.R",
   "Random.ShuffleOrder",
   "Random.ShuffleOrder.KnuthB",
   "Random.SubtractWithCarry",
   "Random.SubtractWithCarry.RanluxBase",
   "RandomTest",
   "RandomTest.Engines",
+  "RandomTest.Java",
   "RandomTest.MT19937",
   "RandomTest.MersenneTwister",
-  "RandomTest.Philox"
+  "RandomTest.Philox",
+  "RandomTest.Python",
+  "RandomTest.R"
  ],
  "declarations": {
-  "count": 968,
-  "sha256": "52879b2a71c28566243ad0ecf2764ee2d023d09b40ddfdbb9d4b99a2823729f7",
+  "count": 1119,
+  "sha256": "0a0791299a60d55b5dd14ce6495ac97b62c036f7344a052e80604986ca3884c4",
   "file": "main.decls.txt"
  }
 }
