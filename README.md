@@ -53,8 +53,9 @@ requirement is the half-cell [lean4-scalar-arrays](https://github.com/fgdorais/l
 
 The random numbers of other languages are reproduced exactly: from the same seed, these give the
 same values as the original functions, in the same order. Python's `gauss`, `normalvariate` and
-`expovariate` and R's `rnorm` call the C library's `log`, `exp`, `sin` or `cos`, as the originals
-do, so they agree when both run on the same platform.
+`expovariate`, R's `rnorm` and the normal and exponential samplers of Rust's `rand_distr` call the
+C library's `log`, `exp`, `sin` or `cos`, as the originals do, so they agree when both run on the
+same platform.
 
 - `Random.Java`: Java's `java.util.Random`, a 48-bit linear congruential generator, with `nextInt`,
   `nextLong`, their bounded versions, `nextBoolean`, `nextFloat`, `nextDouble`, `nextGaussian`
@@ -64,6 +65,15 @@ do, so they agree when both run on the same platform.
   integer, `random`, `getrandbits`, `randrange`, `randint`, `choice`, `choices`, `shuffle`,
   `sample`, `uniform`, `gauss`, `normalvariate`, `expovariate` and `randbytes`, which give the same
   values as CPython.
+- `Random.Rust`: Rust's `rand` crates. The generators `StdRng` (ChaCha12) and the other ChaCha
+  generators of `rand_chacha` and `chacha20` (with `wordPos`, `setWordPos` and `setStream`),
+  `SmallRng` (Xoshiro256++) and `Xoshiro128PlusPlus`, and `Pcg32`, `Pcg64`, `Pcg64Mcg` and
+  `Pcg64Dxsm` of `rand_pcg` (with `advance`), each with `fromSeed` and `seedFromU64`; the `RngExt`
+  methods `random` (integers, `bool`, `f64`, `f32`, `Open01`, `OpenClosed01`), `randomRange` (for
+  integers of any width, `usize` and floats), `randomBool`, `randomRatio` and `fill`; the slice
+  methods `shuffle`, `partialShuffle`, `choose`, `sample`, `chooseWeighted`, and `index::sample` and
+  `WeightedIndex`; and `StandardNormal`, `Normal`, `Exp1` and `Exp` of `rand_distr`. These give the
+  same values as `rand` 0.10, one value at a time.
 - `Random.R`: R's default random numbers (`"Mersenne-Twister"`, `"Inversion"` and `"Rejection"`)
   on top of `MT19937`: `set.seed`, `runif`, `rnorm`, `sample` and `qnorm`, which give the same
   values as R.
@@ -88,6 +98,10 @@ open Random.DiscardBlock Random.ShuffleOrder
 
 #eval (Ranlux24.init.update 9999).next.1 -- 9901578
 #eval (KnuthB.init.update 9999).next.1 -- 1112339016
+
+open Random.Rust
+
+#eval (StdRng.seedFromU64 42).nextU32.1 -- 572990626
 ```
 
 The Mersenne Twister code comes from `Batteries.Data.Random.MersenneTwister`, where it lived in

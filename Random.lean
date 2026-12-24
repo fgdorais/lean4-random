@@ -14,6 +14,13 @@ public import Random.Philox
 public import Random.Philox.Philox4
 public import Random.Python
 public import Random.R
+public import Random.Rust.ChaCha
+public import Random.Rust.Distr
+public import Random.Rust.Pcg
+public import Random.Rust.Rng
+public import Random.Rust.RngExt
+public import Random.Rust.Xoshiro
+public import Random.Rust.Ziggurat
 public import Random.ShuffleOrder
 public import Random.ShuffleOrder.KnuthB
 public import Random.SubtractWithCarry
