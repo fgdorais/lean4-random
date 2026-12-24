@@ -17,6 +17,16 @@ together with Batteries and the other cells, but it doesn't require Batteries.
   conversions to and from their states. Besides `next`, they have `fold` and `fill`, which
   generate many words at once by twisting whole blocks in one loop. All of this is proved to agree
   with the generic implementation.
+- `Random.Philox`: a generic implementation of the counter-based Philox generators of Salmon,
+  Moraes, Dror and Shaw, with the Philox4x32-10, Philox4x64-10, Philox2x32-10 and Philox2x64-10
+  configurations and a `Std.Stream` interface. The bijection `Config.philox` computes any block of
+  output directly from a key and a counter. The engine follows `std::philox_engine` from C++26,
+  so outputs agree with `std::philox4x32` and `std::philox4x64`, and the bijections agree with
+  the Random123 library.
+- `Random.Philox.Philox4`: fast implementations of Philox4x32-10 and Philox4x64-10 on `UInt32` and
+  `UInt64` words (`Philox4x32` and `Philox4x64`), with the same outputs as the generic ones and
+  conversions to and from their states. All of this is proved to agree with the generic
+  implementation.
 
 ```lean
 import Random
@@ -25,10 +35,15 @@ open Random.MersenneTwister
 
 #eval (mt19937.init 5489).next.1 -- 3499211612
 #eval (MT19937.init 5489).next.1 -- 3499211612
+
+open Random.Philox
+
+#eval Philox4x32.init.next.1 -- 3587538684
+#eval Philox4x32.philox #v[0, 0] #v[0, 0, 0, 0] -- #v[1713891541, 3781805453, 3159862348, 2600524760]
 ```
 
-This code comes from `Batteries.Data.Random.MersenneTwister`, where it lived in the
-`Batteries.Random.MersenneTwister` namespace.
+The Mersenne Twister code comes from `Batteries.Data.Random.MersenneTwister`, where it lived in
+the `Batteries.Random.MersenneTwister` namespace.
 
 ## Usage
 
