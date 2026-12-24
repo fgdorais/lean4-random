@@ -45,3 +45,28 @@ private def take [Std.Stream σ α] (s : σ) : Nat → List α × σ
   let s := (mt19937_64.init 7).update 400
   (MT19937_64.ofState s).toState.data == s.data &&
     ((MT19937_64.ofState s).next.1).toBitVec == s.next.1
+
+/-! Bulk generation with `fill` agrees with `next`, including across block boundaries and from a
+state in the middle of a block. -/
+
+#guard
+  let (xs, s) := (MT19937.init 42).fill 2000
+  let (ys, t) := take (MT19937.init 42) 2000
+  xs.toList == ys && s.data == t.data && s.index == t.index
+
+#guard
+  let s₀ := (MT19937.init 42).update 100
+  let (xs, s) := s₀.fill 1500 #[7]
+  let (ys, t) := take s₀ 1500
+  xs.toList == 7 :: ys && s.data == t.data && s.index == t.index
+
+#guard
+  let (xs, s) := (MT19937_64.init 42).fill 1000
+  let (ys, t) := take (MT19937_64.init 42) 1000
+  xs.toList == ys && s.data == t.data && s.index == t.index
+
+#guard
+  let s₀ := (MT19937_64.init 42).update 50
+  let (xs, s) := s₀.fill 800 #[7]
+  let (ys, t) := take s₀ 800
+  xs.toList == 7 :: ys && s.data == t.data && s.index == t.index
