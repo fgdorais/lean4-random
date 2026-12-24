@@ -5,6 +5,8 @@ Authors: François G. Dorais
 -/
 module
 
+public import Random.Engine
+
 public section
 
 /-! # Philox
@@ -176,6 +178,12 @@ end Config
 
 instance (cfg) : Std.Stream (State cfg) (BitVec cfg.wordSize) where
   next? s := s.next
+
+instance (cfg) : Engine (State cfg) (BitVec cfg.wordSize) where
+  next := State.next
+  toNat := BitVec.toNat
+  min := 0
+  max := .allOnes cfg.wordSize
 
 /-- Philox4x32-10 configuration, as for C++ `std::philox4x32`. -/
 @[expose, reducible] def philox4x32 : Config where

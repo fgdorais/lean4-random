@@ -5,6 +5,8 @@ Authors: François G. Dorais
 -/
 module
 
+public import Random.Engine
+
 public section
 
 /-! # Mersenne Twister
@@ -134,6 +136,12 @@ where
 
 instance (cfg) : Std.Stream (State cfg) (BitVec cfg.wordSize) where
   next? s := s.next
+
+instance (cfg) : Engine (State cfg) (BitVec cfg.wordSize) where
+  next := State.next
+  toNat := BitVec.toNat
+  min := 0
+  max := .allOnes cfg.wordSize
 
 /-- 32 bit Mersenne Twister (MT19937) configuration. -/
 @[expose, reducible] def mt19937 : Config where

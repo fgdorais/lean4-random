@@ -29,6 +29,24 @@ requirement is the half-cell [lean4-scalar-arrays](https://github.com/fgdorais/l
   `UInt64` words (`Philox4x32` and `Philox4x64`), with the same outputs as the generic ones and
   conversions to and from their states. All of this is proved to agree with the generic
   implementation.
+- `Random.LinearCongruential`: a generic implementation of linear congruential generators, after
+  `std::linear_congruential_engine`, with the `minstd_rand0` and `minstd_rand` configurations.
+  `Random.LinearCongruential.MinStd` has fast versions on `UInt32` words (`MinStdRand0` and
+  `MinStdRand`), proved to agree with the generic ones.
+- `Random.SubtractWithCarry`: a generic implementation of the subtract-with-carry generators of
+  Marsaglia and Zaman, after `std::subtract_with_carry_engine`, with the `ranlux24_base` and
+  `ranlux48_base` configurations. `Random.SubtractWithCarry.RanluxBase` has fast versions on
+  `UInt32` and `UInt64` words (`Ranlux24Base` and `Ranlux48Base`), proved to agree with the
+  generic ones.
+- `Random.DiscardBlock`, `Random.ShuffleOrder` and `Random.IndependentBits`: the engine adaptors
+  `std::discard_block_engine`, `std::shuffle_order_engine` and `std::independent_bits_engine`,
+  which work with any engine of the `Random.Engine` class, with the `ranlux24`, `ranlux48` and
+  `knuth_b` configurations. `Random.DiscardBlock.Ranlux` and `Random.ShuffleOrder.KnuthB` have
+  fast versions (`Ranlux24`, `Ranlux48` and `KnuthB`) on top of the fast base engines, proved to
+  agree with the generic ones.
+
+All the generators and adaptors of the C++ standard library `<random>` are included, and each
+predefined engine gives the 10000th output that the C++ standard requires.
 
 ```lean
 import Random
@@ -42,6 +60,11 @@ open Random.Philox
 
 #eval Philox4x32.init.next.1 -- 3587538684
 #eval Philox4x32.philox #v[0, 0] #v[0, 0, 0, 0] -- #v[1713891541, 3781805453, 3159862348, 2600524760]
+
+open Random.DiscardBlock Random.ShuffleOrder
+
+#eval (Ranlux24.init.update 9999).next.1 -- 9901578
+#eval (KnuthB.init.update 9999).next.1 -- 1112339016
 ```
 
 The Mersenne Twister code comes from `Batteries.Data.Random.MersenneTwister`, where it lived in
