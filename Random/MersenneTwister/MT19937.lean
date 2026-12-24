@@ -42,7 +42,7 @@ local macro "usize_arith" : tactic =>
   `(tactic| (
     try simp only [USize.lt_iff_toNat_lt, USize.le_iff_toNat_le, USize.toNat_add,
       USize.toNat_sub, USize.toNat_ofNat] at *
-    rcases System.Platform.numBits_eq with hb | hb <;> simp [hb] at * <;> omega))
+    rcases System.Platform.numBits_eq with hb | hb <;> simp [hb] at * <;> lia))
 
 namespace Random.MersenneTwister
 
@@ -71,7 +71,7 @@ where
     if heq : v.size = 624 then ⟨v, heq⟩ else
       let v := v.push w
       let w := (1812433253 : UInt32) * (w ^^^ (w >>> 30)) + v.size.toUInt32
-      loop w v (by simp only [v, Array.size_push]; omega)
+      loop w v (by simp only [v, Array.size_push]; lia)
 
 /-- Twisting step for one word, given the word, the next word and the middle word. -/
 @[inline] def mix (a b c : UInt32) : UInt32 :=
@@ -83,7 +83,7 @@ where
   | ⟨data, i⟩ =>
     let i₁ : Fin 624 := if h : i.val + 1 < 624 then ⟨i.val + 1, h⟩ else 0
     let iₘ : Fin 624 :=
-      if h : i.val < 227 then ⟨i.val + 397, by omega⟩ else ⟨i.val - 227, by omega⟩
+      if h : i.val < 227 then ⟨i.val + 397, by lia⟩ else ⟨i.val - 227, by lia⟩
     ⟨data.set i (mix data[i] data[i₁] data[iₘ]), i₁⟩
 
 /-- Update the state by a number of generation steps (default 1). -/
@@ -140,10 +140,10 @@ private theorem twist_word (a b c : UInt32) :
   by_cases h : y.toBitVec[0] <;> simp [h, and_one_eq_zero, BitVec.xor_assoc]
 
 private theorem mid_eq (i : Fin 624) :
-    (if h : i.val < 227 then (⟨i.val + 397, by omega⟩ : Fin 624)
-      else ⟨i.val - 227, by omega⟩) =
+    (if h : i.val < 227 then (⟨i.val + 397, by lia⟩ : Fin 624)
+      else ⟨i.val - 227, by lia⟩) =
       i + 397 := by
-  split <;> ext <;> simp [Fin.val_add] <;> omega
+  split <;> ext <;> simp [Fin.val_add] <;> lia
 
 theorem toState_twist (s : MT19937) : s.twist.toState = s.toState.twist := by
   cases s with | mk data i =>
@@ -248,7 +248,7 @@ state. Whole blocks of 624 words are generated at once when possible, which is m
     let (x, s) := s.next
     fold s (n - 1) (f init x) f
 termination_by n
-decreasing_by all_goals omega
+decreasing_by all_goals lia
 
 /-- Generate the next `n` outputs and push them on to `out`, using `fold`. -/
 @[inline] def fill (s : MT19937) (n : Nat) (out : Array UInt32 := .emptyWithCapacity n) :
@@ -257,44 +257,44 @@ decreasing_by all_goals omega
 
 
 theorem twist_lo (d : Vector UInt32 624) (i : Nat) (hi : i < 227) :
-    (⟨d, ⟨i, by omega⟩⟩ : MT19937).twist =
-      ⟨d.set i (mix d[i] d[i+1] d[i+397]), ⟨i+1, by omega⟩⟩ := by
-  have h1 : i + 1 < 624 := by omega
+    (⟨d, ⟨i, by lia⟩⟩ : MT19937).twist =
+      ⟨d.set i (mix d[i] d[i+1] d[i+397]), ⟨i+1, by lia⟩⟩ := by
+  have h1 : i + 1 < 624 := by lia
   simp [twist, mix, h1, hi]
 
 theorem twist_hi (d : Vector UInt32 624) (i : Nat) (h₀ : 227 ≤ i) (hi : i < 623) :
-    (⟨d, ⟨i, by omega⟩⟩ : MT19937).twist =
-      ⟨d.set i (mix d[i] d[i+1] (d[i-227]'(by omega))), ⟨i+1, by omega⟩⟩ := by
-  have h1 : i + 1 < 624 := by omega
-  have h2 : ¬ i < 227 := by omega
+    (⟨d, ⟨i, by lia⟩⟩ : MT19937).twist =
+      ⟨d.set i (mix d[i] d[i+1] (d[i-227]'(by lia))), ⟨i+1, by lia⟩⟩ := by
+  have h1 : i + 1 < 624 := by lia
+  have h2 : ¬ i < 227 := by lia
   simp [twist, mix, h1, h2]
 
 theorem twist_last (d : Vector UInt32 624) :
-    (⟨d, ⟨623, by omega⟩⟩ : MT19937).twist =
-      ⟨d.set 623 (mix d[623] d[0] d[396]), ⟨0, by omega⟩⟩ := by
+    (⟨d, ⟨623, by lia⟩⟩ : MT19937).twist =
+      ⟨d.set 623 (mix d[623] d[0] d[396]), ⟨0, by lia⟩⟩ := by
   simp [twist, mix]
   rfl
 
 
 private theorem loopLo_eq (a : Array UInt32) (h : a.size = 624) (i : USize) (hi : i.toNat ≤ 227) :
     (twistBlock.loopLo a h i).1 =
-      ((⟨⟨a, h⟩, ⟨i.toNat, by omega⟩⟩ : MT19937).update (227 - i.toNat)).data.toArray
+      ((⟨⟨a, h⟩, ⟨i.toNat, by lia⟩⟩ : MT19937).update (227 - i.toNat)).data.toArray
     := by
   fun_induction twistBlock.loopLo a h i with
   | case1 a h i hlt ih =>
     have hlt' : i.toNat < 227 := by
       have := USize.lt_iff_toNat_lt.mp hlt
-      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> omega
-    have h1 : (i + 1).toNat = i.toNat + 1 := usize_toNat_add_one hlt' (by omega)
+      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> lia
+    have h1 : (i + 1).toNat = i.toNat + 1 := usize_toNat_add_one hlt' (by lia)
     have h397 : (i + 397).toNat = i.toNat + 397 := by
       simp only [USize.toNat_add, USize.toNat_ofNat]
-      rcases System.Platform.numBits_eq with hb | hb <;> simp [hb] <;> omega
-    rw [ih (by omega)]
-    obtain ⟨k, hk⟩ : ∃ k, 227 - i.toNat = k + 1 := ⟨226 - i.toNat, by omega⟩
+      rcases System.Platform.numBits_eq with hb | hb <;> simp [hb] <;> lia
+    rw [ih (by lia)]
+    obtain ⟨k, hk⟩ : ∃ k, 227 - i.toNat = k + 1 := ⟨226 - i.toNat, by lia⟩
     rw [hk, update]
     rw [twist_lo _ _ hlt']
     simp only [h1]
-    have : 227 - (i.toNat + 1) = k := by omega
+    have : 227 - (i.toNat + 1) = k := by lia
     simp only [this]
     congr <;> simp [Array.uget, h1, h397]
   | case2 a h i hge =>
@@ -305,29 +305,29 @@ private theorem loopLo_eq (a : Array UInt32) (h : a.size = 624) (i : USize) (hi 
 private theorem loopHi_eq (a : Array UInt32) (h : a.size = 624) (i : USize) (h₀ : 227 ≤ i.toNat)
     (hi : i.toNat ≤ 623) :
     (twistBlock.loopHi a h i h₀).1 =
-      ((⟨⟨a, h⟩, ⟨i.toNat, by omega⟩⟩ : MT19937).update (623 - i.toNat)).data.toArray
+      ((⟨⟨a, h⟩, ⟨i.toNat, by lia⟩⟩ : MT19937).update (623 - i.toNat)).data.toArray
     := by
   fun_induction twistBlock.loopHi a h i h₀ with
   | case1 a h i h₀ hlt ih =>
     have hlt' : i.toNat < 623 := by
       have := USize.lt_iff_toNat_lt.mp hlt
-      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> omega
-    have h1 : (i + 1).toNat = i.toNat + 1 := usize_toNat_add_one hlt' (by omega)
+      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> lia
+    have h1 : (i + 1).toNat = i.toNat + 1 := usize_toNat_add_one hlt' (by lia)
     have h227 : (i - 227).toNat = i.toNat - 227 := by
       simp only [USize.toNat_sub, USize.toNat_ofNat]
-      rcases System.Platform.numBits_eq with hb | hb <;> simp [hb] <;> omega
-    rw [ih (by omega)]
-    obtain ⟨k, hk⟩ : ∃ k, 623 - i.toNat = k + 1 := ⟨622 - i.toNat, by omega⟩
+      rcases System.Platform.numBits_eq with hb | hb <;> simp [hb] <;> lia
+    rw [ih (by lia)]
+    obtain ⟨k, hk⟩ : ∃ k, 623 - i.toNat = k + 1 := ⟨622 - i.toNat, by lia⟩
     rw [hk, update]
     rw [twist_hi _ _ h₀ hlt']
     simp only [h1]
-    have : 623 - (i.toNat + 1) = k := by omega
+    have : 623 - (i.toNat + 1) = k := by lia
     simp only [this, Array.uset, Array.uget, h1, h227]
     rfl
   | case2 a h i h₀ hge =>
     have : 623 - i.toNat = 0 := by
       have := mt USize.lt_iff_toNat_lt.mpr hge
-      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> omega
+      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> lia
     simp [this, update]
 
 theorem update_add (s : MT19937) (m n : Nat) : s.update (m + n) = (s.update m).update n := by
@@ -340,8 +340,8 @@ theorem index_update (s : MT19937) (k : Nat) (h : s.index.val + k < 624) :
   induction k generalizing s with
   | zero => rfl
   | succ k ih =>
-    rw [update, ih _ (by cases s; simp [twist]; split <;> simp_all <;> omega)]
-    cases s with | mk d i => simp [twist]; split <;> simp_all <;> omega
+    rw [update, ih _ (by cases s; simp [twist]; split <;> simp_all <;> lia)]
+    cases s with | mk d i => simp [twist]; split <;> simp_all <;> lia
 
 theorem twistBlock_eq (d : Vector UInt32 624) :
     twistBlock d = ((⟨d, 0⟩ : MT19937).update 624).data := by
@@ -378,14 +378,14 @@ theorem twistBlock_eq (d : Vector UInt32 624) :
 
 theorem twist_data (s : MT19937) : s.twist.data = s.data.set s.index (mix s.data[s.index]
     s.data[if h : s.index.val + 1 < 624 then (⟨s.index.val + 1, h⟩ : Fin 624) else 0]
-    s.data[if h : s.index.val < 227 then (⟨s.index.val + 397, by omega⟩ : Fin 624)
-      else ⟨s.index.val - 227, by omega⟩]) := by
+    s.data[if h : s.index.val < 227 then (⟨s.index.val + 397, by lia⟩ : Fin 624)
+      else ⟨s.index.val - 227, by lia⟩]) := by
   cases s; rfl
 
 theorem index_update_624 (s : MT19937) (h0 : s.index.val = 0) :
     (s.update 624).index.val = 0 := by
   rw [show s.update 624 = (s.update 623).update 1 from update_add s 623 1]
-  have h := index_update s 623 (by omega)
+  have h := index_update s 623 (by lia)
   generalize s.update 623 = s' at h ⊢
   obtain ⟨d', ⟨j, hj⟩⟩ := s'
   simp only [h0] at h; subst h
@@ -399,17 +399,17 @@ theorem getElem_update_of_lt (s : MT19937) (t k : Nat) (hk : k < s.index.val)
   induction t generalizing s with
   | zero => rfl
   | succ t ih =>
-    have hne : s.index.val ≠ k := by omega
+    have hne : s.index.val ≠ k := by lia
     have htw : s.twist.data[k] = s.data[k] := by
       rw [twist_data, Vector.getElem_set_ne _ _ hne]
     rw [update]
     cases t with
     | zero => exact htw
     | succ t =>
-      have hi : s.index.val + 1 < 624 := by omega
+      have hi : s.index.val + 1 < 624 := by lia
       have hti : s.twist.index.val = s.index.val + 1 := by
         cases s; simp [twist, hi]
-      rw [ih _ (by omega) (by omega), htw]
+      rw [ih _ (by lia) (by lia), htw]
 
 /-- Reference for `fold`: generate `n` outputs one at a time with `next`. -/
 private def fillRef (f : β → UInt32 → β) (s : MT19937) : Nat → β → β × MT19937
@@ -431,16 +431,16 @@ private theorem fillRef_block (f : β → UInt32 → β) (s : MT19937) (h0 : s.i
   | case1 i out hlt ih =>
     have hlt' : i.toNat < 624 := by
       have := USize.lt_iff_toNat_lt.mp hlt
-      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> omega
-    have h1 : (i + 1).toNat = i.toNat + 1 := usize_toNat_add_one hlt' (by omega)
-    rw [← ih (by omega), h1]
-    obtain ⟨k, hk⟩ : ∃ k, 624 - i.toNat = k + 1 := ⟨623 - i.toNat, by omega⟩
+      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> lia
+    have h1 : (i + 1).toNat = i.toNat + 1 := usize_toNat_add_one hlt' (by lia)
+    rw [← ih (by lia), h1]
+    obtain ⟨k, hk⟩ : ∃ k, 624 - i.toNat = k + 1 := ⟨623 - i.toNat, by lia⟩
     rw [hk, fillRef]
     have e : (s.update i.toNat).twist = s.update (i.toNat + 1) := by
       rw [update_add]; rfl
     have hidx : (s.update i.toNat).index.val = i.toNat := by
-      rw [index_update] <;> omega
-    have hx : (s.update i.toNat).next.1 = temper (D.uget i (by omega)) := by
+      rw [index_update] <;> lia
+    have hx : (s.update i.toNat).next.1 = temper (D.uget i (by lia)) := by
       simp only [next]
       apply congrArg temper
       rw [e]
@@ -450,18 +450,18 @@ private theorem fillRef_block (f : β → UInt32 → β) (s : MT19937) (h0 : s.i
       · rw [show s.update (i.toNat + 1) = s.update 624 from congrArg (s.update ·) hlast,
           Vector.getElem_toArray]
       · have hsplit : s.update 624 = (s.update (i.toNat + 1)).update (623 - i.toNat) := by
-          rw [← update_add]; exact congrArg (s.update ·) (by omega)
+          rw [← update_add]; exact congrArg (s.update ·) (by lia)
         rw [hsplit]
         show _ = ((s.update (i.toNat + 1)).update (623 - i.toNat)).data[i.toNat]
         rw [getElem_update_of_lt (s.update (i.toNat + 1)) (623 - i.toNat) i.toNat]
-        · rw [index_update] <;> omega
-        · rw [index_update] <;> omega
-    have : 624 - (i.toNat + 1) = k := by omega
+        · rw [index_update] <;> lia
+        · rw [index_update] <;> lia
+    have : 624 - (i.toNat + 1) = k := by lia
     rw [show (s.update i.toNat).next.2 = s.update (i.toNat + 1) from e, hx, this]
   | case2 i out hge =>
     have : i.toNat = 624 := by
       have := mt USize.lt_iff_toNat_lt.mpr hge
-      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> omega
+      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> lia
     rw [this, Nat.sub_self, fillRef, ← hD]
     have := eq_mk_zero (s.update 624) (index_update_624 s h0)
     exact congrArg (Prod.mk out) this
@@ -472,7 +472,7 @@ private theorem fold_eq_fillRef (s : MT19937) (n : Nat) (out : β) (f : β → U
   | case1 s out => simp [fillRef]
   | case2 s n out hn hb data ih =>
     rw [ih]
-    obtain ⟨n', rfl⟩ : ∃ n', n = 624 + n' := ⟨n - 624, by omega⟩
+    obtain ⟨n', rfl⟩ : ∃ n', n = 624 + n' := ⟨n - 624, by lia⟩
     rw [fillRef_add]
     have hblk := fillRef_block f s hb.1 0 (by simp) out
     simp only [USize.toNat_zero, Nat.sub_zero] at hblk
@@ -484,7 +484,7 @@ private theorem fold_eq_fillRef (s : MT19937) (n : Nat) (out : β) (f : β → U
     rw [hd, Nat.add_sub_cancel_left]
   | case3 s n out hn hb x s' hx ih =>
     rw [ih]
-    obtain ⟨n', rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by omega⟩
+    obtain ⟨n', rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by lia⟩
     rw [fillRef]
     simp_all
 
@@ -523,7 +523,7 @@ where
     if heq : v.size = 312 then ⟨v, heq⟩ else
       let v := v.push w
       let w := (6364136223846793005 : UInt64) * (w ^^^ (w >>> 62)) + v.size.toUInt64
-      loop w v (by simp only [v, Array.size_push]; omega)
+      loop w v (by simp only [v, Array.size_push]; lia)
 
 /-- Twisting step for one word, given the word, the next word and the middle word. -/
 @[inline] def mix (a b c : UInt64) : UInt64 :=
@@ -535,7 +535,7 @@ where
   | ⟨data, i⟩ =>
     let i₁ : Fin 312 := if h : i.val + 1 < 312 then ⟨i.val + 1, h⟩ else 0
     let iₘ : Fin 312 :=
-      if h : i.val < 156 then ⟨i.val + 156, by omega⟩ else ⟨i.val - 156, by omega⟩
+      if h : i.val < 156 then ⟨i.val + 156, by lia⟩ else ⟨i.val - 156, by lia⟩
     ⟨data.set i (mix data[i] data[i₁] data[iₘ]), i₁⟩
 
 /-- Update the state by a number of generation steps (default 1). -/
@@ -592,10 +592,10 @@ private theorem twist_word (a b c : UInt64) :
   by_cases h : y.toBitVec[0] <;> simp [h, and_one_eq_zero, BitVec.xor_assoc]
 
 private theorem mid_eq (i : Fin 312) :
-    (if h : i.val < 156 then (⟨i.val + 156, by omega⟩ : Fin 312)
-      else ⟨i.val - 156, by omega⟩) =
+    (if h : i.val < 156 then (⟨i.val + 156, by lia⟩ : Fin 312)
+      else ⟨i.val - 156, by lia⟩) =
       i + 156 := by
-  split <;> ext <;> simp [Fin.val_add] <;> omega
+  split <;> ext <;> simp [Fin.val_add] <;> lia
 
 theorem toState_twist (s : MT19937_64) : s.twist.toState = s.toState.twist := by
   cases s with | mk data i =>
@@ -698,7 +698,7 @@ state. Whole blocks of 312 words are generated at once when possible, which is m
     let (x, s) := s.next
     fold s (n - 1) (f init x) f
 termination_by n
-decreasing_by all_goals omega
+decreasing_by all_goals lia
 
 /-- Generate the next `n` outputs and push them on to `out`, using `fold`. -/
 @[inline] def fill (s : MT19937_64) (n : Nat) (out : Array UInt64 := .emptyWithCapacity n) :
@@ -707,44 +707,44 @@ decreasing_by all_goals omega
 
 
 theorem twist_lo (d : Vector UInt64 312) (i : Nat) (hi : i < 156) :
-    (⟨d, ⟨i, by omega⟩⟩ : MT19937_64).twist =
-      ⟨d.set i (mix d[i] d[i+1] d[i+156]), ⟨i+1, by omega⟩⟩ := by
-  have h1 : i + 1 < 312 := by omega
+    (⟨d, ⟨i, by lia⟩⟩ : MT19937_64).twist =
+      ⟨d.set i (mix d[i] d[i+1] d[i+156]), ⟨i+1, by lia⟩⟩ := by
+  have h1 : i + 1 < 312 := by lia
   simp [twist, mix, h1, hi]
 
 theorem twist_hi (d : Vector UInt64 312) (i : Nat) (h₀ : 156 ≤ i) (hi : i < 311) :
-    (⟨d, ⟨i, by omega⟩⟩ : MT19937_64).twist =
-      ⟨d.set i (mix d[i] d[i+1] (d[i-156]'(by omega))), ⟨i+1, by omega⟩⟩ := by
-  have h1 : i + 1 < 312 := by omega
-  have h2 : ¬ i < 156 := by omega
+    (⟨d, ⟨i, by lia⟩⟩ : MT19937_64).twist =
+      ⟨d.set i (mix d[i] d[i+1] (d[i-156]'(by lia))), ⟨i+1, by lia⟩⟩ := by
+  have h1 : i + 1 < 312 := by lia
+  have h2 : ¬ i < 156 := by lia
   simp [twist, mix, h1, h2]
 
 theorem twist_last (d : Vector UInt64 312) :
-    (⟨d, ⟨311, by omega⟩⟩ : MT19937_64).twist =
-      ⟨d.set 311 (mix d[311] d[0] d[155]), ⟨0, by omega⟩⟩ := by
+    (⟨d, ⟨311, by lia⟩⟩ : MT19937_64).twist =
+      ⟨d.set 311 (mix d[311] d[0] d[155]), ⟨0, by lia⟩⟩ := by
   simp [twist, mix]
   rfl
 
 
 private theorem loopLo_eq (a : Array UInt64) (h : a.size = 312) (i : USize) (hi : i.toNat ≤ 156) :
     (twistBlock.loopLo a h i).1 =
-      ((⟨⟨a, h⟩, ⟨i.toNat, by omega⟩⟩ : MT19937_64).update (156 - i.toNat)).data.toArray
+      ((⟨⟨a, h⟩, ⟨i.toNat, by lia⟩⟩ : MT19937_64).update (156 - i.toNat)).data.toArray
     := by
   fun_induction twistBlock.loopLo a h i with
   | case1 a h i hlt ih =>
     have hlt' : i.toNat < 156 := by
       have := USize.lt_iff_toNat_lt.mp hlt
-      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> omega
-    have h1 : (i + 1).toNat = i.toNat + 1 := usize_toNat_add_one hlt' (by omega)
+      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> lia
+    have h1 : (i + 1).toNat = i.toNat + 1 := usize_toNat_add_one hlt' (by lia)
     have h156 : (i + 156).toNat = i.toNat + 156 := by
       simp only [USize.toNat_add, USize.toNat_ofNat]
-      rcases System.Platform.numBits_eq with hb | hb <;> simp [hb] <;> omega
-    rw [ih (by omega)]
-    obtain ⟨k, hk⟩ : ∃ k, 156 - i.toNat = k + 1 := ⟨155 - i.toNat, by omega⟩
+      rcases System.Platform.numBits_eq with hb | hb <;> simp [hb] <;> lia
+    rw [ih (by lia)]
+    obtain ⟨k, hk⟩ : ∃ k, 156 - i.toNat = k + 1 := ⟨155 - i.toNat, by lia⟩
     rw [hk, update]
     rw [twist_lo _ _ hlt']
     simp only [h1]
-    have : 156 - (i.toNat + 1) = k := by omega
+    have : 156 - (i.toNat + 1) = k := by lia
     simp only [this]
     congr <;> simp [Array.uget, h1, h156]
   | case2 a h i hge =>
@@ -755,29 +755,29 @@ private theorem loopLo_eq (a : Array UInt64) (h : a.size = 312) (i : USize) (hi 
 private theorem loopHi_eq (a : Array UInt64) (h : a.size = 312) (i : USize) (h₀ : 156 ≤ i.toNat)
     (hi : i.toNat ≤ 311) :
     (twistBlock.loopHi a h i h₀).1 =
-      ((⟨⟨a, h⟩, ⟨i.toNat, by omega⟩⟩ : MT19937_64).update (311 - i.toNat)).data.toArray
+      ((⟨⟨a, h⟩, ⟨i.toNat, by lia⟩⟩ : MT19937_64).update (311 - i.toNat)).data.toArray
     := by
   fun_induction twistBlock.loopHi a h i h₀ with
   | case1 a h i h₀ hlt ih =>
     have hlt' : i.toNat < 311 := by
       have := USize.lt_iff_toNat_lt.mp hlt
-      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> omega
-    have h1 : (i + 1).toNat = i.toNat + 1 := usize_toNat_add_one hlt' (by omega)
+      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> lia
+    have h1 : (i + 1).toNat = i.toNat + 1 := usize_toNat_add_one hlt' (by lia)
     have h156 : (i - 156).toNat = i.toNat - 156 := by
       simp only [USize.toNat_sub, USize.toNat_ofNat]
-      rcases System.Platform.numBits_eq with hb | hb <;> simp [hb] <;> omega
-    rw [ih (by omega)]
-    obtain ⟨k, hk⟩ : ∃ k, 311 - i.toNat = k + 1 := ⟨310 - i.toNat, by omega⟩
+      rcases System.Platform.numBits_eq with hb | hb <;> simp [hb] <;> lia
+    rw [ih (by lia)]
+    obtain ⟨k, hk⟩ : ∃ k, 311 - i.toNat = k + 1 := ⟨310 - i.toNat, by lia⟩
     rw [hk, update]
     rw [twist_hi _ _ h₀ hlt']
     simp only [h1]
-    have : 311 - (i.toNat + 1) = k := by omega
+    have : 311 - (i.toNat + 1) = k := by lia
     simp only [this, Array.uset, Array.uget, h1, h156]
     rfl
   | case2 a h i h₀ hge =>
     have : 311 - i.toNat = 0 := by
       have := mt USize.lt_iff_toNat_lt.mpr hge
-      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> omega
+      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> lia
     simp [this, update]
 
 theorem update_add (s : MT19937_64) (m n : Nat) : s.update (m + n) = (s.update m).update n := by
@@ -790,8 +790,8 @@ theorem index_update (s : MT19937_64) (k : Nat) (h : s.index.val + k < 312) :
   induction k generalizing s with
   | zero => rfl
   | succ k ih =>
-    rw [update, ih _ (by cases s; simp [twist]; split <;> simp_all <;> omega)]
-    cases s with | mk d i => simp [twist]; split <;> simp_all <;> omega
+    rw [update, ih _ (by cases s; simp [twist]; split <;> simp_all <;> lia)]
+    cases s with | mk d i => simp [twist]; split <;> simp_all <;> lia
 
 theorem twistBlock_eq (d : Vector UInt64 312) :
     twistBlock d = ((⟨d, 0⟩ : MT19937_64).update 312).data := by
@@ -828,14 +828,14 @@ theorem twistBlock_eq (d : Vector UInt64 312) :
 
 theorem twist_data (s : MT19937_64) : s.twist.data = s.data.set s.index (mix s.data[s.index]
     s.data[if h : s.index.val + 1 < 312 then (⟨s.index.val + 1, h⟩ : Fin 312) else 0]
-    s.data[if h : s.index.val < 156 then (⟨s.index.val + 156, by omega⟩ : Fin 312)
-      else ⟨s.index.val - 156, by omega⟩]) := by
+    s.data[if h : s.index.val < 156 then (⟨s.index.val + 156, by lia⟩ : Fin 312)
+      else ⟨s.index.val - 156, by lia⟩]) := by
   cases s; rfl
 
 theorem index_update_312 (s : MT19937_64) (h0 : s.index.val = 0) :
     (s.update 312).index.val = 0 := by
   rw [show s.update 312 = (s.update 311).update 1 from update_add s 311 1]
-  have h := index_update s 311 (by omega)
+  have h := index_update s 311 (by lia)
   generalize s.update 311 = s' at h ⊢
   obtain ⟨d', ⟨j, hj⟩⟩ := s'
   simp only [h0] at h; subst h
@@ -849,17 +849,17 @@ theorem getElem_update_of_lt (s : MT19937_64) (t k : Nat) (hk : k < s.index.val)
   induction t generalizing s with
   | zero => rfl
   | succ t ih =>
-    have hne : s.index.val ≠ k := by omega
+    have hne : s.index.val ≠ k := by lia
     have htw : s.twist.data[k] = s.data[k] := by
       rw [twist_data, Vector.getElem_set_ne _ _ hne]
     rw [update]
     cases t with
     | zero => exact htw
     | succ t =>
-      have hi : s.index.val + 1 < 312 := by omega
+      have hi : s.index.val + 1 < 312 := by lia
       have hti : s.twist.index.val = s.index.val + 1 := by
         cases s; simp [twist, hi]
-      rw [ih _ (by omega) (by omega), htw]
+      rw [ih _ (by lia) (by lia), htw]
 
 /-- Reference for `fold`: generate `n` outputs one at a time with `next`. -/
 private def fillRef (f : β → UInt64 → β) (s : MT19937_64) : Nat → β → β × MT19937_64
@@ -881,16 +881,16 @@ private theorem fillRef_block (f : β → UInt64 → β) (s : MT19937_64) (h0 : 
   | case1 i out hlt ih =>
     have hlt' : i.toNat < 312 := by
       have := USize.lt_iff_toNat_lt.mp hlt
-      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> omega
-    have h1 : (i + 1).toNat = i.toNat + 1 := usize_toNat_add_one hlt' (by omega)
-    rw [← ih (by omega), h1]
-    obtain ⟨k, hk⟩ : ∃ k, 312 - i.toNat = k + 1 := ⟨311 - i.toNat, by omega⟩
+      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> lia
+    have h1 : (i + 1).toNat = i.toNat + 1 := usize_toNat_add_one hlt' (by lia)
+    rw [← ih (by lia), h1]
+    obtain ⟨k, hk⟩ : ∃ k, 312 - i.toNat = k + 1 := ⟨311 - i.toNat, by lia⟩
     rw [hk, fillRef]
     have e : (s.update i.toNat).twist = s.update (i.toNat + 1) := by
       rw [update_add]; rfl
     have hidx : (s.update i.toNat).index.val = i.toNat := by
-      rw [index_update] <;> omega
-    have hx : (s.update i.toNat).next.1 = temper (D.uget i (by omega)) := by
+      rw [index_update] <;> lia
+    have hx : (s.update i.toNat).next.1 = temper (D.uget i (by lia)) := by
       simp only [next]
       apply congrArg temper
       rw [e]
@@ -900,18 +900,18 @@ private theorem fillRef_block (f : β → UInt64 → β) (s : MT19937_64) (h0 : 
       · rw [show s.update (i.toNat + 1) = s.update 312 from congrArg (s.update ·) hlast,
           Vector.getElem_toArray]
       · have hsplit : s.update 312 = (s.update (i.toNat + 1)).update (311 - i.toNat) := by
-          rw [← update_add]; exact congrArg (s.update ·) (by omega)
+          rw [← update_add]; exact congrArg (s.update ·) (by lia)
         rw [hsplit]
         show _ = ((s.update (i.toNat + 1)).update (311 - i.toNat)).data[i.toNat]
         rw [getElem_update_of_lt (s.update (i.toNat + 1)) (311 - i.toNat) i.toNat]
-        · rw [index_update] <;> omega
-        · rw [index_update] <;> omega
-    have : 312 - (i.toNat + 1) = k := by omega
+        · rw [index_update] <;> lia
+        · rw [index_update] <;> lia
+    have : 312 - (i.toNat + 1) = k := by lia
     rw [show (s.update i.toNat).next.2 = s.update (i.toNat + 1) from e, hx, this]
   | case2 i out hge =>
     have : i.toNat = 312 := by
       have := mt USize.lt_iff_toNat_lt.mpr hge
-      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> omega
+      rcases System.Platform.numBits_eq with hb | hb <;> simp at this <;> lia
     rw [this, Nat.sub_self, fillRef, ← hD]
     have := eq_mk_zero (s.update 312) (index_update_312 s h0)
     exact congrArg (Prod.mk out) this
@@ -922,7 +922,7 @@ private theorem fold_eq_fillRef (s : MT19937_64) (n : Nat) (out : β) (f : β �
   | case1 s out => simp [fillRef]
   | case2 s n out hn hb data ih =>
     rw [ih]
-    obtain ⟨n', rfl⟩ : ∃ n', n = 312 + n' := ⟨n - 312, by omega⟩
+    obtain ⟨n', rfl⟩ : ∃ n', n = 312 + n' := ⟨n - 312, by lia⟩
     rw [fillRef_add]
     have hblk := fillRef_block f s hb.1 0 (by simp) out
     simp only [USize.toNat_zero, Nat.sub_zero] at hblk
@@ -934,7 +934,7 @@ private theorem fold_eq_fillRef (s : MT19937_64) (n : Nat) (out : β) (f : β �
     rw [hd, Nat.add_sub_cancel_left]
   | case3 s n out hn hb x s' hx ih =>
     rw [ih]
-    obtain ⟨n', rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by omega⟩
+    obtain ⟨n', rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by lia⟩
     rw [fillRef]
     simp_all
 

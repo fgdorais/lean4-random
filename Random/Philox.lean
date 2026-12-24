@@ -80,10 +80,10 @@ abbrev Block := Vector (BitVec cfg.wordSize) cfg.wordCount
 abbrev Key := Vector (BitVec cfg.wordSize) cfg.keyCount
 
 theorem zero_lt_keyCount : 0 < cfg.keyCount := by
-  have := cfg.wordCount_eq; simp only [keyCount]; omega
+  have := cfg.wordCount_eq; simp only [keyCount]; lia
 
 theorem wordCount_eq_two_mul : cfg.wordCount = 2 * cfg.keyCount := by
-  have := cfg.wordCount_eq; simp only [keyCount]; omega
+  have := cfg.wordCount_eq; simp only [keyCount]; lia
 
 end Config
 
@@ -98,10 +98,10 @@ variable {cfg : Config}
   Vector.ofFn fun j =>
     have := cfg.wordCount_eq_two_mul
     have := j.isLt
-    let k : Fin cfg.keyCount := ⟨j.val / 2, by omega⟩
+    let k : Fin cfg.keyCount := ⟨j.val / 2, by lia⟩
     -- the words of the pair `k` after the permutation `f_n` of the C++ standard
-    let a := x[if cfg.wordCount = 4 then 2 - 2 * k.val else 0]'(by split <;> omega)
-    let b := x[2 * k.val + 1]'(by simp only [k]; omega)
+    let a := x[if cfg.wordCount = 4 then 2 - 2 * k.val else 0]'(by split <;> lia)
+    let b := x[2 * k.val + 1]'(by simp only [k]; lia)
     if j.val % 2 = 0 then mulHi a cfg.multipliers[k] ^^^ key[k] ^^^ b
     else a * cfg.multipliers[k]
 
@@ -145,7 +145,7 @@ namespace Config
 
 /-- The last index of a block. -/
 abbrev lastIndex (cfg : Config) : Fin cfg.wordCount :=
-  ⟨cfg.wordCount - 1, by have := cfg.wordCount_eq; omega⟩
+  ⟨cfg.wordCount - 1, by have := cfg.wordCount_eq; lia⟩
 
 /-- Philox engine with the given key and starting counter (default `0`). The first output is the
 first word of `cfg.philox key counter`. -/
@@ -166,7 +166,7 @@ end Config
     (s.output[i], { s with index := i })
   else
     let y := cfg.philox s.key s.counter
-    have : 0 < cfg.wordCount := by have := cfg.wordCount_eq; omega
+    have : 0 < cfg.wordCount := by have := cfg.wordCount_eq; lia
     (y[0], ⟨s.key, Config.incr s.counter, y, ⟨0, this⟩⟩)
 
 /-- Update the state by a number of generation steps (default 1). -/
