@@ -299,6 +299,18 @@ theorem toState_init (seed : UInt32) : (init seed).toState = philox4x32.init see
 @[simp] theorem ofState_toState (s : Philox4x32) : ofState s.toState = s := by
   simp [toState, ofState]
 
+instance : Engine Philox4x32 UInt32 where
+  next := next
+  toNat := UInt32.toNat
+  min := 0
+  max := -1
+
+/-- `toState` as a map of engines. -/
+@[expose] def toStateHom : Engine.Hom Philox4x32 (State philox4x32) where
+  state := toState
+  output := UInt32.toBitVec
+  next_state s := Prod.ext (toBitVec_next_fst s).symm (toState_next_snd s).symm
+
 end Philox4x32
 
 /-! ## Philox4x64-10 -/
@@ -534,5 +546,17 @@ theorem toState_init (seed : UInt64) : (init seed).toState = philox4x64.init see
 
 @[simp] theorem ofState_toState (s : Philox4x64) : ofState s.toState = s := by
   simp [toState, ofState]
+
+instance : Engine Philox4x64 UInt64 where
+  next := next
+  toNat := UInt64.toNat
+  min := 0
+  max := -1
+
+/-- `toState` as a map of engines. -/
+@[expose] def toStateHom : Engine.Hom Philox4x64 (State philox4x64) where
+  state := toState
+  output := UInt64.toBitVec
+  next_state s := Prod.ext (toBitVec_next_fst s).symm (toState_next_snd s).symm
 
 end Philox4x64
