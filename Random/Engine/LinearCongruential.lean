@@ -21,7 +21,7 @@ Use `minstd_rand.init seed` to create a generator; if omitted, the C++ default s
 
 Sample usage:
 ```
-import Random.LinearCongruential
+import Random.Engine.LinearCongruential
 
 open Random.LinearCongruential
 

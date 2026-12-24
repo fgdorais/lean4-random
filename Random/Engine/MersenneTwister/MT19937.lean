@@ -5,10 +5,10 @@ Authors: François G. Dorais
 -/
 module
 
-public import Random.MersenneTwister
+public import Random.Engine.MersenneTwister
 public import ScalarArray.UInt32
 public import ScalarArray.UInt64
-import all Random.MersenneTwister
+import all Random.Engine.MersenneTwister
 
 public section
 
@@ -16,7 +16,7 @@ public section
 
 Implementations of the standard 32-bit MT19937 and 64-bit MT19937-64 Mersenne Twisters using
 `UInt32` and `UInt64` words. They produce the same outputs as the generic implementation in
-`Random.MersenneTwister` with the configurations `mt19937` and `mt19937_64`, but are much faster
+`Random.Engine.MersenneTwister` with the configurations `mt19937` and `mt19937_64`, but are much faster
 since they avoid `BitVec` arithmetic and keep their state unboxed in a `UInt32Array` or
 `UInt64Array` from `lean4-scalar-arrays`. Both `Std.Stream` interfaces are provided, as well as
 conversions to and from the generic states and, through `toVector` and `ofVector`, to and from
@@ -31,7 +31,7 @@ then go through its tempered words. `fold_succ` and `fill_succ` prove that they 
 
 Sample usage:
 ```
-import Random.MersenneTwister.MT19937
+import Random.Engine.MersenneTwister.MT19937
 
 open Random.MersenneTwister
 

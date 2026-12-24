@@ -5,7 +5,7 @@ Authors: François G. Dorais
 -/
 module
 
-public import Random.MersenneTwister.MT19937
+public import Random.Engine.MersenneTwister.MT19937
 
 public section
 
@@ -17,7 +17,7 @@ and many other libraries seed MT19937 from more than 32 bits.
 
 Sample usage:
 ```
-import Random.MersenneTwister.InitByArray
+import Random.Seed.InitByArray
 
 open Random.MersenneTwister
 

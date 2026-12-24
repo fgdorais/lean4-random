@@ -24,7 +24,7 @@ is `5489`, the default seed of the reference implementations and of `std::mt1993
 
 Sample usage:
 ```
-import Random.MersenneTwister
+import Random.Engine.MersenneTwister
 
 open Random.MersenneTwister
 

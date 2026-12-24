@@ -5,7 +5,7 @@ Authors: François G. Dorais
 -/
 module
 
-public import Random.LinearCongruential
+public import Random.Engine.LinearCongruential
 
 public section
 
@@ -16,7 +16,7 @@ following `std::subtract_with_carry_engine` from C++ [rand.eng.sub]: with words 
 short lag `s` and a long lag `r`, the next word is `X[i-s] - X[i-r] - c` modulo `2 ^ w`, and the
 carry `c` is `1` when that difference is negative. The configurations `ranlux24_base` and
 `ranlux48_base` agree with `std::ranlux24_base` and `std::ranlux48_base`; they are the base
-generators of the RANLUX generators of Lüscher (1994) and James (1994), see `Random.DiscardBlock`.
+generators of the RANLUX generators of Lüscher (1994) and James (1994), see `Random.Engine.DiscardBlock`.
 A `Std.Stream` interface is provided.
 
 Use `ranlux24_base.init seed` to create a generator. The seed is spread over the state with the
@@ -25,7 +25,7 @@ default seed `19780503` is used.
 
 Sample usage:
 ```
-import Random.SubtractWithCarry
+import Random.Engine.SubtractWithCarry
 
 open Random.SubtractWithCarry
 

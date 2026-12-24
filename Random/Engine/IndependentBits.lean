@@ -20,8 +20,8 @@ Use `ofEngine w e` to adapt an engine state `e`.
 
 Sample usage:
 ```
-import Random.IndependentBits
-import Random.LinearCongruential
+import Random.Engine.IndependentBits
+import Random.Engine.LinearCongruential
 
 open Random LinearCongruential
 

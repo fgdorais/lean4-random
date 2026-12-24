@@ -5,7 +5,7 @@ Authors: François G. Dorais
 -/
 module
 
-public import Random.LinearCongruential
+public import Random.Engine.LinearCongruential
 
 public section
 
@@ -13,7 +13,7 @@ public section
 
 Implementation of the "minimal standard" linear congruential generators `x ↦ a * x % (2 ^ 31 - 1)`
 using `UInt32` states and `UInt64` arithmetic. `MinStd a` produces the same outputs as the
-generic implementation in `Random.LinearCongruential` with the configuration `minstd a`, but is
+generic implementation in `Random.Engine.LinearCongruential` with the configuration `minstd a`, but is
 much faster since it avoids `Nat` and `BitVec` arithmetic. `MinStdRand0` and `MinStdRand` agree
 with `std::minstd_rand0` and `std::minstd_rand`. Both `Std.Stream` and `Random.Engine` interfaces
 are provided, as well as conversions to and from the generic states.
@@ -23,7 +23,7 @@ and `update`, and the outputs of `next` agree after `toBitVec`.
 
 Sample usage:
 ```
-import Random.LinearCongruential.MinStd
+import Random.Engine.LinearCongruential.MinStd
 
 open Random.LinearCongruential
 
