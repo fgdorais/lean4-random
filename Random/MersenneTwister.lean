@@ -100,7 +100,7 @@ where
     if heq : v.size = cfg.stateSize then ⟨v, heq⟩ else
       let v := v.push w
       let w := cfg.initMult * (w ^^^ (w >>> (cfg.wordSize - 2))) + v.size
-      loop w v (by simp only [v, Array.size_push]; omega)
+      loop w v (by simp only [v, Array.size_push]; lia)
 
 /-- Apply the twisting transformation to the given state. -/
 @[specialize cfg] protected def State.twist (state : State cfg) : State cfg :=

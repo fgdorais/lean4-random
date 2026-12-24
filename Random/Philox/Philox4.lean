@@ -53,78 +53,15 @@ private theorem mulHiLo32_eq (a b : UInt32) (f : UInt32 → UInt32 → α) :
   · apply UInt32.eq_of_toBitVec_eq; apply BitVec.eq_of_toNat_eq
     simp
 
-private theorem mulHi64_aux (a b : Nat) :
-    a / 2^32 * (b / 2^32) + a % 2^32 * (b / 2^32) / 2^32 + a / 2^32 * (b % 2^32) / 2^32 +
-      (a % 2^32 * (b % 2^32) / 2^32 + a % 2^32 * (b / 2^32) % 2^32 +
-        a / 2^32 * (b % 2^32) % 2^32) / 2^32 = a * b / 2^64 := by
-  have hab : a * b = a / 2^32 * (b / 2^32) * 2^64 +
-      (a % 2^32 * (b / 2^32) + a / 2^32 * (b % 2^32)) * 2^32 + a % 2^32 * (b % 2^32) := by
-    conv => lhs; rw [← Nat.div_add_mod a (2^32), ← Nat.div_add_mod b (2^32)]
-    grind
-  generalize a / 2^32 * (b / 2^32) = p11 at *
-  generalize a % 2^32 * (b / 2^32) = p01 at *
-  generalize a / 2^32 * (b % 2^32) = p10 at *
-  generalize a % 2^32 * (b % 2^32) = p00 at *
-  generalize a * b = ab at *
-  omega
-
 /-- Pass the high and low words of the product of `a` and `b` to `f`. -/
 @[inline] private def mulHiLo64 (a b : UInt64) (f : UInt64 → UInt64 → α) : α :=
-  let a0 := a &&& 0xFFFFFFFF
-  let a1 := a >>> 32
-  let b0 := b &&& 0xFFFFFFFF
-  let b1 := b >>> 32
-  let p01 := a0 * b1
-  let p10 := a1 * b0
-  let mid := ((a0 * b0) >>> 32) + (p01 &&& 0xFFFFFFFF) + (p10 &&& 0xFFFFFFFF)
-  f (a1 * b1 + (p01 >>> 32) + (p10 >>> 32) + (mid >>> 32)) (a * b)
-
-private theorem toNat_mulHi64 (a b : UInt64) :
-    ((a >>> 32) * (b >>> 32) + (((a &&& (0xFFFFFFFF : UInt64)) * (b >>> 32)) >>> 32) +
-      (((a >>> 32) * (b &&& (0xFFFFFFFF : UInt64))) >>> 32) +
-      (((((a &&& (0xFFFFFFFF : UInt64)) * (b &&& (0xFFFFFFFF : UInt64))) >>> 32) +
-        (((a &&& (0xFFFFFFFF : UInt64)) * (b >>> 32)) &&& (0xFFFFFFFF : UInt64)) +
-        (((a >>> 32) * (b &&& (0xFFFFFFFF : UInt64))) &&& (0xFFFFFFFF : UInt64))) >>> 32)).toNat =
-      a.toNat * b.toNat / 2^64 := by
-  have ha := a.toNat_lt; have hb := b.toNat_lt
-  have m (x y : Nat) (hx : x < 2^32) (hy : y < 2^32) : x * y < 2^64 :=
-    calc x * y < 2^32 * 2^32 := Nat.mul_lt_mul'' hx hy
-      _ = 2^64 := by decide
-  have e1 : (0xFFFFFFFF : UInt64).toNat = 2^32 - 1 := rfl
-  have hA0 : (a &&& 0xFFFFFFFF).toNat = a.toNat % 2^32 := by
-    rw [UInt64.toNat_and, e1, Nat.and_two_pow_sub_one_eq_mod]
-  have hB0 : (b &&& 0xFFFFFFFF).toNat = b.toNat % 2^32 := by
-    rw [UInt64.toNat_and, e1, Nat.and_two_pow_sub_one_eq_mod]
-  have hA1 : (a >>> 32).toNat = a.toNat / 2^32 := by
-    simp [UInt64.toNat_shiftRight, Nat.shiftRight_eq_div_pow]
-  have hB1 : (b >>> 32).toNat = b.toNat / 2^32 := by
-    simp [UInt64.toNat_shiftRight, Nat.shiftRight_eq_div_pow]
-  have key := mulHi64_aux a.toNat b.toNat
-  have : a.toNat * b.toNat / 2^64 < 2^64 := by
-    rw [Nat.div_lt_iff_lt_mul (by decide)]
-    exact Nat.lt_of_lt_of_le (Nat.mul_lt_mul'' ha hb) (by decide)
-  have b1 := m (a.toNat / 2^32) (b.toNat / 2^32) (by omega) (by omega)
-  have b2 := m (a.toNat % 2^32) (b.toNat / 2^32) (by omega) (by omega)
-  have b3 := m (a.toNat / 2^32) (b.toNat % 2^32) (by omega) (by omega)
-  have b4 := m (a.toNat % 2^32) (b.toNat % 2^32) (by omega) (by omega)
-  simp only [UInt64.toNat_add, UInt64.toNat_mul, UInt64.toNat_shiftRight, hA0, hB0, hA1, hB1,
-    UInt64.toNat_and, e1, Nat.and_two_pow_sub_one_eq_mod, Nat.shiftRight_eq_div_pow,
-    UInt64.toNat_ofNat, Nat.mod_eq_of_lt b1, Nat.mod_eq_of_lt b2, Nat.mod_eq_of_lt b3,
-    Nat.mod_eq_of_lt b4]
-  simp only [Nat.reduceMod, Nat.reducePow] at *
-  generalize a.toNat / 4294967296 * (b.toNat / 4294967296) = p11 at *
-  generalize a.toNat % 4294967296 * (b.toNat / 4294967296) = p01 at *
-  generalize a.toNat / 4294967296 * (b.toNat % 4294967296) = p10 at *
-  generalize a.toNat % 4294967296 * (b.toNat % 4294967296) = p00 at *
-  generalize a.toNat * b.toNat = ab at *
-  omega
+  f (a.mulHi b) (a * b)
 
 private theorem mulHiLo64_eq (a b : UInt64) (f : UInt64 → UInt64 → α) :
     mulHiLo64 a b f = f (.ofBitVec (mulHi a.toBitVec b.toBitVec)) (a * b) := by
   simp only [mulHiLo64]
   congr 1
   apply UInt64.eq_of_toBitVec_eq; apply BitVec.eq_of_toNat_eq
-  rw [UInt64.toNat_toBitVec, toNat_mulHi64]
   have : a.toNat * b.toNat / 2^64 < 2^64 := by
     rw [Nat.div_lt_iff_lt_mul (by decide)]
     exact Nat.lt_of_lt_of_le (Nat.mul_lt_mul'' a.toNat_lt b.toNat_lt) (by decide)
