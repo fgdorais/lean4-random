@@ -4,7 +4,8 @@ Pseudorandom number generators for Lean 4.
 
 This is a half-cell of the [Batteries Cell Network][template]: it follows the toolchains of
 [Batteries](https://github.com/leanprover-community/batteries) and can be safely imported
-together with Batteries and the other cells, but it doesn't require Batteries.
+together with Batteries and the other cells, but it doesn't require Batteries. Its only
+requirement is the half-cell [lean4-scalar-arrays](https://github.com/fgdorais/lean4-scalar-arrays).
 
 ## Contents
 
@@ -13,8 +14,9 @@ together with Batteries and the other cells, but it doesn't require Batteries.
   configurations, and a `Std.Stream` interface. Seeding follows the reference implementations,
   so outputs agree with `std::mt19937`, `std::mt19937_64` and NumPy's `MT19937`.
 - `Random.MersenneTwister.MT19937`: fast implementations of MT19937 and MT19937-64 on `UInt32`
-  and `UInt64` words (`MT19937` and `MT19937_64`), with the same outputs as the generic ones and
-  conversions to and from their states. Besides `next`, they have `fold` and `fill`, which
+  and `UInt64` words (`MT19937` and `MT19937_64`), with their state stored unboxed in a
+  `UInt32Array` or `UInt64Array`, the same outputs as the generic ones and conversions to and
+  from their states. Besides `next`, they have `fold` and `fill`, which
   generate many words at once by twisting whole blocks in one loop. All of this is proved to agree
   with the generic implementation.
 - `Random.Philox`: a generic implementation of the counter-based Philox generators of Salmon,
