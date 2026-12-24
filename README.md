@@ -22,6 +22,8 @@ requirement is the half-cell [lean4-scalar-arrays](https://github.com/fgdorais/l
   from their states. Besides `next`, they have `fold` and `fill`, which
   generate many words at once by twisting whole blocks in one loop. All of this is proved to agree
   with the generic implementation.
+- `Random.MersenneTwister.InitByArray`: `MT19937.initByArray`, the `init_by_array` seeding of the
+  reference implementation of MT19937, as used by Python and by NumPy's legacy seeding with arrays.
 - `Random.Philox`: a generic implementation of the counter-based Philox generators of Salmon,
   Moraes, Dror and Shaw, with the Philox4x32-10, Philox4x64-10, Philox2x32-10 and Philox2x64-10
   configurations and a `Std.Stream` interface. The bijection `Config.philox` computes any block of
@@ -49,15 +51,22 @@ requirement is the half-cell [lean4-scalar-arrays](https://github.com/fgdorais/l
   fast versions (`Ranlux24`, `Ranlux48` and `KnuthB`) on top of the fast base engines, proved to
   agree with the generic ones.
 
-- `Random.MersenneTwister.InitByArray`: `MT19937.initByArray`, the `init_by_array` seeding of the
-  reference implementation of MT19937, as used by Python and by NumPy's legacy seeding with arrays.
+The random numbers of other languages are reproduced exactly: from the same seed, these give the
+same values as the original functions, in the same order. Python's `gauss`, `normalvariate` and
+`expovariate` and R's `rnorm` call the C library's `log`, `exp`, `sin` or `cos`, as the originals
+do, so they agree when both run on the same platform.
+
+- `Random.Java`: Java's `java.util.Random`, a 48-bit linear congruential generator, with `nextInt`,
+  `nextLong`, their bounded versions, `nextBoolean`, `nextFloat`, `nextDouble`, `nextGaussian`
+  (with fdlibm's `log`, as `StrictMath.log`), `nextBytes` and `Collections.shuffle`, which give the
+  same values as Java.
 - `Random.Python`: Python's `random` module (`random.Random`) on top of `MT19937`: seeding from an
   integer, `random`, `getrandbits`, `randrange`, `randint`, `choice`, `choices`, `shuffle`,
   `sample`, `uniform`, `gauss`, `normalvariate`, `expovariate` and `randbytes`, which give the same
-  values as CPython from the same seed.
+  values as CPython.
 - `Random.R`: R's default random numbers (`"Mersenne-Twister"`, `"Inversion"` and `"Rejection"`)
   on top of `MT19937`: `set.seed`, `runif`, `rnorm`, `sample` and `qnorm`, which give the same
-  values as R from the same seed.
+  values as R.
 
 All the generators and adaptors of the C++ standard library `<random>` are included, and each
 predefined engine gives the 10000th output that the C++ standard requires.

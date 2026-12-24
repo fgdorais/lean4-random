@@ -4,6 +4,7 @@ public import Random.DiscardBlock
 public import Random.DiscardBlock.Ranlux
 public import Random.Engine
 public import Random.IndependentBits
+public import Random.Java
 public import Random.LinearCongruential
 public import Random.LinearCongruential.MinStd
 public import Random.MersenneTwister
