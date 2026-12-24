@@ -13,7 +13,12 @@ seeding with seed 4357 (see `RandomTest.MersenneTwister`). -/
 
 #guard (MT19937.init 5489).next.1 == 3499211612
 #guard (MT19937_64.init 5489).next.1 == 14514284786278117030
-#guard (MT19937.init).next.1 == 4293858116
+#guard (MT19937.init 4357).next.1 == 4293858116
+
+/-! The default seeds are `5489`, as for `std::mt19937` and `std::mt19937_64`. -/
+
+#guard (MT19937.init).next.1 == 3499211612
+#guard (MT19937_64.init).next.1 == 14514284786278117030
 
 /-! Agreement with the generic implementation. -/
 

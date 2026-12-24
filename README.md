@@ -12,19 +12,25 @@ requirement is the half-cell [lean4-scalar-arrays](https://github.com/fgdorais/l
 - `Random.MersenneTwister`: a generic implementation of the Mersenne Twister generator of
   Matsumoto and Nishimura, with the standard 32-bit MT19937 and 64-bit MT19937-64
   configurations, and a `Std.Stream` interface. Seeding follows the reference implementations,
-  so outputs agree with `std::mt19937`, `std::mt19937_64` and NumPy's `MT19937`.
+  with the same default seed `5489`, so outputs agree with `std::mt19937` and `std::mt19937_64`,
+  and with NumPy's legacy seeding (`RandomState(seed)` or `MT19937()._legacy_seeding(seed)`).
+  NumPy's `MT19937(seed)` and `default_rng(seed)` hash their seeds with `SeedSequence` instead,
+  which is not implemented.
 - `Random.MersenneTwister.MT19937`: fast implementations of MT19937 and MT19937-64 on `UInt32`
   and `UInt64` words (`MT19937` and `MT19937_64`), with their state stored unboxed in a
   `UInt32Array` or `UInt64Array`, the same outputs as the generic ones and conversions to and
   from their states. Besides `next`, they have `fold` and `fill`, which
   generate many words at once by twisting whole blocks in one loop. All of this is proved to agree
   with the generic implementation.
+- `Random.MersenneTwister.InitByArray`: `MT19937.initByArray`, the `init_by_array` seeding of the
+  reference implementation of MT19937, as used by Python and by NumPy's legacy seeding with arrays.
 - `Random.Philox`: a generic implementation of the counter-based Philox generators of Salmon,
   Moraes, Dror and Shaw, with the Philox4x32-10, Philox4x64-10, Philox2x32-10 and Philox2x64-10
   configurations and a `Std.Stream` interface. The bijection `Config.philox` computes any block of
   output directly from a key and a counter. The engine follows `std::philox_engine` from C++26,
   so outputs agree with `std::philox4x32` and `std::philox4x64`, and the bijections agree with
-  the Random123 library.
+  the Random123 library. NumPy's `Philox(key=k, counter=c)` increments its counter before each
+  block, so it gives the same outputs as `Philox4x64.ofKey k` with the counter `c + 1`.
 - `Random.Philox.Philox4`: fast implementations of Philox4x32-10 and Philox4x64-10 on `UInt32` and
   `UInt64` words (`Philox4x32` and `Philox4x64`), with the same outputs as the generic ones and
   conversions to and from their states. All of this is proved to agree with the generic
@@ -44,6 +50,23 @@ requirement is the half-cell [lean4-scalar-arrays](https://github.com/fgdorais/l
   `knuth_b` configurations. `Random.DiscardBlock.Ranlux` and `Random.ShuffleOrder.KnuthB` have
   fast versions (`Ranlux24`, `Ranlux48` and `KnuthB`) on top of the fast base engines, proved to
   agree with the generic ones.
+
+The random numbers of other languages are reproduced exactly: from the same seed, these give the
+same values as the original functions, in the same order. Python's `gauss`, `normalvariate` and
+`expovariate` and R's `rnorm` call the C library's `log`, `exp`, `sin` or `cos`, as the originals
+do, so they agree when both run on the same platform.
+
+- `Random.Java`: Java's `java.util.Random`, a 48-bit linear congruential generator, with `nextInt`,
+  `nextLong`, their bounded versions, `nextBoolean`, `nextFloat`, `nextDouble`, `nextGaussian`
+  (with fdlibm's `log`, as `StrictMath.log`), `nextBytes` and `Collections.shuffle`, which give the
+  same values as Java.
+- `Random.Python`: Python's `random` module (`random.Random`) on top of `MT19937`: seeding from an
+  integer, `random`, `getrandbits`, `randrange`, `randint`, `choice`, `choices`, `shuffle`,
+  `sample`, `uniform`, `gauss`, `normalvariate`, `expovariate` and `randbytes`, which give the same
+  values as CPython.
+- `Random.R`: R's default random numbers (`"Mersenne-Twister"`, `"Inversion"` and `"Rejection"`)
+  on top of `MT19937`: `set.seed`, `runif`, `rnorm`, `sample` and `qnorm`, which give the same
+  values as R.
 
 All the generators and adaptors of the C++ standard library `<random>` are included, and each
 predefined engine gives the 10000th output that the C++ standard requires.
