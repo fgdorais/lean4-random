@@ -2,11 +2,19 @@
  "schema": 1,
  "repo": "fgdorais/lean4-random",
  "branch": "main",
- "sha": "250ed41e62bb72f710c05e77e810c1a5f1df2962",
- "run": "https://github.com/fgdorais/lean4-random/actions/runs/51613887592",
- "time": "2026-12-24T15:23:37+00:00",
+ "sha": "927524ff24201acee30b19c2fe935c76e1dbbb88",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51672495410",
+ "time": "2026-12-24T21:49:17+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
- "packages": [],
+ "packages": [
+  {
+   "name": "\u00ablean4-scalar-arrays\u00bb",
+   "url": "https://github.com/fgdorais/lean4-scalar-arrays",
+   "rev": "710f2b60d93cd5f01855f5ff252a99d47e0ad6ed",
+   "inputRev": "main",
+   "subDir": null
+  }
+ ],
  "modules": [
   "Random",
   "Random.MersenneTwister",
@@ -19,8 +27,8 @@
   "RandomTest.Philox"
  ],
  "declarations": {
-  "count": 427,
-  "sha256": "29f64a7e1211447893c27a9bf3e3d015cbc217d3339651498d7211445137e57a",
+  "count": 469,
+  "sha256": "e86ebc3e034bf57f20b7b7a3abdd07ff9cc905614034e53f2b58c586ee0edc90",
   "file": "main.decls.txt"
  }
 }
