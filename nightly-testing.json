@@ -2,11 +2,19 @@
  "schema": 1,
  "repo": "fgdorais/lean4-random",
  "branch": "nightly-testing",
- "sha": "4fbff38fc6ea72d95fa08ab2799c4967e78cbe22",
- "run": "https://github.com/fgdorais/lean4-random/actions/runs/51664015331",
- "time": "2026-12-24T20:46:23+00:00",
+ "sha": "c66f9df191dbdb47703ef65ef4768c3c3cf5a0ec",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51676506524",
+ "time": "2026-12-24T22:17:27+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-23",
- "packages": [],
+ "packages": [
+  {
+   "name": "\u00ablean4-scalar-arrays\u00bb",
+   "url": "https://github.com/fgdorais/lean4-scalar-arrays",
+   "rev": "aed19ff522a34879bf5ae98b916bc1013564aa98",
+   "inputRev": "nightly-testing",
+   "subDir": null
+  }
+ ],
  "modules": [
   "Random",
   "Random.MersenneTwister",
@@ -19,8 +27,8 @@
   "RandomTest.Philox"
  ],
  "declarations": {
-  "count": 427,
-  "sha256": "29f64a7e1211447893c27a9bf3e3d015cbc217d3339651498d7211445137e57a",
+  "count": 469,
+  "sha256": "e86ebc3e034bf57f20b7b7a3abdd07ff9cc905614034e53f2b58c586ee0edc90",
   "file": "nightly-testing.decls.txt"
  }
 }

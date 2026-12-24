@@ -26,32 +26,40 @@ Random.MersenneTwister.MT19937
 Random.MersenneTwister.MT19937.casesOn
 Random.MersenneTwister.MT19937.ctorIdx
 Random.MersenneTwister.MT19937.data
-Random.MersenneTwister.MT19937.emit	16048488234275720032
+Random.MersenneTwister.MT19937.emit	13371534800135294463
+Random.MersenneTwister.MT19937.emit.congr_simp	4838143619281358660
+Random.MersenneTwister.MT19937.ext	7348076536571018550
+Random.MersenneTwister.MT19937.ext_iff	2942015602064840289
 Random.MersenneTwister.MT19937.fill	2212514517518754466
 Random.MersenneTwister.MT19937.fill_succ	831561346798966961
 Random.MersenneTwister.MT19937.fill_zero	15714277087007326051
 Random.MersenneTwister.MT19937.fold	6153394614741641755
 Random.MersenneTwister.MT19937.fold_succ	9855112897876672624
 Random.MersenneTwister.MT19937.fold_zero	4519852642835520154
-Random.MersenneTwister.MT19937.getElem_update_of_lt	6848632787119607158
+Random.MersenneTwister.MT19937.getElem_update_of_lt	9778906750495711621
 Random.MersenneTwister.MT19937.index
+Random.MersenneTwister.MT19937.index_ofVector	6407406409465637717
 Random.MersenneTwister.MT19937.index_update	11234750307197931992
 Random.MersenneTwister.MT19937.index_update_624	3411844554456394268
 Random.MersenneTwister.MT19937.init	4931671192458793796
 Random.MersenneTwister.MT19937.instStreamUInt32
 Random.MersenneTwister.MT19937.mix	9090574479348771530
 Random.MersenneTwister.MT19937.mk
-Random.MersenneTwister.MT19937.mk.inj	16405079590761314605
-Random.MersenneTwister.MT19937.mk.injEq	678257249194204797
+Random.MersenneTwister.MT19937.mk.congr_simp	10403873728122162307
+Random.MersenneTwister.MT19937.mk.inj	8622525122698548422
+Random.MersenneTwister.MT19937.mk.injEq	11183744479899065555
 Random.MersenneTwister.MT19937.mk.noConfusion
-Random.MersenneTwister.MT19937.mk.sizeOf_spec	17696392008116813381
+Random.MersenneTwister.MT19937.mk.sizeOf_spec	7928989970543885306
 Random.MersenneTwister.MT19937.next	13052711670016284000
 Random.MersenneTwister.MT19937.noConfusion
 Random.MersenneTwister.MT19937.noConfusionType
 Random.MersenneTwister.MT19937.ofState	3016395830191535663
 Random.MersenneTwister.MT19937.ofState_toState	6439074029900247145
+Random.MersenneTwister.MT19937.ofVector
+Random.MersenneTwister.MT19937.ofVector_toVector	1664517399148635671
 Random.MersenneTwister.MT19937.rec
 Random.MersenneTwister.MT19937.recOn
+Random.MersenneTwister.MT19937.size_data	2371200693708292525
 Random.MersenneTwister.MT19937.temper	10111092915186140035
 Random.MersenneTwister.MT19937.toBitVec_next_fst	5470451625157398433
 Random.MersenneTwister.MT19937.toState	2208626107027486357
@@ -60,45 +68,57 @@ Random.MersenneTwister.MT19937.toState_next_snd	2624815828905892541
 Random.MersenneTwister.MT19937.toState_ofState	16648195285899925113
 Random.MersenneTwister.MT19937.toState_twist	15054586469817354735
 Random.MersenneTwister.MT19937.toState_update	14049288983076505624
+Random.MersenneTwister.MT19937.toVector
+Random.MersenneTwister.MT19937.toVector_ofVector	12250620813150077588
+Random.MersenneTwister.MT19937.toVector_twist	12989038915399769658
 Random.MersenneTwister.MT19937.twist	17149087301440738268
-Random.MersenneTwister.MT19937.twistBlock	10947530493277545970
-Random.MersenneTwister.MT19937.twistBlock_eq	4588670352143762411
-Random.MersenneTwister.MT19937.twist_data	9148394752365477490
-Random.MersenneTwister.MT19937.twist_hi	7647081788113927027
-Random.MersenneTwister.MT19937.twist_last	11988725739293667484
-Random.MersenneTwister.MT19937.twist_lo	3935486589566460108
+Random.MersenneTwister.MT19937.twistBlock	9530392150624066703
+Random.MersenneTwister.MT19937.twistBlock.congr_simp	13998668131486214233
+Random.MersenneTwister.MT19937.twistBlock_eq	7719479923093402252
+Random.MersenneTwister.MT19937.twist_hi	15337297551237775601
+Random.MersenneTwister.MT19937.twist_last	10027675190517291839
+Random.MersenneTwister.MT19937.twist_lo	2577795498880952409
+Random.MersenneTwister.MT19937.twist_ofVector	7026155854431674480
 Random.MersenneTwister.MT19937.update	3179622754806066925
 Random.MersenneTwister.MT19937.update_add	7039402832872059601
 Random.MersenneTwister.MT19937_64
 Random.MersenneTwister.MT19937_64.casesOn
 Random.MersenneTwister.MT19937_64.ctorIdx
 Random.MersenneTwister.MT19937_64.data
-Random.MersenneTwister.MT19937_64.emit	6364030363183756273
+Random.MersenneTwister.MT19937_64.emit	17567292408606264835
+Random.MersenneTwister.MT19937_64.emit.congr_simp	9565942818288663092
+Random.MersenneTwister.MT19937_64.ext	17990397419209362971
+Random.MersenneTwister.MT19937_64.ext_iff	15075444862669457234
 Random.MersenneTwister.MT19937_64.fill	387807587054436075
 Random.MersenneTwister.MT19937_64.fill_succ	2335731294194467023
 Random.MersenneTwister.MT19937_64.fill_zero	3031312021975422022
 Random.MersenneTwister.MT19937_64.fold	15027720938510706312
 Random.MersenneTwister.MT19937_64.fold_succ	2453386384330621417
 Random.MersenneTwister.MT19937_64.fold_zero	18396309538461642056
-Random.MersenneTwister.MT19937_64.getElem_update_of_lt	8026413250955433708
+Random.MersenneTwister.MT19937_64.getElem_update_of_lt	13927942198994997896
 Random.MersenneTwister.MT19937_64.index
+Random.MersenneTwister.MT19937_64.index_ofVector	9964512432184785314
 Random.MersenneTwister.MT19937_64.index_update	3590997793442153892
 Random.MersenneTwister.MT19937_64.index_update_312	7763372907928611519
 Random.MersenneTwister.MT19937_64.init	8387776698362677106
 Random.MersenneTwister.MT19937_64.instStreamUInt64
 Random.MersenneTwister.MT19937_64.mix	1782748979771101979
 Random.MersenneTwister.MT19937_64.mk
-Random.MersenneTwister.MT19937_64.mk.inj	734396521610245225
-Random.MersenneTwister.MT19937_64.mk.injEq	3724183829226587489
+Random.MersenneTwister.MT19937_64.mk.congr_simp	16566456313196619203
+Random.MersenneTwister.MT19937_64.mk.inj	2115165063838785187
+Random.MersenneTwister.MT19937_64.mk.injEq	1862938097875737370
 Random.MersenneTwister.MT19937_64.mk.noConfusion
-Random.MersenneTwister.MT19937_64.mk.sizeOf_spec	3675394528617825555
+Random.MersenneTwister.MT19937_64.mk.sizeOf_spec	16267108083201454431
 Random.MersenneTwister.MT19937_64.next	18364336132078799552
 Random.MersenneTwister.MT19937_64.noConfusion
 Random.MersenneTwister.MT19937_64.noConfusionType
 Random.MersenneTwister.MT19937_64.ofState	15200271917933476690
 Random.MersenneTwister.MT19937_64.ofState_toState	11238615256288634018
+Random.MersenneTwister.MT19937_64.ofVector
+Random.MersenneTwister.MT19937_64.ofVector_toVector	13170627469693479951
 Random.MersenneTwister.MT19937_64.rec
 Random.MersenneTwister.MT19937_64.recOn
+Random.MersenneTwister.MT19937_64.size_data	9879381019592768538
 Random.MersenneTwister.MT19937_64.temper	17653051056599688017
 Random.MersenneTwister.MT19937_64.toBitVec_next_fst	3122835478391672788
 Random.MersenneTwister.MT19937_64.toState	7421324115753670809
@@ -107,13 +127,17 @@ Random.MersenneTwister.MT19937_64.toState_next_snd	7594626400388675995
 Random.MersenneTwister.MT19937_64.toState_ofState	10170771343086255627
 Random.MersenneTwister.MT19937_64.toState_twist	11741756141811884840
 Random.MersenneTwister.MT19937_64.toState_update	8862345861210570780
+Random.MersenneTwister.MT19937_64.toVector
+Random.MersenneTwister.MT19937_64.toVector_ofVector	8765808515547617985
+Random.MersenneTwister.MT19937_64.toVector_twist	12560699310882360241
 Random.MersenneTwister.MT19937_64.twist	9239717930909078457
-Random.MersenneTwister.MT19937_64.twistBlock	17981876287733206587
-Random.MersenneTwister.MT19937_64.twistBlock_eq	18208501296093655841
-Random.MersenneTwister.MT19937_64.twist_data	9713156282533905009
-Random.MersenneTwister.MT19937_64.twist_hi	10894844477227989842
-Random.MersenneTwister.MT19937_64.twist_last	1750041333230590674
-Random.MersenneTwister.MT19937_64.twist_lo	5974863977193350370
+Random.MersenneTwister.MT19937_64.twistBlock	10157112508121741071
+Random.MersenneTwister.MT19937_64.twistBlock.congr_simp	10016643089956503238
+Random.MersenneTwister.MT19937_64.twistBlock_eq	10711148754766668260
+Random.MersenneTwister.MT19937_64.twist_hi	5643294450854493784
+Random.MersenneTwister.MT19937_64.twist_last	2465504541624017394
+Random.MersenneTwister.MT19937_64.twist_lo	6738552745175805497
+Random.MersenneTwister.MT19937_64.twist_ofVector	12248094209351244149
 Random.MersenneTwister.MT19937_64.update	12298977713871078518
 Random.MersenneTwister.MT19937_64.update_add	13742450019090175360
 Random.MersenneTwister.State
@@ -283,4 +307,3 @@ Random.Philox.philox2x32
 Random.Philox.philox2x64
 Random.Philox.philox4x32
 Random.Philox.philox4x64
-Vector.uget.congr_simp	17931240956082132122
