@@ -1,26 +1,23 @@
 {
  "schema": 1,
- "repo": "leanprover-community/batteries-cell-template",
+ "repo": "fgdorais/lean4-random",
  "branch": "main",
- "sha": "1aa24e1530ec08040b1485e9374ca8ce0016589e",
- "run": "https://github.com/leanprover-community/batteries-cell-template/actions/runs/51460956591",
- "time": "2026-12-23T23:13:41+00:00",
+ "sha": "10f03248101a3218f07c92b9c77bb5e2df37de37",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51473223576",
+ "time": "2026-12-24T00:29:09+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
- "packages": [
-  {
-   "name": "batteries",
-   "url": "https://github.com/leanprover-community/batteries",
-   "rev": "68cbc0b79257c340e05a8f82ff891b647cd741b1",
-   "inputRev": "main",
-   "subDir": null
-  }
- ],
+ "packages": [],
  "modules": [
-  "BatteriesCell"
+  "Random",
+  "Random.MersenneTwister",
+  "Random.MersenneTwister.MT19937",
+  "RandomTest",
+  "RandomTest.MT19937",
+  "RandomTest.MersenneTwister"
  ],
  "declarations": {
-  "count": 0,
-  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "count": 222,
+  "sha256": "4019f047a749728ec682c9fc21bd387f2028ac21a574553673b58822998e8477",
   "file": "main.decls.txt"
  }
 }
