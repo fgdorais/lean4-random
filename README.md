@@ -49,6 +49,13 @@ requirement is the half-cell [lean4-scalar-arrays](https://github.com/fgdorais/l
   fast versions (`Ranlux24`, `Ranlux48` and `KnuthB`) on top of the fast base engines, proved to
   agree with the generic ones.
 
+- `Random.MersenneTwister.InitByArray`: `MT19937.initByArray`, the `init_by_array` seeding of the
+  reference implementation of MT19937, as used by Python and by NumPy's legacy seeding with arrays.
+- `Random.Python`: Python's `random` module (`random.Random`) on top of `MT19937`: seeding from an
+  integer, `random`, `getrandbits`, `randrange`, `randint`, `choice`, `choices`, `shuffle`,
+  `sample`, `uniform`, `gauss`, `normalvariate`, `expovariate` and `randbytes`, which give the same
+  values as CPython from the same seed.
+
 All the generators and adaptors of the C++ standard library `<random>` are included, and each
 predefined engine gives the 10000th output that the C++ standard requires.
 
