@@ -18,8 +18,9 @@ refinements. Parameters for the standard 32-bit MT19937 and 64-bit MT19937-64 al
 provided. A `Std.Stream` interface is provided.
 
 Use `mt19937.init seed` to create a MT19937 PRNG with a 32 bit seed value; use
-`mt19937_64.init seed` to create a MT19937-64 PRNG with a 64 bit seed value. If omitted, default
-seed choices will be used.
+`mt19937_64.init seed` to create a MT19937-64 PRNG with a 64 bit seed value. If omitted, the seed
+is `5489`, the default seed of the reference implementations and of `std::mt19937` and
+`std::mt19937_64`.
 
 Sample usage:
 ```
@@ -27,9 +28,9 @@ import Random.MersenneTwister
 
 open Random.MersenneTwister
 
-def mtgen := mt19937.init -- default seed 4357
+def mtgen := mt19937.init -- default seed 5489
 
-#eval mtgen.next.1 -- 4293858116
+#eval mtgen.next.1 -- 3499211612
 ```
 
 ### References:
@@ -153,7 +154,7 @@ instance (cfg) : Engine (State cfg) (BitVec cfg.wordSize) where
   temperingShifts := (11, 7, 15, 18)
   temperingMasks := (0xffffffff, 0x9d2c5680, 0xefc60000)
   initMult := 1812433253
-  initSeed := 4357
+  initSeed := 5489
 
 /-- 64 bit Mersenne Twister (MT19937-64) configuration. -/
 @[expose, reducible] def mt19937_64 : Config where
@@ -165,4 +166,4 @@ instance (cfg) : Engine (State cfg) (BitVec cfg.wordSize) where
   temperingShifts := (29, 17, 37, 43)
   temperingMasks := (0x5555555555555555, 0x71d67fffeda60000, 0xfff7eee000000000)
   initMult := 6364136223846793005
-  initSeed := 19650218
+  initSeed := 5489

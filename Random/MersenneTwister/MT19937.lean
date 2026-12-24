@@ -76,8 +76,8 @@ attribute [simp] size_data
     s = t := by
   cases s; cases t; cases hd; cases hi; rfl
 
-/-- MT19937 initialization given an optional seed (default `4357`, as for `mt19937`). -/
-def init (seed : UInt32 := 4357) : MT19937 :=
+/-- MT19937 initialization given an optional seed (default `5489`, as for `mt19937`). -/
+def init (seed : UInt32 := 5489) : MT19937 :=
   let ⟨data, h⟩ := loop seed (.emptyWithCapacity 624) (by simp)
   ⟨data, h, 0⟩
 where
@@ -597,8 +597,8 @@ attribute [simp] size_data
     s = t := by
   cases s; cases t; cases hd; cases hi; rfl
 
-/-- MT19937-64 initialization given an optional seed (default `19650218`, as for `mt19937_64`). -/
-def init (seed : UInt64 := 19650218) : MT19937_64 :=
+/-- MT19937-64 initialization given an optional seed (default `5489`, as for `mt19937_64`). -/
+def init (seed : UInt64 := 5489) : MT19937_64 :=
   let ⟨data, h⟩ := loop seed (.emptyWithCapacity 312) (by simp)
   ⟨data, h, 0⟩
 where
