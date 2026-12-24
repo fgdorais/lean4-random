@@ -12,7 +12,10 @@ requirement is the half-cell [lean4-scalar-arrays](https://github.com/fgdorais/l
 - `Random.MersenneTwister`: a generic implementation of the Mersenne Twister generator of
   Matsumoto and Nishimura, with the standard 32-bit MT19937 and 64-bit MT19937-64
   configurations, and a `Std.Stream` interface. Seeding follows the reference implementations,
-  so outputs agree with `std::mt19937`, `std::mt19937_64` and NumPy's `MT19937`.
+  with the same default seed `5489`, so outputs agree with `std::mt19937` and `std::mt19937_64`,
+  and with NumPy's legacy seeding (`RandomState(seed)` or `MT19937()._legacy_seeding(seed)`).
+  NumPy's `MT19937(seed)` and `default_rng(seed)` hash their seeds with `SeedSequence` instead,
+  which is not implemented.
 - `Random.MersenneTwister.MT19937`: fast implementations of MT19937 and MT19937-64 on `UInt32`
   and `UInt64` words (`MT19937` and `MT19937_64`), with their state stored unboxed in a
   `UInt32Array` or `UInt64Array`, the same outputs as the generic ones and conversions to and
@@ -24,7 +27,8 @@ requirement is the half-cell [lean4-scalar-arrays](https://github.com/fgdorais/l
   configurations and a `Std.Stream` interface. The bijection `Config.philox` computes any block of
   output directly from a key and a counter. The engine follows `std::philox_engine` from C++26,
   so outputs agree with `std::philox4x32` and `std::philox4x64`, and the bijections agree with
-  the Random123 library.
+  the Random123 library. NumPy's `Philox(key=k, counter=c)` increments its counter before each
+  block, so it gives the same outputs as `Philox4x64.ofKey k` with the counter `c + 1`.
 - `Random.Philox.Philox4`: fast implementations of Philox4x32-10 and Philox4x64-10 on `UInt32` and
   `UInt64` words (`Philox4x32` and `Philox4x64`), with the same outputs as the generic ones and
   conversions to and from their states. All of this is proved to agree with the generic

@@ -94,3 +94,11 @@ private def take [Std.Stream σ α] (s : σ) : Nat → List α × σ
   let s := philox4x64.init.update 7
   (Philox4x64.ofState s).toState.output == s.output &&
     (Philox4x64.ofState s).next.1.toBitVec == s.next.1
+
+/-! NumPy's `Philox(key=[0x1234, 0x5678], counter=5)` increments its counter before each block, so
+its outputs `random_raw(5)` are those of `Philox4x64` from the counter `6`. -/
+
+#guard
+  let (xs, _) := take (Philox4x64.ofKey #v[0x1234, 0x5678] #v[6, 0, 0, 0]) 5
+  xs == [710346336471184049, 7781835020499526211, 3027373716814766943, 1743934459308667077,
+    13495255824282023624]
