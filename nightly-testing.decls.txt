@@ -120,6 +120,40 @@ Random.IndependentBits.instStreamStateBitVec
 Random.IndependentBits.ofEngine
 Random.IndependentBits.params
 Random.IndependentBits.params.ofCount
+Random.Java.Random
+Random.Java.Random.casesOn
+Random.Java.Random.ctorIdx
+Random.Java.Random.instInhabited
+Random.Java.Random.mask	6909644949462545738
+Random.Java.Random.mk
+Random.Java.Random.mk.inj	208448152338460920
+Random.Java.Random.mk.injEq	1937988499292551738
+Random.Java.Random.mk.noConfusion
+Random.Java.Random.mk.sizeOf_spec	10092575996263569640
+Random.Java.Random.multiplier	6909644949462545738
+Random.Java.Random.new	730600331025626033
+Random.Java.Random.next	16137363155600787888
+Random.Java.Random.nextBoolean	17209763837978469957
+Random.Java.Random.nextBytes	886664035406468085
+Random.Java.Random.nextDouble	9354436368339907746
+Random.Java.Random.nextDoubleBelow	1943238846485400090
+Random.Java.Random.nextDoubleRange	14172329295525477582
+Random.Java.Random.nextFloat	13311988750908234390
+Random.Java.Random.nextGaussian	9354436368339907746
+Random.Java.Random.nextInt	8655635045367727046
+Random.Java.Random.nextIntBelow	13484478719724708281
+Random.Java.Random.nextIntRange	17062972500172405237
+Random.Java.Random.nextLong	11992756590113732642
+Random.Java.Random.nextLongBelow	17125704280967615430
+Random.Java.Random.nextLongRange	10526162245425655389
+Random.Java.Random.nextNextGaussian
+Random.Java.Random.noConfusion
+Random.Java.Random.noConfusionType
+Random.Java.Random.rec
+Random.Java.Random.recOn
+Random.Java.Random.seed
+Random.Java.Random.shuffle	14670874400539472315
+Random.Java.Random.strictLog	14439825383489038388
 Random.LinearCongruential.Config
 Random.LinearCongruential.Config.casesOn
 Random.LinearCongruential.Config.ctorIdx
@@ -235,7 +269,8 @@ Random.MersenneTwister.MT19937.index
 Random.MersenneTwister.MT19937.index_ofVector	6407406409465637717
 Random.MersenneTwister.MT19937.index_update	11234750307197931992
 Random.MersenneTwister.MT19937.index_update_624	3411844554456394268
-Random.MersenneTwister.MT19937.init	4931671192458793796
+Random.MersenneTwister.MT19937.init	9698110929141009970
+Random.MersenneTwister.MT19937.initByArray	1076216447617669628
 Random.MersenneTwister.MT19937.instEngineUInt32
 Random.MersenneTwister.MT19937.instStreamUInt32
 Random.MersenneTwister.MT19937.mix	9090574479348771530
@@ -296,7 +331,7 @@ Random.MersenneTwister.MT19937_64.index
 Random.MersenneTwister.MT19937_64.index_ofVector	9964512432184785314
 Random.MersenneTwister.MT19937_64.index_update	3590997793442153892
 Random.MersenneTwister.MT19937_64.index_update_312	7763372907928611519
-Random.MersenneTwister.MT19937_64.init	8387776698362677106
+Random.MersenneTwister.MT19937_64.init	133225096369849279
 Random.MersenneTwister.MT19937_64.instEngineUInt64
 Random.MersenneTwister.MT19937_64.instStreamUInt64
 Random.MersenneTwister.MT19937_64.mix	1782748979771101979
@@ -511,6 +546,64 @@ Random.Philox.philox2x32
 Random.Philox.philox2x64
 Random.Philox.philox4x32
 Random.Philox.philox4x64
+Random.Python.Random
+Random.Python.Random.casesOn
+Random.Python.Random.choice	16320191083458738167
+Random.Python.Random.choices	14131299898292877536
+Random.Python.Random.choicesCumWeights	4358335565139148345
+Random.Python.Random.choicesWeights	4358335565139148345
+Random.Python.Random.ctorIdx
+Random.Python.Random.expovariate	9021021898720934227
+Random.Python.Random.gauss	10208962822516387025
+Random.Python.Random.gaussNext
+Random.Python.Random.getrandbits	2875838744299890376
+Random.Python.Random.instInhabited
+Random.Python.Random.mk
+Random.Python.Random.mk.inj	4886235667889869812
+Random.Python.Random.mk.injEq	13820947108505143829
+Random.Python.Random.mk.noConfusion
+Random.Python.Random.mk.sizeOf_spec	7027608387339951958
+Random.Python.Random.mt
+Random.Python.Random.next	8541048995826580966
+Random.Python.Random.noConfusion
+Random.Python.Random.noConfusionType
+Random.Python.Random.normalvariate	10208962822516387025
+Random.Python.Random.randbelow	2875838744299890376
+Random.Python.Random.randbytes	4987623608402655668
+Random.Python.Random.randint	7588751896401630969
+Random.Python.Random.random	15045364202103271496
+Random.Python.Random.randrange	6811022489581802400
+Random.Python.Random.rec
+Random.Python.Random.recOn
+Random.Python.Random.sample	5166004841006873586
+Random.Python.Random.seed	15639494335405209513
+Random.Python.Random.seedKey	2137980011352466846
+Random.Python.Random.shuffle	12864270797655544430
+Random.Python.Random.uniform	10981480692896768799
+Random.R.RNG
+Random.R.RNG.casesOn
+Random.R.RNG.ctorIdx
+Random.R.RNG.instInhabited
+Random.R.RNG.mk
+Random.R.RNG.mk.inj	5695107158601332775
+Random.R.RNG.mk.injEq	11791485780630905791
+Random.R.RNG.mk.noConfusion
+Random.R.RNG.mk.sizeOf_spec	16608679614872857542
+Random.R.RNG.mt
+Random.R.RNG.noConfusion
+Random.R.RNG.noConfusionType
+Random.R.RNG.normRand	14221518128236720996
+Random.R.RNG.qnorm	14439825383489038388
+Random.R.RNG.rbits	11343331052775871650
+Random.R.RNG.rec
+Random.R.RNG.recOn
+Random.R.RNG.rnorm	804063493432160463
+Random.R.RNG.runif	804063493432160463
+Random.R.RNG.sample	11062608454171370088
+Random.R.RNG.sampleArray	1191916619231215544
+Random.R.RNG.setSeed	12424081491747694628
+Random.R.RNG.unifIndex	11343331052775871650
+Random.R.RNG.unifRand	14221518128236720996
 Random.ShuffleOrder.Config
 Random.ShuffleOrder.Config.casesOn
 Random.ShuffleOrder.Config.ctorIdx
