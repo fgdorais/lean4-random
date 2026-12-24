@@ -14,8 +14,7 @@ requirement is the half-cell [lean4-scalar-arrays](https://github.com/fgdorais/l
   configurations, and a `Std.Stream` interface. Seeding follows the reference implementations,
   with the same default seed `5489`, so outputs agree with `std::mt19937` and `std::mt19937_64`,
   and with NumPy's legacy seeding (`RandomState(seed)` or `MT19937()._legacy_seeding(seed)`).
-  NumPy's `MT19937(seed)` and `default_rng(seed)` hash their seeds with `SeedSequence` instead,
-  which is not implemented.
+  NumPy's `MT19937(seed)` hashes its seed with `SeedSequence` instead: see `Random.NumPy` below.
 - `Random.MersenneTwister.MT19937`: fast implementations of MT19937 and MT19937-64 on `UInt32`
   and `UInt64` words (`MT19937` and `MT19937_64`), with their state stored unboxed in a
   `UInt32Array` or `UInt64Array`, the same outputs as the generic ones and conversions to and
@@ -53,13 +52,23 @@ requirement is the half-cell [lean4-scalar-arrays](https://github.com/fgdorais/l
 
 The random numbers of other languages are reproduced exactly: from the same seed, these give the
 same values as the original functions, in the same order. Python's `gauss`, `normalvariate` and
-`expovariate` and R's `rnorm` call the C library's `log`, `exp`, `sin` or `cos`, as the originals
-do, so they agree when both run on the same platform.
+`expovariate`, R's `rnorm` and NumPy's normal and exponential samplers call the C library's `log`,
+`log1p`, `exp`, `sin` or `cos`, as the originals do, so they agree when both run on the same
+platform.
 
 - `Random.Java`: Java's `java.util.Random`, a 48-bit linear congruential generator, with `nextInt`,
   `nextLong`, their bounded versions, `nextBoolean`, `nextFloat`, `nextDouble`, `nextGaussian`
   (with fdlibm's `log`, as `StrictMath.log`), `nextBytes` and `Collections.shuffle`, which give the
   same values as Java.
+- `Random.NumPy`: NumPy's `numpy.random`. `SeedSequence` with `spawn`; the bit generators
+  `PCG64` (with `advance` and `jumped`), `PCG64DXSM`, `SFC64`, `MT19937` and `Philox`, seeded
+  through `SeedSequence` as NumPy does, with NumPy's interleaving of 32-bit words; `Generator` on
+  any of them, with `defaultRng seed` for `default_rng(seed)`: `random`, `integers`, `uniform`,
+  `standardNormal`, `normal`, `standardExponential`, `exponential` (by NumPy's ziggurat methods),
+  `shuffle`, `permutation`, `choice` and `bytes`; and the legacy `RandomState`, as used by
+  `np.random.seed`, with `randomSample`, `randint`, `standardNormal` (polar method), `normal`,
+  `standardExponential`, `exponential`, `uniform`, `shuffle`, `permutation`, `choice` and `bytes`.
+  These give the same values as NumPy 2, one value at a time.
 - `Random.Python`: Python's `random` module (`random.Random`) on top of `MT19937`: seeding from an
   integer, `random`, `getrandbits`, `randrange`, `randint`, `choice`, `choices`, `shuffle`,
   `sample`, `uniform`, `gauss`, `normalvariate`, `expovariate` and `randbytes`, which give the same
@@ -88,6 +97,10 @@ open Random.DiscardBlock Random.ShuffleOrder
 
 #eval (Ranlux24.init.update 9999).next.1 -- 9901578
 #eval (KnuthB.init.update 9999).next.1 -- 1112339016
+
+open Random.NumPy
+
+#eval (defaultRng 42).random.1 -- 0.773956
 ```
 
 The Mersenne Twister code comes from `Batteries.Data.Random.MersenneTwister`, where it lived in
