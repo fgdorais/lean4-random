@@ -1,16 +1,6 @@
 {"version": "1.3.0",
  "packagesDir": ".lake/packages",
- "packages":
- [{"url": "https://github.com/leanprover/downstream-lean4",
-   "type": "git",
-   "subDir": "batteries",
-   "scope": "",
-   "rev": "d694a957afae20f844d48d925ab1a534861b7ce4",
-   "name": "batteries",
-   "manifestFile": "lake-manifest.json",
-   "inputRev": "green",
-   "inherited": false,
-   "configFile": "lakefile.toml"}],
- "name": "«batteries-cell-test»",
+ "packages": [],
+ "name": "«lean4-random»",
  "lakeDir": ".lake",
  "fixedToolchain": false}
