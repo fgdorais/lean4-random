@@ -55,6 +55,9 @@ requirement is the half-cell [lean4-scalar-arrays](https://github.com/fgdorais/l
   integer, `random`, `getrandbits`, `randrange`, `randint`, `choice`, `choices`, `shuffle`,
   `sample`, `uniform`, `gauss`, `normalvariate`, `expovariate` and `randbytes`, which give the same
   values as CPython from the same seed.
+- `Random.R`: R's default random numbers (`"Mersenne-Twister"`, `"Inversion"` and `"Rejection"`)
+  on top of `MT19937`: `set.seed`, `runif`, `rnorm`, `sample` and `qnorm`, which give the same
+  values as R from the same seed.
 
 All the generators and adaptors of the C++ standard library `<random>` are included, and each
 predefined engine gives the 10000th output that the C++ standard requires.

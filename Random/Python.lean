@@ -34,7 +34,7 @@ import Random.Python
 
 open Random.Python
 
-#eval (Random.seed 42).random.1 -- 0.6394267984578837
+#eval (Random.seed 42).random.1 -- 0.639427
 #eval (Random.seed 42).randint 1 6 |>.1 -- 6
 ```
 -/
