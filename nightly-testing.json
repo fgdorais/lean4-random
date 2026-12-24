@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/lean4-random",
  "branch": "nightly-testing",
- "sha": "c66f9df191dbdb47703ef65ef4768c3c3cf5a0ec",
- "run": "https://github.com/fgdorais/lean4-random/actions/runs/51676506524",
- "time": "2026-12-24T22:17:27+00:00",
+ "sha": "5128fc4e915b330ad3960bffaeda9652e1d6e841",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51679119263",
+ "time": "2026-12-24T22:35:24+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-23",
  "packages": [
   {
@@ -17,18 +17,29 @@
  ],
  "modules": [
   "Random",
+  "Random.DiscardBlock",
+  "Random.DiscardBlock.Ranlux",
+  "Random.Engine",
+  "Random.IndependentBits",
+  "Random.LinearCongruential",
+  "Random.LinearCongruential.MinStd",
   "Random.MersenneTwister",
   "Random.MersenneTwister.MT19937",
   "Random.Philox",
   "Random.Philox.Philox4",
+  "Random.ShuffleOrder",
+  "Random.ShuffleOrder.KnuthB",
+  "Random.SubtractWithCarry",
+  "Random.SubtractWithCarry.RanluxBase",
   "RandomTest",
+  "RandomTest.Engines",
   "RandomTest.MT19937",
   "RandomTest.MersenneTwister",
   "RandomTest.Philox"
  ],
  "declarations": {
-  "count": 469,
-  "sha256": "e86ebc3e034bf57f20b7b7a3abdd07ff9cc905614034e53f2b58c586ee0edc90",
+  "count": 968,
+  "sha256": "52879b2a71c28566243ad0ecf2764ee2d023d09b40ddfdbb9d4b99a2823729f7",
   "file": "nightly-testing.decls.txt"
  }
 }
