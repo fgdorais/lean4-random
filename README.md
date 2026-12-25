@@ -144,6 +144,12 @@ sampling.
   `nextInt`, `nextLong`, their bounded versions, `nextBoolean`, `nextFloat`, `nextDouble`,
   `nextGaussian` (with fdlibm's `log`, as `StrictMath.log`), `nextBytes` and
   `Collections.shuffle`, which give the same values as Java.
+- `Random.Compat.Julia`: Julia's `Random` standard library, which gives the same values as Julia.
+  - `Random.Compat.Julia.Xoshiro`: Julia's default `Xoshiro` generator, seeded through SHA-256 as
+    `Random.seed!` and `Xoshiro(seed)` seed it, with `jump128` and `jump192`.
+  - `Random.Compat.Julia.Random`: `rand` for bits, `Bool`, `Float64`, `Float32`, integer ranges
+    and collections, the bulk array forms, `randn`, `randexp`, `shuffle`, `randperm` and
+    `randcycle`.
 - `Random.Compat.NumPy`: NumPy's `numpy.random`, which gives the same values as NumPy 2.
   - `Random.Compat.NumPy.BitGenerator`: the bit generators `PCG64`, `PCG64DXSM`, `SFC64`,
     `MT19937` and `Philox`, seeded through `SeedSequence` as NumPy seeds them, with `MT19937`'s
