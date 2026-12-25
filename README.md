@@ -272,6 +272,12 @@ open Random.NumPy
 To pick up a state saved by the original, such as the result of Python's `random.getstate()`, pass
 it to the matching function, here `Random.setstate`.
 
+## Contributing
+
+The open work is listed in [issue #21](https://github.com/fgdorais/lean4-random/issues/21), and
+[CONTRIBUTING.md](CONTRIBUTING.md) explains where new code goes and how it is tested. Please
+comment on the issue before you start.
+
 ## Branches and workflows
 
 The `main` branch is on the toolchain of Batteries `main`, and the `nightly-testing` branch is on
