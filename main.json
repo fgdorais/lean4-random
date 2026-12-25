@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/lean4-random",
  "branch": "main",
- "sha": "d2a182a970c8e29ab4983709b49da794f2ac6737",
- "run": "https://github.com/fgdorais/lean4-random/actions/runs/51701642946",
- "time": "2026-12-25T01:27:41+00:00",
+ "sha": "daa4e0bae59424bbe5c29e64f1ce47e9b64d9f13",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51701903570",
+ "time": "2026-12-25T01:29:43+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [
   {
@@ -91,8 +91,8 @@
   "RandomTest.Xoshiro"
  ],
  "declarations": {
-  "count": 3110,
-  "sha256": "ddafcada535c38ef92c043c39cc922bfb95258e91d9fac932ecf4917815d8801",
+  "count": 3114,
+  "sha256": "5278501c52f26a87d901f3f65f9e8c3ae8586b3fba534f85e655d7646ba81d3f",
   "file": "main.decls.txt"
  }
 }
