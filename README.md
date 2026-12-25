@@ -124,12 +124,16 @@ same values as the original functions, in the same order. Python's `gauss`, `nor
 `expovariate` and R's `rnorm` call the C library's `log`, `exp`, `sin` or `cos`, as the originals
 do, so they agree when both run on the same platform.
 
-- `Random.Compat.Java`: Java's `java.util.Random`, a 48-bit linear congruential generator, with
+Each of these modules only sets up the algorithms of the generic layers above as the original does:
+which engine and seeding, which way of making uniform numbers, and which methods for deviates and
+sampling.
+
+- `Random.Compat.Java`: Java's `java.util.Random`, on the 48-bit generator `Rand48`, with
   `nextInt`, `nextLong`, their bounded versions, `nextBoolean`, `nextFloat`, `nextDouble`,
   `nextGaussian` (with fdlibm's `log`, as `StrictMath.log`), `nextBytes` and
   `Collections.shuffle`, which give the same values as Java.
 - `Random.Compat.Python`: Python's `random` module (`random.Random`) on top of `MT19937`: seeding
-  from an integer, `random`, `getrandbits`, `randrange`, `randint`, `choice`, `choices`,
+  from an integer, a `str` or `bytes`, `random`, `getrandbits`, `randrange`, `randint`, `choice`, `choices`,
   `shuffle`, `sample`, `uniform`, `gauss`, `normalvariate`, `expovariate` and `randbytes`, which
   give the same values as CPython.
 - `Random.Compat.R`: R's default random numbers (`"Mersenne-Twister"`, `"Inversion"` and

@@ -5,6 +5,12 @@ Authors: François G. Dorais
 -/
 module
 
+public import Random.Distribution.Normal
+public import Random.Engine.LinearCongruential.Rand48
+public import Random.Sample.Shuffle
+public import Random.Uniform.Float
+public import Random.Uniform.Int
+
 public section
 
 /-! # Java's `java.util.Random`
@@ -13,9 +19,9 @@ public section
 the same values as the Java methods of the same names, in the same order. Java's `int` and `long`
 results are `Int32` and `Int64`, and its `float` results are `Float32`.
 
-The generator is the linear congruential generator `x ↦ 0x5DEECE66D x + 0xB` modulo `2⁴⁸`, whose
-outputs are the high bits of the state. `Random.new seed` is `new Random(seed)`, which starts from
-`seed ^ 0x5DEECE66D`.
+The generator is the linear congruential generator `x ↦ 0x5DEECE66D x + 0xB` modulo `2⁴⁸`, which
+is `rand48` of `Random.Engine.LinearCongruential`, whose outputs are the high bits of the state.
+`Random.new seed` is `new Random(seed)`, which starts from `seed ^ 0x5DEECE66D`.
 
 The methods follow OpenJDK 21 (`java/util/Random.java` and
 `jdk/internal/util/random/RandomSupport.java`). Those of Java 1.0 to 1.2 have not changed since;
@@ -40,8 +46,8 @@ namespace Random.Java
 /-- The state of Java's `java.util.Random`: a 48-bit seed and the second value of the last pair of
 normal deviates of `nextGaussian`, if it hasn't been used yet. -/
 structure Random where
-  /-- The seed, below `2⁴⁸`. -/
-  seed : UInt64
+  /-- The 48-bit generator. -/
+  lcg : LinearCongruential.Rand48
   /-- The next value of `nextGaussian`, if any. -/
   nextNextGaussian : Option Float := none
 
@@ -50,19 +56,16 @@ namespace Random
 /-- The multiplier `0x5DEECE66D`. -/
 @[inline] def multiplier : UInt64 := 0x5DEECE66D
 
-/-- The mask `2⁴⁸ - 1`. -/
-@[inline] def mask : UInt64 := 0xFFFFFFFFFFFF
-
 /-- `new Random(seed)` and `setSeed(seed)`: the seed is `(seed ^ 0x5DEECE66D) & (2⁴⁸ - 1)`. -/
-def new (seed : Int64) : Random := ⟨(seed.toUInt64 ^^^ multiplier) &&& mask, none⟩
+def new (seed : Int64) : Random := ⟨.init (seed.toUInt64 ^^^ multiplier), none⟩
 
 instance : Inhabited Random := ⟨new 0⟩
 
 /-- `next(bits)`: one step of the generator, returning the high `bits` bits of the new 48-bit seed,
 for `1 ≤ bits ≤ 32`, as a 32-bit integer. -/
 @[inline] def next (s : Random) (bits : Nat) : Int32 × Random :=
-  let seed := (s.seed * multiplier + 0xB) &&& mask
-  ((seed >>> (48 - bits).toUInt64).toUInt32.toInt32, { s with seed })
+  let (x, lcg) := s.lcg.next
+  ((x >>> (48 - bits).toUInt64).toUInt32.toInt32, { s with lcg })
 
 /-- `nextInt()`: 32 random bits as an integer. -/
 def nextInt (s : Random) : Int32 × Random := s.next 32
@@ -71,18 +74,13 @@ def nextInt (s : Random) : Int32 × Random := s.next 32
 values of `next(31) % bound`; when `bound` is a power of `2`, the high bits of `next(31)`. Java
 requires `bound > 0`. -/
 def nextIntBelow (s : Random) (bound : Int32) : Int32 × Random :=
-  let (r, s) := s.next 31
-  let m := bound - 1
-  if bound &&& m == 0 then (((bound.toInt64 * r.toInt64) >>> 31).toInt32, s) else loop s r
-where
-  /-- Draw until accepted. -/
-  loop (s : Random) (u : Int32) : Int32 × Random :=
-    let r := u % bound
-    if u - r + (bound - 1) < 0 then
-      let (u, s) := s.next 31
-      loop s u
-    else (r, s)
-  partial_fixpoint
+  if bound &&& (bound - 1) == 0 then
+    let (r, s) := s.next 31
+    (((bound.toInt64 * r.toInt64) >>> 31).toInt32, s)
+  else
+    let (r, s) := Uniform.modulo (fun s => let (x, s) := s.next 31; (x.toNatClampNeg, s)) 31
+      bound.toNatClampNeg s
+    (r.toInt32, s)
 
 /-- `nextLong()`: `(next(32) << 32) + next(32)`, where the second `next(32)` is sign extended. -/
 def nextLong (s : Random) : Int64 × Random :=
@@ -188,7 +186,7 @@ def nextFloat (s : Random) : Float32 × Random :=
 def nextDouble (s : Random) : Float × Random :=
   let (a, s) := s.next 26
   let (b, s) := s.next 27
-  (((a.toUInt32.toUInt64 <<< 27) + b.toUInt32.toUInt64).toFloat * (1.0 / 9007199254740992.0), s)
+  (Uniform.dyadic (a.toNatClampNeg * 2 ^ 27 + b.toNatClampNeg) 53, s)
 
 /-- `Math.nextDown(x)`: the largest float below `x`, for finite `x`. -/
 private def nextDown (x : Float) : Float :=
@@ -269,19 +267,9 @@ uniform deviates gives two normal deviates, and the second one is kept for the n
 def nextGaussian (s : Random) : Float × Random :=
   match s.nextNextGaussian with
   | some z => (z, { s with nextNextGaussian := none })
-  | none => loop s
-where
-  /-- Draw until accepted. -/
-  loop (s : Random) : Float × Random :=
-    let (v1, s) := s.nextDouble
-    let (v2, s) := s.nextDouble
-    let v1 := 2 * v1 - 1
-    let v2 := 2 * v2 - 1
-    let r := v1 * v1 + v2 * v2
-    if r ≥ 1 || r == 0 then loop s else
-    let m := Float.sqrt (-2 * strictLog r / r)
-    (v1 * m, { s with nextNextGaussian := some (v2 * m) })
-  partial_fixpoint
+  | none =>
+    let ((x, y), s) := Normal.polar nextDouble strictLog false s
+    (x, { s with nextNextGaussian := some y })
 
 /-- `nextBytes(bytes)` for an array of `n` bytes: the bytes of `nextInt()`, least significant first,
 four at a time. -/
@@ -302,14 +290,8 @@ where
 /-- `Collections.shuffle(list, rnd)`: for `i` from `list.size` down to `2`, swap the element at
 `i - 1` with the one at `nextInt(i)`. -/
 def shuffle (s : Random) (list : Array α) : Array α × Random :=
-  loop s list list.size
-where
-  /-- Shuffle the first `i` elements. -/
-  loop (s : Random) (x : Array α) : Nat → Array α × Random
-    | 0 | 1 => (x, s)
-    | i+1 =>
-      let (j, s) := s.nextIntBelow (i + 1).toInt32
-      loop s (x.swapIfInBounds i j.toNatClampNeg) i
+  Shuffle.fisherYates (fun n s => let (j, s) := s.nextIntBelow n.toInt32; (j.toNatClampNeg, s))
+    list s
 
 end Random
 
