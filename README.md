@@ -149,8 +149,8 @@ reference implementation does, a block of words and a position; `MT19937.toBlock
   - `Random.Compat.Cpp.State`: the text states of `os << e` and `is >> e` of the engines and
     adaptors of `<random>`, in the format of libstdc++.
 - `Random.Compat.Glibc`: the C library's `rand`, `srand`, `random`, `srandom`, `drand48`,
-  `lrand48`, `mrand48`, `srand48` and `seed48`, as in glibc (GNU's C library), which give the same values as
-  glibc.
+  `lrand48`, `mrand48`, `srand48` and `seed48`, as in glibc (GNU's C library), which give the same
+  values as glibc.
 - `Random.Compat.Java`: Java's `java.util.Random`, on the 48-bit generator `Rand48`, with
   `nextInt`, `nextLong`, their bounded versions, `nextBoolean`, `nextFloat`, `nextDouble`,
   `nextGaussian` (with fdlibm's `log`, as `StrictMath.log`), `nextBytes` and

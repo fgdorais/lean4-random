@@ -684,7 +684,8 @@ def ofState (s : State mt19937_64) : MT19937_64 := ofVector (s.data.map UInt64.o
 /-- The state in the form of the reference implementation: a block of 312 words and the position of
 the next output in it, `312` when the block is due to be twisted. See `State.toBlock`. -/
 def toBlock (s : MT19937_64) : Vector UInt64 312 × Nat :=
-  if s.index.val = 0 then (s.toVector, 312) else ((s.update (312 - s.index.val)).toVector, s.index.val)
+  if s.index.val = 0 then (s.toVector, 312)
+  else ((s.update (312 - s.index.val)).toVector, s.index.val)
 
 /-- The state of the reference implementation with the block `block` at the position `pos`, as
 Python's `random.setstate`, NumPy's `state` setter, R's `.Random.seed` and libstdc++'s `operator>>`
