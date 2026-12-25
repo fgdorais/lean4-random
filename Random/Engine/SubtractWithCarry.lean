@@ -12,12 +12,12 @@ public section
 /-! # Subtract-with-carry generators
 
 Generic implementation of the subtract-with-carry generators of Marsaglia and Zaman (1991),
-following `std::subtract_with_carry_engine` from C++ [rand.eng.sub]: with words of `w` bits, a
-short lag `s` and a long lag `r`, the next word is `X[i-s] - X[i-r] - c` modulo `2 ^ w`, and the
-carry `c` is `1` when that difference is negative. The configurations `ranlux24_base` and
-`ranlux48_base` agree with `std::ranlux24_base` and `std::ranlux48_base`; they are the base
-generators of the RANLUX generators of Lüscher (1994) and James (1994), see `Random.Engine.DiscardBlock`.
-A `Std.Stream` interface is provided.
+following `std::subtract_with_carry_engine` from C++ [rand.eng.sub]: with words of `w` bits, a short
+lag `s` and a long lag `r`, the next word is `X[i-s] - X[i-r] - c` modulo `2 ^ w`, and the carry `c`
+is `1` when that difference is negative. The configurations `ranlux24_base` and `ranlux48_base`
+agree with `std::ranlux24_base` and `std::ranlux48_base`; they are the base generators of the RANLUX
+generators of Lüscher (1994) and James (1994), see `Random.Engine.DiscardBlock`. A `Std.Stream`
+interface is provided.
 
 Use `ranlux24_base.init seed` to create a generator. The seed is spread over the state with the
 linear congruential generator `x ↦ 40014 * x % 2147483563`, as in C++; if omitted, or `0`, the C++

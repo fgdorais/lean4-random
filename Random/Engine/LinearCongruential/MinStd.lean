@@ -12,11 +12,11 @@ public section
 /-! # Minimal standard generators on fixed-width words
 
 Implementation of the "minimal standard" linear congruential generators `x ↦ a * x % (2 ^ 31 - 1)`
-using `UInt32` states and `UInt64` arithmetic. `MinStd a` produces the same outputs as the
-generic implementation in `Random.Engine.LinearCongruential` with the configuration `minstd a`, but is
-much faster since it avoids `Nat` and `BitVec` arithmetic. `MinStdRand0` and `MinStdRand` agree
-with `std::minstd_rand0` and `std::minstd_rand`. Both `Std.Stream` and `Random.Engine` interfaces
-are provided, as well as conversions to and from the generic states.
+using `UInt32` states and `UInt64` arithmetic. `MinStd a` produces the same outputs as the generic
+implementation in `Random.Engine.LinearCongruential` with the configuration `minstd a`, but is much
+faster since it avoids `Nat` and `BitVec` arithmetic. `MinStdRand0` and `MinStdRand` agree with
+`std::minstd_rand0` and `std::minstd_rand`. Both `Std.Stream` and `Random.Engine` interfaces are
+provided, as well as conversions to and from the generic states.
 
 The agreement with the generic implementation is proved: `toState` commutes with `init`, `next`
 and `update`, and the outputs of `next` agree after `toBitVec`.

@@ -53,3 +53,9 @@ public import Random.Seed.SplitMix
 public import Random.Uniform.Bits
 public import Random.Uniform.Float
 public import Random.Uniform.Int
+
+/-! # Random
+
+The whole library: pseudorandom number generators and the random numbers of other languages,
+reproduced exactly. See the README for its organization. Not for cryptographic uses.
+-/

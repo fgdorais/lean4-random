@@ -30,7 +30,7 @@ open Random.MersenneTwister
 
 def mtgen := mt19937.init -- default seed 5489
 
-#eval mtgen.next.1 -- 3499211612
+#eval mtgen.next.1.toNat -- 3499211612
 ```
 
 ### References:

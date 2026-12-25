@@ -16,8 +16,8 @@ public section
 
 Implementations of the standard 32-bit MT19937 and 64-bit MT19937-64 Mersenne Twisters using
 `UInt32` and `UInt64` words. They produce the same outputs as the generic implementation in
-`Random.Engine.MersenneTwister` with the configurations `mt19937` and `mt19937_64`, but are much faster
-since they avoid `BitVec` arithmetic and keep their state unboxed in a `UInt32Array` or
+`Random.Engine.MersenneTwister` with the configurations `mt19937` and `mt19937_64`, but are much
+faster since they avoid `BitVec` arithmetic and keep their state unboxed in a `UInt32Array` or
 `UInt64Array` from `lean4-scalar-arrays`. Both `Std.Stream` interfaces are provided, as well as
 conversions to and from the generic states and, through `toVector` and `ofVector`, to and from
 vectors of words.
@@ -836,7 +836,8 @@ Fold `f` over the next `n` outputs, starting from `init`, and return the result 
 state. Whole blocks of 312 words are generated at once when possible, which is much faster than
 `n` calls to `next`.
 -/
-@[specialize] def fold (s : MT19937_64) (n : Nat) (init : β) (f : β → UInt64 → β) : β × MT19937_64 :=
+@[specialize] def fold (s : MT19937_64) (n : Nat) (init : β) (f : β → UInt64 → β) :
+    β × MT19937_64 :=
   if n = 0 then (init, s) else
   if s.index.val = 0 ∧ 312 ≤ n then
     let r := twistBlock s.data s.size_data
