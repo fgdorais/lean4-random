@@ -66,6 +66,7 @@ Random.DiscardBlock.Ranlux24
 Random.DiscardBlock.Ranlux24
 Random.DiscardBlock.Ranlux24.init	6247398196091571027
 Random.DiscardBlock.Ranlux24.init	6247398196091571027
+Random.DiscardBlock.Ranlux24.ofSeedSeq	16073756008541350754
 Random.DiscardBlock.Ranlux24.toStateHom	12208152985481565419
 Random.DiscardBlock.Ranlux24.toStateHom	12208152985481565419
 Random.DiscardBlock.Ranlux24.toState_init	2982359074724448003
@@ -74,6 +75,7 @@ Random.DiscardBlock.Ranlux48
 Random.DiscardBlock.Ranlux48
 Random.DiscardBlock.Ranlux48.init	13279536975140429854
 Random.DiscardBlock.Ranlux48.init	13279536975140429854
+Random.DiscardBlock.Ranlux48.ofSeedSeq	9016279819213552738
 Random.DiscardBlock.Ranlux48.toStateHom	6090909715164182089
 Random.DiscardBlock.Ranlux48.toStateHom	6090909715164182089
 Random.DiscardBlock.Ranlux48.toState_init	943381412101834697
@@ -418,6 +420,7 @@ Random.LinearCongruential.MinStd.noConfusion
 Random.LinearCongruential.MinStd.noConfusion
 Random.LinearCongruential.MinStd.noConfusionType
 Random.LinearCongruential.MinStd.noConfusionType
+Random.LinearCongruential.MinStd.ofSeedSeq	7282440658924594849
 Random.LinearCongruential.MinStd.ofState	3664050215426947277
 Random.LinearCongruential.MinStd.ofState	3664050215426947277
 Random.LinearCongruential.MinStd.ofState_toState	16450880930015371102
@@ -631,6 +634,7 @@ Random.MersenneTwister.MT19937.noConfusion
 Random.MersenneTwister.MT19937.noConfusion
 Random.MersenneTwister.MT19937.noConfusionType
 Random.MersenneTwister.MT19937.noConfusionType
+Random.MersenneTwister.MT19937.ofSeedSeq	4772446651930915223
 Random.MersenneTwister.MT19937.ofState	3016395830191535663
 Random.MersenneTwister.MT19937.ofState	3016395830191535663
 Random.MersenneTwister.MT19937.ofState_toState	6439074029900247145
@@ -753,6 +757,7 @@ Random.MersenneTwister.MT19937_64.noConfusion
 Random.MersenneTwister.MT19937_64.noConfusion
 Random.MersenneTwister.MT19937_64.noConfusionType
 Random.MersenneTwister.MT19937_64.noConfusionType
+Random.MersenneTwister.MT19937_64.ofSeedSeq	9934254346874209063
 Random.MersenneTwister.MT19937_64.ofState	15200271917933476690
 Random.MersenneTwister.MT19937_64.ofState	15200271917933476690
 Random.MersenneTwister.MT19937_64.ofState_toState	11238615256288634018
@@ -1524,6 +1529,51 @@ Random.SFC64.rec
 Random.SFC64.recOn
 Random.SFC64.update	3795675439864050402
 Random.SFC64.w
+Random.SHA2.sha256	14873521656351582852
+Random.SHA2.sha256Block	10355331731090107877
+Random.SHA2.sha256K	6316535274320247278
+Random.SHA2.sha512	14873521656351582852
+Random.SHA2.sha512Block	14826242839541231952
+Random.SHA2.sha512K	458276700461796428
+Random.SeedSeq
+Random.SeedSeq.casesOn
+Random.SeedSeq.ctorIdx
+Random.SeedSeq.generate	17552669192095902260
+Random.SeedSeq.mk
+Random.SeedSeq.mk.inj	2863626239257240119
+Random.SeedSeq.mk.injEq	6973582219840135352
+Random.SeedSeq.mk.noConfusion
+Random.SeedSeq.mk.sizeOf_spec	6032054414922392837
+Random.SeedSeq.noConfusion
+Random.SeedSeq.noConfusionType
+Random.SeedSeq.rec
+Random.SeedSeq.recOn
+Random.SeedSeq.values
+Random.SeedSequence
+Random.SeedSequence.casesOn
+Random.SeedSequence.childrenSpawned
+Random.SeedSequence.ctorIdx
+Random.SeedSequence.entropy
+Random.SeedSequence.generateState	10626690808861940677
+Random.SeedSequence.generateState64	10433018285734380641
+Random.SeedSequence.mixEntropy	15491139450905838317
+Random.SeedSequence.mk
+Random.SeedSequence.mk.inj	2571198201185624302
+Random.SeedSequence.mk.injEq	10969790797912467528
+Random.SeedSequence.mk.noConfusion
+Random.SeedSequence.mk.sizeOf_spec	4429771212966891947
+Random.SeedSequence.noConfusion
+Random.SeedSequence.noConfusionType
+Random.SeedSequence.ofList	8294036423675446589
+Random.SeedSequence.ofNat	6045991482853174923
+Random.SeedSequence.ofWords	16758575262281953632
+Random.SeedSequence.pool
+Random.SeedSequence.poolSize
+Random.SeedSequence.rec
+Random.SeedSequence.recOn
+Random.SeedSequence.spawn	86087278879302256
+Random.SeedSequence.spawnKey
+Random.SeedSequence.words	2137980011352466846
 Random.ShuffleOrder.Config
 Random.ShuffleOrder.Config
 Random.ShuffleOrder.Config.casesOn
@@ -1562,6 +1612,7 @@ Random.ShuffleOrder.KnuthB
 Random.ShuffleOrder.KnuthB
 Random.ShuffleOrder.KnuthB.init	17259102721688187237
 Random.ShuffleOrder.KnuthB.init	17259102721688187237
+Random.ShuffleOrder.KnuthB.ofSeedSeq	1074718586041291297
 Random.ShuffleOrder.KnuthB.toStateHom	700788601939583656
 Random.ShuffleOrder.KnuthB.toStateHom	700788601939583656
 Random.ShuffleOrder.KnuthB.toState_init	11215801028165357928
@@ -1632,6 +1683,7 @@ Random.SplitMix64.noConfusionType
 Random.SplitMix64.rec
 Random.SplitMix64.recOn
 Random.SplitMix64.state
+Random.SplitMix64.words	6118251983482876208
 Random.SubtractWithCarry.Config
 Random.SubtractWithCarry.Config
 Random.SubtractWithCarry.Config.casesOn
@@ -1730,6 +1782,7 @@ Random.SubtractWithCarry.Ranlux24Base.noConfusion
 Random.SubtractWithCarry.Ranlux24Base.noConfusion
 Random.SubtractWithCarry.Ranlux24Base.noConfusionType
 Random.SubtractWithCarry.Ranlux24Base.noConfusionType
+Random.SubtractWithCarry.Ranlux24Base.ofSeedSeq	2368162211902872174
 Random.SubtractWithCarry.Ranlux24Base.ofState	9824845182943730931
 Random.SubtractWithCarry.Ranlux24Base.ofState	9824845182943730931
 Random.SubtractWithCarry.Ranlux24Base.ofVector
@@ -1816,6 +1869,7 @@ Random.SubtractWithCarry.Ranlux48Base.noConfusion
 Random.SubtractWithCarry.Ranlux48Base.noConfusion
 Random.SubtractWithCarry.Ranlux48Base.noConfusionType
 Random.SubtractWithCarry.Ranlux48Base.noConfusionType
+Random.SubtractWithCarry.Ranlux48Base.ofSeedSeq	11057755218198276727
 Random.SubtractWithCarry.Ranlux48Base.ofState	17020167595013819437
 Random.SubtractWithCarry.Ranlux48Base.ofState	17020167595013819437
 Random.SubtractWithCarry.Ranlux48Base.ofVector
@@ -1974,6 +2028,7 @@ Random.Xoshiro.Xoshiro128PP.mk.sizeOf_spec	18301969991957973197
 Random.Xoshiro.Xoshiro128PP.next
 Random.Xoshiro.Xoshiro128PP.noConfusion
 Random.Xoshiro.Xoshiro128PP.noConfusionType
+Random.Xoshiro.Xoshiro128PP.ofSplitMix	7492291631089670161
 Random.Xoshiro.Xoshiro128PP.ofState
 Random.Xoshiro.Xoshiro128PP.ofState_toState	9119947143960343267
 Random.Xoshiro.Xoshiro128PP.rec
@@ -2010,6 +2065,7 @@ Random.Xoshiro.Xoshiro256PP.mk.sizeOf_spec	10579102577892644308
 Random.Xoshiro.Xoshiro256PP.next
 Random.Xoshiro.Xoshiro256PP.noConfusion
 Random.Xoshiro.Xoshiro256PP.noConfusionType
+Random.Xoshiro.Xoshiro256PP.ofSplitMix	14151708302711161121
 Random.Xoshiro.Xoshiro256PP.ofState
 Random.Xoshiro.Xoshiro256PP.ofState_toState	8311528653173413280
 Random.Xoshiro.Xoshiro256PP.rec
@@ -2064,6 +2120,8 @@ Random.instBEqSplitMix64
 Random.instBEqSplitMix64.beq	10835812878555035433
 Random.instInhabitedSFC64
 Random.instInhabitedSFC64.default
+Random.instInhabitedSeedSequence
+Random.instInhabitedSeedSequence.default
 Random.instInhabitedSplitMix64
 Random.instInhabitedSplitMix64.default
 Random.instReprSFC64
