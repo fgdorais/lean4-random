@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/lean4-random",
  "branch": "nightly-testing",
- "sha": "3cb297565483e27f99d1ff58963c81a96dd766a8",
- "run": "https://github.com/fgdorais/lean4-random/actions/runs/51718591675",
- "time": "2026-12-25T03:41:42+00:00",
+ "sha": "b0563e412f09073e94b11779efa747041bccf6fb",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51721022804",
+ "time": "2026-12-25T04:01:16+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-23",
  "packages": [
   {
