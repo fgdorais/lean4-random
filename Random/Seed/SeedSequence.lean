@@ -34,7 +34,8 @@ open Random
 
 namespace Random
 
-/-- A seed sequence, as NumPy's `SeedSequence`: the entropy and spawn key as 32-bit words, and the entropy pool. -/
+/-- A seed sequence, as NumPy's `SeedSequence`: the entropy and spawn key as 32-bit words, and the
+entropy pool. -/
 structure SeedSequence where
   /-- The entropy, as 32-bit words. -/
   entropy : Array UInt32
