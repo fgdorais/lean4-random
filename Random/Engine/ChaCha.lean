@@ -11,6 +11,9 @@ public section
 
 /-! # ChaCha generators
 
+**Not for cryptographic uses**, although ChaCha is a cipher: this implementation exists to reproduce
+the random numbers of other libraries, and has not been reviewed for security.
+
 The ChaCha stream cipher of Bernstein as a counter-based generator: its output is the key stream
 for a 256-bit key, as 32-bit words. This uses the original layout of the cipher's input, with a
 64-bit block counter and a 64-bit stream number (the nonce), as in Rust's `rand_chacha` and
