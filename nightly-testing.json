@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/lean4-random",
  "branch": "nightly-testing",
- "sha": "efa9cb7fd58e8547637fc7eb90baa0b52b47e916",
- "run": "https://github.com/fgdorais/lean4-random/actions/runs/51702008502",
- "time": "2026-12-25T01:30:38+00:00",
+ "sha": "ba2fb38bf3eb67e8e41112c59e1e8397c4624007",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51702550048",
+ "time": "2026-12-25T01:34:51+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-23",
  "packages": [
   {
@@ -17,9 +17,17 @@
  ],
  "modules": [
   "Random",
+  "Random.Compat.Cpp",
+  "Random.Compat.Glibc",
   "Random.Compat.Java",
+  "Random.Compat.Julia.Random",
+  "Random.Compat.Julia.Xoshiro",
   "Random.Compat.Python",
   "Random.Compat.R",
+  "Random.Compat.Rust.Distr",
+  "Random.Compat.Rust.Generators",
+  "Random.Compat.Rust.Rng",
+  "Random.Compat.Rust.RngExt",
   "Random.DiscardBlock",
   "Random.DiscardBlock.Ranlux",
   "Random.Distribution.Normal",
@@ -76,9 +84,12 @@
   "Random.Uniform.Float",
   "Random.Uniform.Int",
   "RandomTest",
+  "RandomTest.Cpp",
   "RandomTest.Distribution",
   "RandomTest.Engines",
+  "RandomTest.Glibc",
   "RandomTest.Java",
+  "RandomTest.Julia",
   "RandomTest.MT19937",
   "RandomTest.MersenneTwister",
   "RandomTest.OtherEngines",
@@ -86,13 +97,14 @@
   "RandomTest.Philox",
   "RandomTest.Python",
   "RandomTest.R",
+  "RandomTest.Rust",
   "RandomTest.Seed",
   "RandomTest.Uniform",
   "RandomTest.Xoshiro"
  ],
  "declarations": {
-  "count": 3114,
-  "sha256": "5278501c52f26a87d901f3f65f9e8c3ae8586b3fba534f85e655d7646ba81d3f",
+  "count": 3493,
+  "sha256": "668c65ea9ddbfd40f250b090f42598fc683a4a5a52919fefd55c9dec39507127",
   "file": "nightly-testing.decls.txt"
  }
 }
