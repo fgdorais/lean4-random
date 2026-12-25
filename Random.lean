@@ -27,3 +27,7 @@ public import Random.Engine.SubtractWithCarry.RanluxBase
 public import Random.Engine.Xoshiro
 public import Random.Engine.Xoshiro.PlusPlus
 public import Random.Seed.InitByArray
+public import Random.Seed.SHA2
+public import Random.Seed.SeedSeq
+public import Random.Seed.SeedSequence
+public import Random.Seed.SplitMix

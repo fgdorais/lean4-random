@@ -86,6 +86,14 @@ Namespaces leave out the classification level: `Random.Engine.MersenneTwister` d
 - `Random.Seed.InitByArray`: `MT19937.initByArray`, the `init_by_array` seeding of the
   reference implementation of MT19937, as used by Python and by NumPy's legacy seeding with
   arrays.
+- `Random.Seed.SeedSeq`: `std::seed_seq` of C++ and the seeding of every C++ engine from one, as
+  in `std::mt19937 g(seq)`.
+- `Random.Seed.SeedSequence`: seed sequences with an entropy pool, by Kern's design after
+  O'Neill's `seed_seq_fe`, as `numpy.random.SeedSequence`, with `spawn`.
+- `Random.Seed.SplitMix`: filling the states of xoshiro generators with SplitMix64, as Vigna
+  recommends and Rust's `seed_from_u64` does.
+- `Random.Seed.SHA2`: the SHA-256 and SHA-512 hash functions, for seeding procedures that hash
+  their seeds, as Julia's and Python's.
 
 ### Compatibility
 

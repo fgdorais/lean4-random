@@ -7,4 +7,5 @@ import RandomTest.PCG
 import RandomTest.Philox
 import RandomTest.Python
 import RandomTest.R
+import RandomTest.Seed
 import RandomTest.Xoshiro
