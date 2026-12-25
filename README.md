@@ -133,6 +133,13 @@ Each of these modules only sets up the algorithms of the generic layers above as
 which engine and seeding, which way of making uniform numbers, and which methods for deviates and
 sampling.
 
+- `Random.Compat.Cpp`: the distributions of libstdc++ (GCC's C++ library) on any engine:
+  `uniform_int_distribution`, `uniform_real_distribution`, `exponential_distribution`,
+  `bernoulli_distribution`, `normal_distribution` and `std::shuffle`. The standard leaves their
+  algorithms to each library, so other C++ libraries can give other values.
+- `Random.Compat.Glibc`: the C library's `rand`, `srand`, `random`, `srandom`, `drand48`,
+  `lrand48`, `mrand48` and `srand48`, as in glibc (GNU's C library), which give the same values as
+  glibc.
 - `Random.Compat.Java`: Java's `java.util.Random`, on the 48-bit generator `Rand48`, with
   `nextInt`, `nextLong`, their bounded versions, `nextBoolean`, `nextFloat`, `nextDouble`,
   `nextGaussian` (with fdlibm's `log`, as `StrictMath.log`), `nextBytes` and
