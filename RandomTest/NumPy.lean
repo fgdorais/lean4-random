@@ -1,6 +1,7 @@
-import Random.NumPy.RandomState
+import Random.Compat.NumPy.RandomState
 
 open Random.NumPy
+open Random (SeedSequence)
 
 /-! Sample outputs were generated with NumPy 2.5, as in
 ```python
