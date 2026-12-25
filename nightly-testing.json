@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/lean4-random",
  "branch": "nightly-testing",
- "sha": "458f49352096e710db9badc1c4d76095c3cf7299",
- "run": "https://github.com/fgdorais/lean4-random/actions/runs/51703338567",
- "time": "2026-12-25T01:41:07+00:00",
+ "sha": "2e9608f00ca9f6fc7abc1d46abec5dafe1aa6d0b",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51706402084",
+ "time": "2026-12-25T02:05:49+00:00",
  "toolchain": "leanprover/lean4:nightly-2026-12-23",
  "packages": [
   {
@@ -18,6 +18,7 @@
  "modules": [
   "Random",
   "Random.Compat.Cpp",
+  "Random.Compat.Cpp.State",
   "Random.Compat.Glibc",
   "Random.Compat.Java",
   "Random.Compat.Julia.Random",
@@ -103,12 +104,13 @@
   "RandomTest.R",
   "RandomTest.Rust",
   "RandomTest.Seed",
+  "RandomTest.State",
   "RandomTest.Uniform",
   "RandomTest.Xoshiro"
  ],
  "declarations": {
-  "count": 3702,
-  "sha256": "72b654eaeadb60fd7d278d4e1c2672f1290f11f778f30973aeb50bb875c5718e",
+  "count": 3807,
+  "sha256": "33d002c8b2f8558fe31b380bf6a9cb160bd79cd1ac7ebd52ac2b93379e7a55bb",
   "file": "nightly-testing.decls.txt"
  }
 }
