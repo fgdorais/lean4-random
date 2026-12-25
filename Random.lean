@@ -10,6 +10,10 @@ public import Random.Compat.NumPy.Generator
 public import Random.Compat.NumPy.RandomState
 public import Random.Compat.Python
 public import Random.Compat.R
+public import Random.Compat.Rust.Distr
+public import Random.Compat.Rust.Generators
+public import Random.Compat.Rust.Rng
+public import Random.Compat.Rust.RngExt
 public import Random.Distribution.Normal
 public import Random.Distribution.Ziggurat
 public import Random.Distribution.Ziggurat.Julia
