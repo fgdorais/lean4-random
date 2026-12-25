@@ -164,6 +164,9 @@ sampling.
   from an integer, a `str` or `bytes`, `random`, `getrandbits`, `randrange`, `randint`, `choice`,
   `choices`, `shuffle`, `sample`, `uniform`, `gauss`, `normalvariate`, `expovariate` and
   `randbytes`, which give the same values as CPython.
+- `Random.Compat.R`: R's default random numbers (`"Mersenne-Twister"`, `"Inversion"` and
+  `"Rejection"`) on top of `MT19937`: `set.seed`, `runif`, `rnorm`, `sample` and `qnorm`, which
+  give the same values as R.
 - `Random.Compat.Rust`: Rust's `rand` crates, which give the same values as `rand` 0.10.
   - `Random.Compat.Rust.Generators`: `StdRng` (ChaCha12) and the other ChaCha generators of
     `rand_chacha` and `chacha20` (with `wordPos`, `setWordPos` and `setStream`), `SmallRng`
@@ -174,9 +177,6 @@ sampling.
     `randomRatio`, `fill`, and the slice methods `shuffle`, `partialShuffle`, `choose`, `sample`,
     `chooseWeighted`, with `index::sample` and `WeightedIndex`.
   - `Random.Compat.Rust.Distr`: `StandardNormal`, `Normal`, `Exp1` and `Exp` of `rand_distr`.
-- `Random.Compat.R`: R's default random numbers (`"Mersenne-Twister"`, `"Inversion"` and
-  `"Rejection"`) on top of `MT19937`: `set.seed`, `runif`, `rnorm`, `sample` and `qnorm`, which
-  give the same values as R.
 
 All the generators and adaptors of the C++ standard library `<random>` are included, and each
 predefined engine gives the 10000th output that the C++ standard requires.
