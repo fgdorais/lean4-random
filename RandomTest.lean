@@ -8,4 +8,5 @@ import RandomTest.Philox
 import RandomTest.Python
 import RandomTest.R
 import RandomTest.Seed
+import RandomTest.Uniform
 import RandomTest.Xoshiro
