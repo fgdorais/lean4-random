@@ -6,6 +6,7 @@ import RandomTest.Java
 import RandomTest.Julia
 import RandomTest.MT19937
 import RandomTest.MersenneTwister
+import RandomTest.NumPy
 import RandomTest.OtherEngines
 import RandomTest.PCG
 import RandomTest.Philox

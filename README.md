@@ -93,7 +93,8 @@ Namespaces leave out the classification level: `Random.Engine.MersenneTwister` d
 - `Random.Seed.SeedSeq`: `std::seed_seq` of C++ and the seeding of every C++ engine from one, as
   in `std::mt19937 g(seq)`.
 - `Random.Seed.SeedSequence`: seed sequences with an entropy pool, by Kern's design after
-  O'Neill's `seed_seq_fe`, as `numpy.random.SeedSequence`, with `spawn`.
+  O'Neill's `seed_seq_fe`, as `numpy.random.SeedSequence`, with `spawn`. NumPy uses it to seed all
+  its bit generators.
 - `Random.Seed.SplitMix`: filling the states of xoshiro generators with SplitMix64, as Vigna
   recommends and Rust's `seed_from_u64` does.
 - `Random.Seed.SHA2`: the SHA-256 and SHA-512 hash functions, for seeding procedures that hash
@@ -143,10 +144,29 @@ sampling.
   `nextInt`, `nextLong`, their bounded versions, `nextBoolean`, `nextFloat`, `nextDouble`,
   `nextGaussian` (with fdlibm's `log`, as `StrictMath.log`), `nextBytes` and
   `Collections.shuffle`, which give the same values as Java.
+- `Random.Compat.Julia`: Julia's `Random` standard library, which gives the same values as Julia.
+  - `Random.Compat.Julia.Xoshiro`: Julia's default `Xoshiro` generator, seeded through SHA-256 as
+    `Random.seed!` and `Xoshiro(seed)` seed it, with `jump128` and `jump192`.
+  - `Random.Compat.Julia.Random`: `rand` for bits, `Bool`, `Float64`, `Float32`, integer ranges
+    and collections, the bulk array forms, `randn`, `randexp`, `shuffle`, `randperm` and
+    `randcycle`.
+- `Random.Compat.NumPy`: NumPy's `numpy.random`, which gives the same values as NumPy 2.
+  - `Random.Compat.NumPy.BitGenerator`: the bit generators `PCG64`, `PCG64DXSM`, `SFC64`,
+    `MT19937` and `Philox`, seeded through `SeedSequence` as NumPy seeds them, with `MT19937`'s
+    legacy seeding too.
+  - `Random.Compat.NumPy.Generator`: `Generator` and `default_rng`, with `random`, `integers`,
+    `uniform`, `standard_normal`, `normal`, `standard_exponential`, `exponential`, `shuffle`,
+    `permutation`, `choice` (with or without replacement, with weights) and `bytes`.
+  - `Random.Compat.NumPy.RandomState`: the legacy `RandomState`, with `random_sample`, `randint`,
+    `uniform`, `standard_normal` (polar), `normal`, `standard_exponential`, `exponential`,
+    `shuffle`, `permutation`, `choice` and `bytes`.
 - `Random.Compat.Python`: Python's `random` module (`random.Random`) on top of `MT19937`: seeding
   from an integer, a `str` or `bytes`, `random`, `getrandbits`, `randrange`, `randint`, `choice`,
   `choices`, `shuffle`, `sample`, `uniform`, `gauss`, `normalvariate`, `expovariate` and
   `randbytes`, which give the same values as CPython.
+- `Random.Compat.R`: R's default random numbers (`"Mersenne-Twister"`, `"Inversion"` and
+  `"Rejection"`) on top of `MT19937`: `set.seed`, `runif`, `rnorm`, `sample` and `qnorm`, which
+  give the same values as R.
 - `Random.Compat.Rust`: Rust's `rand` crates, which give the same values as `rand` 0.10.
   - `Random.Compat.Rust.Generators`: `StdRng` (ChaCha12) and the other ChaCha generators of
     `rand_chacha` and `chacha20` (with `wordPos`, `setWordPos` and `setStream`), `SmallRng`
@@ -157,9 +177,6 @@ sampling.
     `randomRatio`, `fill`, and the slice methods `shuffle`, `partialShuffle`, `choose`, `sample`,
     `chooseWeighted`, with `index::sample` and `WeightedIndex`.
   - `Random.Compat.Rust.Distr`: `StandardNormal`, `Normal`, `Exp1` and `Exp` of `rand_distr`.
-- `Random.Compat.R`: R's default random numbers (`"Mersenne-Twister"`, `"Inversion"` and
-  `"Rejection"`) on top of `MT19937`: `set.seed`, `runif`, `rnorm`, `sample` and `qnorm`, which
-  give the same values as R.
 
 All the generators and adaptors of the C++ standard library `<random>` are included, and each
 predefined engine gives the 10000th output that the C++ standard requires.
