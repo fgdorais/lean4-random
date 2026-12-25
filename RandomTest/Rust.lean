@@ -1,7 +1,5 @@
-import Random.Rust.ChaCha
-import Random.Rust.Distr
-import Random.Rust.Pcg
-import Random.Rust.Xoshiro
+import Random.Compat.Rust.Distr
+import Random.Compat.Rust.Generators
 
 open Random.Rust
 
