@@ -31,3 +31,6 @@ public import Random.Seed.SHA2
 public import Random.Seed.SeedSeq
 public import Random.Seed.SeedSequence
 public import Random.Seed.SplitMix
+import Random.Uniform.Bits
+import Random.Uniform.Float
+import Random.Uniform.Int

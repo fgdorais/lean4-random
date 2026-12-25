@@ -95,6 +95,16 @@ Namespaces leave out the classification level: `Random.Engine.MersenneTwister` d
 - `Random.Seed.SHA2`: the SHA-256 and SHA-512 hash functions, for seeding procedures that hash
   their seeds, as Julia's and Python's.
 
+### Uniform numbers
+
+- `Random.Uniform.Bits`: numbers of `k` bits from words, the first word lowest (as Python's
+  `getrandbits`) or highest (as NumPy's 64-bit numbers from 32-bit words).
+- `Random.Uniform.Int`: integers below a bound by Lemire's method, rejection, the modulo method,
+  Canon's method, division, and combining draws beyond an engine's range, as C++, Python, Java,
+  Rust, Julia and NumPy use them.
+- `Random.Uniform.Float`: floating point numbers in `[0, 1)` from words, as most languages make
+  them, and `std::generate_canonical` of C++.
+
 ### Compatibility
 
 The random numbers of other languages are reproduced exactly: from the same seed, these give the
