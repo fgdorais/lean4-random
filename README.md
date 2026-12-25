@@ -133,12 +133,23 @@ Each of these modules only sets up the algorithms of the generic layers above as
 which engine and seeding, which way of making uniform numbers, and which methods for deviates and
 sampling.
 
+States can also be carried over in the forms in which the originals save them, so a port can pick
+up where a run of the original left off: Python's `getstate`/`setstate`, the `state` property of
+NumPy's bit generators and `RandomState.get_state`/`set_state`, R's `.Random.seed`, the fields of
+Java's `Random` that it serializes, glibc's `seed48`, and the text states of C++ engines. Rust's and
+Julia's generators take their states as they are, through `fromSeed`, `fromStateIncr`, `setWordPos`
+and `Xoshiro.ofState`. The Mersenne Twister of Python, NumPy, R and C++ keeps its state as the
+reference implementation does, a block of words and a position; `MT19937.toBlock` and
+`MT19937.ofBlock` convert to and from that form.
+
 - `Random.Compat.Cpp`: the distributions of libstdc++ (GCC's C++ library) on any engine:
   `uniform_int_distribution`, `uniform_real_distribution`, `exponential_distribution`,
   `bernoulli_distribution`, `normal_distribution` and `std::shuffle`. The standard leaves their
   algorithms to each library, so other C++ libraries can give other values.
+  - `Random.Compat.Cpp.State`: the text states of `os << e` and `is >> e` of the engines and
+    adaptors of `<random>`, in the format of libstdc++.
 - `Random.Compat.Glibc`: the C library's `rand`, `srand`, `random`, `srandom`, `drand48`,
-  `lrand48`, `mrand48` and `srand48`, as in glibc (GNU's C library), which give the same values as
+  `lrand48`, `mrand48`, `srand48` and `seed48`, as in glibc (GNU's C library), which give the same values as
   glibc.
 - `Random.Compat.Java`: Java's `java.util.Random`, on the 48-bit generator `Rand48`, with
   `nextInt`, `nextLong`, their bounded versions, `nextBoolean`, `nextFloat`, `nextDouble`,

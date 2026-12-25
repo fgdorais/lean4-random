@@ -84,6 +84,15 @@ def new (n : Nat) : PCG64 := ofSeedSequence (.ofNat n)
 /-- `next_uint64`. -/
 @[inline] def next64 (s : PCG64) : UInt64 × PCG64 := BitGenerator.next64 s
 
+/-- The state `{'state': {'state': state, 'inc': inc}, 'has_uint32': h, 'uinteger': u}` of the
+`state` property, with `buffer = some u` when `h = 1` and `none` when `h = 0`. -/
+def setState (state inc : Nat) (buffer : Option UInt32 := none) : PCG64 :=
+  ⟨⟨.ofNat state, .ofNat inc⟩, buffer⟩
+
+/-- The `state`, `inc` and buffered word of the `state` property: see `setState`. -/
+def getState (s : PCG64) : Nat × Nat × Option UInt32 :=
+  (s.engine.state.toNat, s.engine.increment.toNat, s.buffer)
+
 /-- `advance(delta)`: as `delta` steps; clears the buffered word. -/
 def advance (s : PCG64) (delta : Nat) : PCG64 := ⟨s.engine.advance delta, none⟩
 
@@ -114,6 +123,14 @@ def new (n : Nat) : PCG64DXSM := ofSeedSequence (.ofNat n)
 /-- `next_uint64`. -/
 @[inline] def next64 (s : PCG64DXSM) : UInt64 × PCG64DXSM := BitGenerator.next64 s
 
+/-- The state of the `state` property: see `PCG64.setState`. -/
+def setState (state inc : Nat) (buffer : Option UInt32 := none) : PCG64DXSM :=
+  ⟨⟨.ofNat state, .ofNat inc⟩, buffer⟩
+
+/-- The `state`, `inc` and buffered word of the `state` property: see `PCG64.setState`. -/
+def getState (s : PCG64DXSM) : Nat × Nat × Option UInt32 :=
+  (s.engine.state.toNat, s.engine.increment.toNat, s.buffer)
+
 /-- `advance(delta)`: as `delta` steps; clears the buffered word. -/
 def advance (s : PCG64DXSM) (delta : Nat) : PCG64DXSM := ⟨s.engine.advance delta, none⟩
 
@@ -134,6 +151,15 @@ def ofSeedSequence (seed : SeedSequence) : SFC64 :=
 
 /-- `SFC64(n)`. -/
 def new (n : Nat) : SFC64 := ofSeedSequence (.ofNat n)
+
+/-- The state `{'state': {'state': [a, b, c, w]}, 'has_uint32': h, 'uinteger': u}` of the `state`
+property, with `buffer` as for `PCG64.setState`. -/
+def setState (state : Vector UInt64 4) (buffer : Option UInt32 := none) : SFC64 :=
+  ⟨⟨state[0], state[1], state[2], state[3]⟩, buffer⟩
+
+/-- The four words and the buffered word of the `state` property: see `setState`. -/
+def getState (s : SFC64) : Vector UInt64 4 × Option UInt32 :=
+  (#v[s.engine.a, s.engine.b, s.engine.c, s.engine.w], s.buffer)
 
 /-- `next_uint64`. -/
 @[inline] def next64 (s : SFC64) : UInt64 × SFC64 := BitGenerator.next64 s
@@ -160,17 +186,53 @@ def ofSeedSequence (seed : SeedSequence) : Philox :=
 /-- `Philox(n)`. -/
 def new (n : Nat) : Philox := ofSeedSequence (.ofNat n)
 
+/-- The state `{'state': {'counter': counter, 'key': key}, 'buffer': buffer, 'buffer_pos': pos,
+'has_uint32': h, 'uinteger': u}` of the `state` property, with `uint32` as `buffer` of
+`PCG64.setState`. NumPy outputs the words of `buffer` from `pos` on, then increments `counter` and
+fills `buffer` with the block of the new counter. NumPy starts at `pos = 4`; for `pos = 0`, `buffer`
+must be the block of `counter`. -/
+def setState (counter : Vector UInt64 4) (key : Vector UInt64 2) (buffer : Vector UInt64 4)
+    (pos : Nat) (uint32 : Option UInt32 := none) : Philox :=
+  let c := (counter.foldr (fun x n => n * 2 ^ 64 + x.toNat) 0 + if pos = 0 then 0 else 1) % 2 ^ 256
+  let w (i : Nat) : UInt64 := (c / 2 ^ (64 * i)).toUInt64
+  let e := Random.Philox.Philox4x64.ofKey key #v[w 0, w 1, w 2, w 3]
+  if h : 0 < pos ∧ pos < 4 then
+    let e : Random.Philox.Philox4x64 :=
+      { e with y0 := buffer[0], y1 := buffer[1], y2 := buffer[2], y3 := buffer[3] }
+    ⟨{ e with index := ⟨pos - 1, by lia⟩ }, uint32⟩
+  else ⟨e, uint32⟩
+
+/-- The counter, key, buffer, buffer position and buffered 32-bit word of the `state` property: see
+`setState`. -/
+def getState (s : Philox) :
+    Vector UInt64 4 × Vector UInt64 2 × Vector UInt64 4 × Nat × Option UInt32 :=
+  let e := s.engine
+  let c := (e.x0.toNat + e.x1.toNat * 2 ^ 64 + e.x2.toNat * 2 ^ 128 + e.x3.toNat * 2 ^ 192
+    + 2 ^ 256 - 1) % 2 ^ 256
+  let w (i : Nat) : UInt64 := (c / 2 ^ (64 * i)).toUInt64
+  (#v[w 0, w 1, w 2, w 3], #v[e.k0, e.k1], #v[e.y0, e.y1, e.y2, e.y3], e.index.val + 1, s.buffer)
+
 end Philox
 
-/-- NumPy's `MT19937` bit generator: a Mersenne Twister, and a first tempered word to output before
-it, which comes from `SeedSequence` seeding. -/
+/-- NumPy's `MT19937` bit generator: a Mersenne Twister, and a number of words at the end of its
+data to output as they are, tempered, before it twists them. These come from `SeedSequence` seeding
+and from `setState`, whose block may be any block, and not one that the Mersenne Twister reaches. -/
 structure MT19937 where
-  /-- The Mersenne Twister. -/
+  /-- The Mersenne Twister, at index `0` while `pending` isn't `0`. -/
   mt : MersenneTwister.MT19937
-  /-- The next output, if it doesn't come from `mt`. -/
-  first : Option UInt32 := none
+  /-- The number of words at the end of the data of `mt` to output first. -/
+  pending : Nat := 0
 
 namespace MT19937
+
+/-- The state `{'key': key, 'pos': pos}` of the `state` property, as the reference implementation
+keeps it: the next outputs are the words of `key` from `pos` on, tempered, and then those of the
+twists of `key`. Unlike `MersenneTwister.MT19937.ofBlock`, this takes any block. -/
+def setState (key : Vector UInt32 624) (pos : Nat) : MT19937 := ⟨.ofVector key 0, 624 - pos⟩
+
+/-- The `key` and `pos` of the `state` property: see `setState`. -/
+def getState (s : MT19937) : Vector UInt32 624 × Nat :=
+  if s.pending = 0 then s.mt.toBlock else (s.mt.toVector, 624 - s.pending)
 
 /-- `MT19937(seed)`: the 624 words of `seed.generateState 624`, the first one replaced by
 `0x80000000`, at position 623. NumPy outputs the last word before twisting the state for the first
@@ -178,26 +240,25 @@ time. -/
 def ofSeedSequence (seed : SeedSequence) : MT19937 :=
   let v := seed.generateState 624
   let v := v.set! 0 0x80000000
-  if h : v.size = 624 then
-    ⟨.ofVector ⟨v, h⟩ 0, some (MersenneTwister.MT19937.temper v[623])⟩
-  else ⟨.init, none⟩
+  if h : v.size = 624 then setState ⟨v, h⟩ 623 else ⟨.init, 0⟩
 
 /-- `MT19937(n)`. -/
 def new (n : Nat) : MT19937 := ofSeedSequence (.ofNat n)
 
 /-- `MT19937()._legacy_seeding(n)` for `n < 2 ^ 32`, the seeding of `RandomState(n)`: the reference
 `init_genrand`, as `std::mt19937(n)`. -/
-def legacy (n : UInt32) : MT19937 := ⟨.init n, none⟩
+def legacy (n : UInt32) : MT19937 := ⟨.init n, 0⟩
 
 /-- `MT19937()._legacy_seeding(key)` for an array `key` of words: the reference
 `init_by_array`. -/
-def legacyArray (key : Array UInt32) : MT19937 := ⟨.initByArray key, none⟩
+def legacyArray (key : Array UInt32) : MT19937 := ⟨.initByArray key, 0⟩
 
 /-- `next_uint32`. -/
 @[inline] def next32 (s : MT19937) : UInt32 × MT19937 :=
-  match s.first with
-  | some x => (x, { s with first := none })
-  | none => let (x, mt) := s.mt.next; (x, { s with mt })
+  if h : 0 < s.pending ∧ s.pending ≤ 624 then
+    (MersenneTwister.MT19937.temper (s.mt.data[624 - s.pending]'(by simp; lia)),
+      { s with pending := s.pending - 1 })
+  else let (x, mt) := s.mt.next; (x, ⟨mt, 0⟩)
 
 /-- The words of `next32` as natural numbers. -/
 @[inline] def word (s : MT19937) : Nat × MT19937 := let (x, s) := s.next32; (x.toNat, s)

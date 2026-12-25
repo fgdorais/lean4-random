@@ -65,6 +65,8 @@ def init (seed : UInt32 := 1) : MinStd a :=
   if h : x = 0 then ⟨1, by decide⟩ else
     ⟨x, by simp only [x, UInt32.toNat_mod]; exact Nat.mod_lt _ (by decide)⟩
 
+instance : Inhabited (MinStd a) := ⟨init⟩
+
 /-- Minimal standard iteration: the output is the new state. -/
 @[inline] def next (s : MinStd a) : UInt32 × MinStd a :=
   let x := (a.toUInt64 * s.value.toUInt64 % 2147483647).toUInt32

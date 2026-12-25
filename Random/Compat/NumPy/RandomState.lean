@@ -57,6 +57,16 @@ def new (seed : UInt32) : RandomState := ⟨.legacy seed, none⟩
 /-- `RandomState(seed)` and `np.random.seed(seed)` for an array of integers below `2 ^ 32`. -/
 def ofArray (seed : Array UInt32) : RandomState := ⟨.legacyArray seed, none⟩
 
+/-- `set_state(('MT19937', key, pos, has_gauss, cached_gaussian))`, with `gauss = some
+cached_gaussian` when `has_gauss = 1` and `none` when `has_gauss = 0`. -/
+def setState (key : Vector UInt32 624) (pos : Nat) (gauss : Option Float := none) : RandomState :=
+  ⟨.setState key pos, gauss⟩
+
+/-- The `key`, `pos` and cached normal deviate of `get_state()`: see `setState`. -/
+def getState (r : RandomState) : Vector UInt32 624 × Nat × Option Float :=
+  let (key, pos) := r.bitGenerator.getState
+  (key, pos, r.gauss)
+
 /-- Lift a function of bit generators. -/
 @[inline] private def lift (f : MT19937 → α × MT19937) (r : RandomState) : α × RandomState :=
   let (x, s) := f r.bitGenerator

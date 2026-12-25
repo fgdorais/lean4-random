@@ -86,6 +86,8 @@ where
 
 end Config
 
+instance [Engine σ α] [Inhabited σ] : Inhabited (State cfg σ) := ⟨cfg.ofEngine default⟩
+
 namespace State
 variable [Engine σ α]
 
