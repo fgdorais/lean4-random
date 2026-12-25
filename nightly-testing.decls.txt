@@ -1,3 +1,33 @@
+Random.ChaCha
+Random.ChaCha.block	5655489045209081238
+Random.ChaCha.buffer
+Random.ChaCha.casesOn
+Random.ChaCha.counter
+Random.ChaCha.ctorIdx
+Random.ChaCha.index
+Random.ChaCha.instEngineUInt32
+Random.ChaCha.instStreamUInt32
+Random.ChaCha.key
+Random.ChaCha.mk
+Random.ChaCha.mk.inj	1826619222828669033
+Random.ChaCha.mk.injEq	5924527119079008333
+Random.ChaCha.mk.noConfusion
+Random.ChaCha.mk.sizeOf_spec	5363324004097178283
+Random.ChaCha.next	13831231068243176705
+Random.ChaCha.noConfusion
+Random.ChaCha.noConfusionType
+Random.ChaCha.ofKey	11917240877022274644
+Random.ChaCha.quarterRound	11167013800185306832
+Random.ChaCha.rec
+Random.ChaCha.recOn
+Random.ChaCha.refill	5409995721177998403
+Random.ChaCha.setStream	11033472363080407514
+Random.ChaCha.setWordPos	13077437092802972596
+Random.ChaCha.stream
+Random.ChaCha.wordPos	16584182563095140961
+Random.ChaCha12
+Random.ChaCha20
+Random.ChaCha8
 Random.DiscardBlock.Config
 Random.DiscardBlock.Config
 Random.DiscardBlock.Config.blockSize
@@ -277,6 +307,43 @@ Random.Java.Random.shuffle	14670874400539472315
 Random.Java.Random.shuffle	14670874400539472315
 Random.Java.Random.strictLog	14439825383489038388
 Random.Java.Random.strictLog	14439825383489038388
+Random.LaggedFibonacci.Config
+Random.LaggedFibonacci.Config.casesOn
+Random.LaggedFibonacci.Config.ctorIdx
+Random.LaggedFibonacci.Config.longLag
+Random.LaggedFibonacci.Config.mk
+Random.LaggedFibonacci.Config.mk.inj	8276011376327796897
+Random.LaggedFibonacci.Config.mk.injEq	12902394335880142179
+Random.LaggedFibonacci.Config.mk.noConfusion
+Random.LaggedFibonacci.Config.mk.sizeOf_spec	6914649633674021336
+Random.LaggedFibonacci.Config.noConfusion
+Random.LaggedFibonacci.Config.noConfusionType
+Random.LaggedFibonacci.Config.rec
+Random.LaggedFibonacci.Config.recOn
+Random.LaggedFibonacci.Config.shortLag
+Random.LaggedFibonacci.Config.shortLag_lt_longLag	4982722060836213304
+Random.LaggedFibonacci.Config.wordSize
+Random.LaggedFibonacci.Config.zero_lt_shortLag	3041133629849166850
+Random.LaggedFibonacci.State
+Random.LaggedFibonacci.State.casesOn
+Random.LaggedFibonacci.State.ctorIdx
+Random.LaggedFibonacci.State.data
+Random.LaggedFibonacci.State.index
+Random.LaggedFibonacci.State.mk
+Random.LaggedFibonacci.State.mk.inj	12422243387297554307
+Random.LaggedFibonacci.State.mk.injEq	10842081334597656591
+Random.LaggedFibonacci.State.mk.noConfusion
+Random.LaggedFibonacci.State.mk.sizeOf_spec	16167319695444722900
+Random.LaggedFibonacci.State.next
+Random.LaggedFibonacci.State.noConfusion
+Random.LaggedFibonacci.State.noConfusionType
+Random.LaggedFibonacci.State.ofVector
+Random.LaggedFibonacci.State.rec
+Random.LaggedFibonacci.State.recOn
+Random.LaggedFibonacci.State.update
+Random.LaggedFibonacci.glibc_random
+Random.LaggedFibonacci.instEngineStateBitVecWordSize
+Random.LaggedFibonacci.instStreamStateBitVecWordSize
 Random.LinearCongruential.Config
 Random.LinearCongruential.Config
 Random.LinearCongruential.Config.casesOn
@@ -381,6 +448,34 @@ Random.LinearCongruential.MinStdRand
 Random.LinearCongruential.MinStdRand
 Random.LinearCongruential.MinStdRand0
 Random.LinearCongruential.MinStdRand0
+Random.LinearCongruential.Rand48
+Random.LinearCongruential.Rand48.casesOn
+Random.LinearCongruential.Rand48.ctorIdx
+Random.LinearCongruential.Rand48.init	11213568149271798
+Random.LinearCongruential.Rand48.instEngineUInt64
+Random.LinearCongruential.Rand48.instStreamUInt64
+Random.LinearCongruential.Rand48.lt	11327021168151149846
+Random.LinearCongruential.Rand48.mk
+Random.LinearCongruential.Rand48.mk.inj	3719213867184232175
+Random.LinearCongruential.Rand48.mk.injEq	8210298808590336229
+Random.LinearCongruential.Rand48.mk.noConfusion
+Random.LinearCongruential.Rand48.mk.sizeOf_spec	12854104979116274222
+Random.LinearCongruential.Rand48.next	13540195739147335550
+Random.LinearCongruential.Rand48.noConfusion
+Random.LinearCongruential.Rand48.noConfusionType
+Random.LinearCongruential.Rand48.ofState	11030628973584532401
+Random.LinearCongruential.Rand48.ofState_toState	17464091429083873466
+Random.LinearCongruential.Rand48.rec
+Random.LinearCongruential.Rand48.recOn
+Random.LinearCongruential.Rand48.toBitVec_next_fst	9897219674064199864
+Random.LinearCongruential.Rand48.toState	12153649758595179923
+Random.LinearCongruential.Rand48.toStateHom
+Random.LinearCongruential.Rand48.toState_init	3112094170126534517
+Random.LinearCongruential.Rand48.toState_next_snd	1335100522537011067
+Random.LinearCongruential.Rand48.toState_ofState	5355298761439882438
+Random.LinearCongruential.Rand48.toState_update	1995293477115864514
+Random.LinearCongruential.Rand48.update	13091302184394688853
+Random.LinearCongruential.Rand48.value
 Random.LinearCongruential.State
 Random.LinearCongruential.State
 Random.LinearCongruential.State.casesOn
@@ -421,6 +516,7 @@ Random.LinearCongruential.minstd_rand
 Random.LinearCongruential.minstd_rand
 Random.LinearCongruential.minstd_rand0
 Random.LinearCongruential.minstd_rand0
+Random.LinearCongruential.rand48
 Random.MersenneTwister.Config
 Random.MersenneTwister.Config
 Random.MersenneTwister.Config.casesOn
@@ -757,6 +853,236 @@ Random.MersenneTwister.mt19937
 Random.MersenneTwister.mt19937
 Random.MersenneTwister.mt19937_64
 Random.MersenneTwister.mt19937_64
+Random.PCG.Config
+Random.PCG.Config.casesOn
+Random.PCG.Config.ctorIdx
+Random.PCG.Config.mk
+Random.PCG.Config.mk.inj	12352746605143106751
+Random.PCG.Config.mk.injEq	5647013764665790033
+Random.PCG.Config.mk.noConfusion
+Random.PCG.Config.mk.sizeOf_spec	4587278591479136964
+Random.PCG.Config.multiplier
+Random.PCG.Config.noConfusion
+Random.PCG.Config.noConfusionType
+Random.PCG.Config.output
+Random.PCG.Config.outputPrevious
+Random.PCG.Config.outputSize
+Random.PCG.Config.permute
+Random.PCG.Config.rec
+Random.PCG.Config.recOn
+Random.PCG.Config.rotBits
+Random.PCG.Config.rotr
+Random.PCG.Config.stateSize
+Random.PCG.Output
+Random.PCG.Output.casesOn
+Random.PCG.Output.ctorElim
+Random.PCG.Output.ctorElimType
+Random.PCG.Output.ctorIdx
+Random.PCG.Output.dxsm
+Random.PCG.Output.dxsm.elim
+Random.PCG.Output.dxsm.sizeOf_spec	2369695106120292838
+Random.PCG.Output.noConfusion
+Random.PCG.Output.noConfusionType
+Random.PCG.Output.rec
+Random.PCG.Output.recOn
+Random.PCG.Output.xshRR
+Random.PCG.Output.xshRR.elim
+Random.PCG.Output.xshRR.sizeOf_spec	3814024289973312822
+Random.PCG.Output.xslRR
+Random.PCG.Output.xslRR.elim
+Random.PCG.Output.xslRR.sizeOf_spec	10295509364946543360
+Random.PCG.PCG32
+Random.PCG.PCG32.advance	9814217816943911439
+Random.PCG.PCG32.casesOn
+Random.PCG.PCG32.ctorIdx
+Random.PCG.PCG32.increment
+Random.PCG.PCG32.instEngineUInt32
+Random.PCG.PCG32.instStreamUInt32
+Random.PCG.PCG32.mk
+Random.PCG.PCG32.mk.inj	237209388732541
+Random.PCG.PCG32.mk.injEq	2926415416882717139
+Random.PCG.PCG32.mk.noConfusion
+Random.PCG.PCG32.mk.sizeOf_spec	3105577649110860917
+Random.PCG.PCG32.next
+Random.PCG.PCG32.noConfusion
+Random.PCG.PCG32.noConfusionType
+Random.PCG.PCG32.ofState
+Random.PCG.PCG32.ofState_toState	12058127234604339235
+Random.PCG.PCG32.permute
+Random.PCG.PCG32.rec
+Random.PCG.PCG32.recOn
+Random.PCG.PCG32.seed
+Random.PCG.PCG32.state
+Random.PCG.PCG32.step
+Random.PCG.PCG32.toBitVec_next_fst	4080779927339309390
+Random.PCG.PCG32.toBitVec_permute	14188765572622465926
+Random.PCG.PCG32.toState
+Random.PCG.PCG32.toStateHom
+Random.PCG.PCG32.toState_next_snd	10480239187441027854
+Random.PCG.PCG32.toState_ofState	8248894854790197561
+Random.PCG.PCG32.toState_step	1374009173622580829
+Random.PCG.PCG32.toState_update	8795382576129891644
+Random.PCG.PCG32.update
+Random.PCG.PCG64
+Random.PCG.PCG64.advance	6407185743349058223
+Random.PCG.PCG64.casesOn
+Random.PCG.PCG64.ctorIdx
+Random.PCG.PCG64.increment
+Random.PCG.PCG64.instEngineUInt64
+Random.PCG.PCG64.instStreamUInt64
+Random.PCG.PCG64.lcg
+Random.PCG.PCG64.mk
+Random.PCG.PCG64.mk.inj	201127184196560255
+Random.PCG.PCG64.mk.injEq	14110162382295744573
+Random.PCG.PCG64.mk.noConfusion
+Random.PCG.PCG64.mk.sizeOf_spec	6322357342575750460
+Random.PCG.PCG64.multiplier
+Random.PCG.PCG64.next
+Random.PCG.PCG64.noConfusion
+Random.PCG.PCG64.noConfusionType
+Random.PCG.PCG64.ofState
+Random.PCG.PCG64.permute
+Random.PCG.PCG64.rec
+Random.PCG.PCG64.recOn
+Random.PCG.PCG64.seed
+Random.PCG.PCG64.seedMCG
+Random.PCG.PCG64.state
+Random.PCG.PCG64.step
+Random.PCG.PCG64.toBitVec_lcg	10477647030530075576
+Random.PCG.PCG64.toBitVec_next_fst	6323396789743747608
+Random.PCG.PCG64.toBitVec_permute	12735696649138219868
+Random.PCG.PCG64.toState
+Random.PCG.PCG64.toStateHom
+Random.PCG.PCG64.toState_next_snd	16045686258105477018
+Random.PCG.PCG64.toState_step	5153389977282923150
+Random.PCG.PCG64.toState_update	13692139225717566104
+Random.PCG.PCG64.update
+Random.PCG.PCG64DXSM
+Random.PCG.PCG64DXSM.advance	168602901144715729
+Random.PCG.PCG64DXSM.casesOn
+Random.PCG.PCG64DXSM.ctorIdx
+Random.PCG.PCG64DXSM.increment
+Random.PCG.PCG64DXSM.instEngineUInt64
+Random.PCG.PCG64DXSM.instStreamUInt64
+Random.PCG.PCG64DXSM.lcg
+Random.PCG.PCG64DXSM.mk
+Random.PCG.PCG64DXSM.mk.inj	2758185102393693111
+Random.PCG.PCG64DXSM.mk.injEq	17833810452263743733
+Random.PCG.PCG64DXSM.mk.noConfusion
+Random.PCG.PCG64DXSM.mk.sizeOf_spec	1741456287009468167
+Random.PCG.PCG64DXSM.multiplier
+Random.PCG.PCG64DXSM.next
+Random.PCG.PCG64DXSM.noConfusion
+Random.PCG.PCG64DXSM.noConfusionType
+Random.PCG.PCG64DXSM.ofState
+Random.PCG.PCG64DXSM.permute
+Random.PCG.PCG64DXSM.rec
+Random.PCG.PCG64DXSM.recOn
+Random.PCG.PCG64DXSM.seed
+Random.PCG.PCG64DXSM.state
+Random.PCG.PCG64DXSM.step
+Random.PCG.PCG64DXSM.toBitVec_lcg	15282792111270178427
+Random.PCG.PCG64DXSM.toBitVec_next_fst	15653647664176858271
+Random.PCG.PCG64DXSM.toBitVec_permute	16046510212280980233
+Random.PCG.PCG64DXSM.toState
+Random.PCG.PCG64DXSM.toStateHom
+Random.PCG.PCG64DXSM.toState_next_snd	16896016618225947406
+Random.PCG.PCG64DXSM.toState_step	10339557787925336365
+Random.PCG.PCG64DXSM.toState_update	9710085526548310897
+Random.PCG.PCG64DXSM.update
+Random.PCG.State
+Random.PCG.State.advance
+Random.PCG.State.advanceLCG
+Random.PCG.State.advanceLCG.loop
+Random.PCG.State.advanceLCG.loop.eq_def	4250650516627288764
+Random.PCG.State.casesOn
+Random.PCG.State.ctorIdx
+Random.PCG.State.ext	13676578396668501405
+Random.PCG.State.ext_iff	7072710320950286287
+Random.PCG.State.increment
+Random.PCG.State.mk
+Random.PCG.State.mk.inj	4644894498038911852
+Random.PCG.State.mk.injEq	15746200003500583286
+Random.PCG.State.mk.noConfusion
+Random.PCG.State.mk.sizeOf_spec	6220035986462042636
+Random.PCG.State.next
+Random.PCG.State.noConfusion
+Random.PCG.State.noConfusionType
+Random.PCG.State.rec
+Random.PCG.State.recOn
+Random.PCG.State.seed
+Random.PCG.State.seedMCG
+Random.PCG.State.state
+Random.PCG.State.step
+Random.PCG.State.update
+Random.PCG.U128
+Random.PCG.U128.add
+Random.PCG.U128.casesOn
+Random.PCG.U128.ctorIdx
+Random.PCG.U128.hi
+Random.PCG.U128.lo
+Random.PCG.U128.mk
+Random.PCG.U128.mk.inj	8162678068533131254
+Random.PCG.U128.mk.injEq	17643941388588491856
+Random.PCG.U128.mk.noConfusion
+Random.PCG.U128.mk.sizeOf_spec	10431397675565103654
+Random.PCG.U128.mul
+Random.PCG.U128.mul64
+Random.PCG.U128.noConfusion
+Random.PCG.U128.noConfusionType
+Random.PCG.U128.ofNat
+Random.PCG.U128.rec
+Random.PCG.U128.recOn
+Random.PCG.U128.toBitVec
+Random.PCG.U128.toBitVec_inj	15138152940704338698
+Random.PCG.U128.toNat
+Random.PCG.U128.toNat_add	6296212428676812585
+Random.PCG.U128.toNat_inj	16429324270736827393
+Random.PCG.U128.toNat_lt	16191292267880530400
+Random.PCG.U128.toNat_mul	9363641763675947334
+Random.PCG.U128.toNat_mul64	6805781626333518426
+Random.PCG.U128.toNat_toBitVec	7409245699860506380
+Random.PCG.instBEqOutput
+Random.PCG.instBEqOutput.beq	16356504247680819427
+Random.PCG.instBEqPCG32
+Random.PCG.instBEqPCG32.beq	8843661343290162100
+Random.PCG.instBEqPCG64
+Random.PCG.instBEqPCG64.beq	8423329494560188580
+Random.PCG.instBEqPCG64DXSM
+Random.PCG.instBEqPCG64DXSM.beq	15601227307096985839
+Random.PCG.instBEqU128
+Random.PCG.instBEqU128.beq	11221314810803323031
+Random.PCG.instEngineStateBitVecOutputSize
+Random.PCG.instInhabitedOutput
+Random.PCG.instInhabitedOutput.default
+Random.PCG.instInhabitedPCG32
+Random.PCG.instInhabitedPCG32.default
+Random.PCG.instInhabitedPCG64
+Random.PCG.instInhabitedPCG64.default
+Random.PCG.instInhabitedPCG64DXSM
+Random.PCG.instInhabitedPCG64DXSM.default
+Random.PCG.instInhabitedU128
+Random.PCG.instInhabitedU128.default
+Random.PCG.instReprOutput
+Random.PCG.instReprOutput.repr	1393056082589287949
+Random.PCG.instReprPCG32
+Random.PCG.instReprPCG32.repr	14029960201488008857
+Random.PCG.instReprPCG64
+Random.PCG.instReprPCG64.repr	13966585333791566836
+Random.PCG.instReprPCG64DXSM
+Random.PCG.instReprPCG64DXSM.repr	1338994974675480981
+Random.PCG.instReprU128
+Random.PCG.instReprU128.repr	15437861161982304256
+Random.PCG.instStreamStateBitVecOutputSize
+Random.PCG.mult128
+Random.PCG.mult64
+Random.PCG.multCheap
+Random.PCG.pcg32
+Random.PCG.pcg32_rotBits	14245483515816718267
+Random.PCG.pcg64
+Random.PCG.pcg64_dxsm
+Random.PCG.pcg64_mcg
+Random.PCG.pcg64_rotBits	4772039882523328878
 Random.Philox.Config
 Random.Philox.Config
 Random.Philox.Config.Block
@@ -1177,6 +1503,27 @@ Random.R.RNG.unifIndex	11343331052775871650
 Random.R.RNG.unifIndex	11343331052775871650
 Random.R.RNG.unifRand	14221518128236720996
 Random.R.RNG.unifRand	14221518128236720996
+Random.SFC64
+Random.SFC64.a
+Random.SFC64.b
+Random.SFC64.c
+Random.SFC64.casesOn
+Random.SFC64.ctorIdx
+Random.SFC64.init	5116325400954354077
+Random.SFC64.instEngineUInt64
+Random.SFC64.instStreamUInt64
+Random.SFC64.mk
+Random.SFC64.mk.inj	10381264577631049625
+Random.SFC64.mk.injEq	9502741577796787704
+Random.SFC64.mk.noConfusion
+Random.SFC64.mk.sizeOf_spec	11132153692595513254
+Random.SFC64.next	17589187440938592584
+Random.SFC64.noConfusion
+Random.SFC64.noConfusionType
+Random.SFC64.rec
+Random.SFC64.recOn
+Random.SFC64.update	3795675439864050402
+Random.SFC64.w
 Random.ShuffleOrder.Config
 Random.ShuffleOrder.Config
 Random.ShuffleOrder.Config.casesOn
@@ -1267,6 +1614,24 @@ Random.ShuffleOrder.knuth_b
 Random.ShuffleOrder.knuth_b
 Random.ShuffleOrder.knuth_b.init
 Random.ShuffleOrder.knuth_b.init
+Random.SplitMix64
+Random.SplitMix64.casesOn
+Random.SplitMix64.ctorIdx
+Random.SplitMix64.gamma
+Random.SplitMix64.instEngineUInt64
+Random.SplitMix64.instStreamUInt64
+Random.SplitMix64.mix	17653051056599688017
+Random.SplitMix64.mk
+Random.SplitMix64.mk.inj	8019072920440603500
+Random.SplitMix64.mk.injEq	13416422849016949351
+Random.SplitMix64.mk.noConfusion
+Random.SplitMix64.mk.sizeOf_spec	12954910579860923980
+Random.SplitMix64.next	10922065593314998652
+Random.SplitMix64.noConfusion
+Random.SplitMix64.noConfusionType
+Random.SplitMix64.rec
+Random.SplitMix64.recOn
+Random.SplitMix64.state
 Random.SubtractWithCarry.Config
 Random.SubtractWithCarry.Config
 Random.SubtractWithCarry.Config.casesOn
@@ -1533,3 +1898,175 @@ Random.SubtractWithCarry.ranlux24_base
 Random.SubtractWithCarry.ranlux24_base
 Random.SubtractWithCarry.ranlux48_base
 Random.SubtractWithCarry.ranlux48_base
+Random.Xoshiro.Config
+Random.Xoshiro.Config.casesOn
+Random.Xoshiro.Config.ctorIdx
+Random.Xoshiro.Config.jumpPoly
+Random.Xoshiro.Config.longJumpPoly
+Random.Xoshiro.Config.mk
+Random.Xoshiro.Config.mk.inj	4029298356110085730
+Random.Xoshiro.Config.mk.injEq	1745169605403347747
+Random.Xoshiro.Config.mk.noConfusion
+Random.Xoshiro.Config.mk.sizeOf_spec	12813760019217888200
+Random.Xoshiro.Config.noConfusion
+Random.Xoshiro.Config.noConfusionType
+Random.Xoshiro.Config.rec
+Random.Xoshiro.Config.recOn
+Random.Xoshiro.Config.rotation
+Random.Xoshiro.Config.scrambler
+Random.Xoshiro.Config.shift
+Random.Xoshiro.Config.wordSize
+Random.Xoshiro.Scrambler
+Random.Xoshiro.Scrambler.casesOn
+Random.Xoshiro.Scrambler.ctorElim
+Random.Xoshiro.Scrambler.ctorElimType
+Random.Xoshiro.Scrambler.ctorIdx
+Random.Xoshiro.Scrambler.noConfusion
+Random.Xoshiro.Scrambler.noConfusionType
+Random.Xoshiro.Scrambler.plus
+Random.Xoshiro.Scrambler.plus.elim
+Random.Xoshiro.Scrambler.plus.sizeOf_spec	9322106309074492214
+Random.Xoshiro.Scrambler.plusPlus
+Random.Xoshiro.Scrambler.plusPlus.elim
+Random.Xoshiro.Scrambler.plusPlus.inj	9504258847743362413
+Random.Xoshiro.Scrambler.plusPlus.injEq	2013391541340781221
+Random.Xoshiro.Scrambler.plusPlus.noConfusion
+Random.Xoshiro.Scrambler.plusPlus.sizeOf_spec	6959071400223926967
+Random.Xoshiro.Scrambler.rec
+Random.Xoshiro.Scrambler.recOn
+Random.Xoshiro.Scrambler.starStar
+Random.Xoshiro.Scrambler.starStar.elim
+Random.Xoshiro.Scrambler.starStar.sizeOf_spec	6917958905567271575
+Random.Xoshiro.State
+Random.Xoshiro.State.casesOn
+Random.Xoshiro.State.ctorIdx
+Random.Xoshiro.State.data
+Random.Xoshiro.State.jump
+Random.Xoshiro.State.jumpBy
+Random.Xoshiro.State.longJump
+Random.Xoshiro.State.mk
+Random.Xoshiro.State.mk.inj	13992629007435251606
+Random.Xoshiro.State.mk.injEq	5625929736150691523
+Random.Xoshiro.State.mk.noConfusion
+Random.Xoshiro.State.mk.sizeOf_spec	17079612495443742220
+Random.Xoshiro.State.next
+Random.Xoshiro.State.noConfusion
+Random.Xoshiro.State.noConfusionType
+Random.Xoshiro.State.ofVector
+Random.Xoshiro.State.output
+Random.Xoshiro.State.rec
+Random.Xoshiro.State.recOn
+Random.Xoshiro.State.step
+Random.Xoshiro.State.update
+Random.Xoshiro.Xoshiro128PP
+Random.Xoshiro.Xoshiro128PP.casesOn
+Random.Xoshiro.Xoshiro128PP.ctorIdx
+Random.Xoshiro.Xoshiro128PP.instEngineUInt32
+Random.Xoshiro.Xoshiro128PP.instStreamUInt32
+Random.Xoshiro.Xoshiro128PP.jump
+Random.Xoshiro.Xoshiro128PP.jumpBy
+Random.Xoshiro.Xoshiro128PP.longJump
+Random.Xoshiro.Xoshiro128PP.mk
+Random.Xoshiro.Xoshiro128PP.mk.inj	8598096000914074067
+Random.Xoshiro.Xoshiro128PP.mk.injEq	8150801520654320471
+Random.Xoshiro.Xoshiro128PP.mk.noConfusion
+Random.Xoshiro.Xoshiro128PP.mk.sizeOf_spec	18301969991957973197
+Random.Xoshiro.Xoshiro128PP.next
+Random.Xoshiro.Xoshiro128PP.noConfusion
+Random.Xoshiro.Xoshiro128PP.noConfusionType
+Random.Xoshiro.Xoshiro128PP.ofState
+Random.Xoshiro.Xoshiro128PP.ofState_toState	9119947143960343267
+Random.Xoshiro.Xoshiro128PP.rec
+Random.Xoshiro.Xoshiro128PP.recOn
+Random.Xoshiro.Xoshiro128PP.rotl
+Random.Xoshiro.Xoshiro128PP.s0
+Random.Xoshiro.Xoshiro128PP.s1
+Random.Xoshiro.Xoshiro128PP.s2
+Random.Xoshiro.Xoshiro128PP.s3
+Random.Xoshiro.Xoshiro128PP.step
+Random.Xoshiro.Xoshiro128PP.toBitVec_next_fst	799068479847535219
+Random.Xoshiro.Xoshiro128PP.toState
+Random.Xoshiro.Xoshiro128PP.toStateHom
+Random.Xoshiro.Xoshiro128PP.toState_jump	97292445138553684
+Random.Xoshiro.Xoshiro128PP.toState_longJump	841002428241452667
+Random.Xoshiro.Xoshiro128PP.toState_next_snd	17042753141423683162
+Random.Xoshiro.Xoshiro128PP.toState_ofState	8286010608299755515
+Random.Xoshiro.Xoshiro128PP.toState_step	10379009642886517585
+Random.Xoshiro.Xoshiro128PP.toState_update	9312044462914059805
+Random.Xoshiro.Xoshiro128PP.update
+Random.Xoshiro.Xoshiro256PP
+Random.Xoshiro.Xoshiro256PP.casesOn
+Random.Xoshiro.Xoshiro256PP.ctorIdx
+Random.Xoshiro.Xoshiro256PP.instEngineUInt64
+Random.Xoshiro.Xoshiro256PP.instStreamUInt64
+Random.Xoshiro.Xoshiro256PP.jump
+Random.Xoshiro.Xoshiro256PP.jumpBy
+Random.Xoshiro.Xoshiro256PP.longJump
+Random.Xoshiro.Xoshiro256PP.mk
+Random.Xoshiro.Xoshiro256PP.mk.inj	5519806712075866397
+Random.Xoshiro.Xoshiro256PP.mk.injEq	1707264112289843570
+Random.Xoshiro.Xoshiro256PP.mk.noConfusion
+Random.Xoshiro.Xoshiro256PP.mk.sizeOf_spec	10579102577892644308
+Random.Xoshiro.Xoshiro256PP.next
+Random.Xoshiro.Xoshiro256PP.noConfusion
+Random.Xoshiro.Xoshiro256PP.noConfusionType
+Random.Xoshiro.Xoshiro256PP.ofState
+Random.Xoshiro.Xoshiro256PP.ofState_toState	8311528653173413280
+Random.Xoshiro.Xoshiro256PP.rec
+Random.Xoshiro.Xoshiro256PP.recOn
+Random.Xoshiro.Xoshiro256PP.rotl
+Random.Xoshiro.Xoshiro256PP.s0
+Random.Xoshiro.Xoshiro256PP.s1
+Random.Xoshiro.Xoshiro256PP.s2
+Random.Xoshiro.Xoshiro256PP.s3
+Random.Xoshiro.Xoshiro256PP.step
+Random.Xoshiro.Xoshiro256PP.toBitVec_next_fst	16165026293976959187
+Random.Xoshiro.Xoshiro256PP.toState
+Random.Xoshiro.Xoshiro256PP.toStateHom
+Random.Xoshiro.Xoshiro256PP.toState_jump	8802350290911706329
+Random.Xoshiro.Xoshiro256PP.toState_longJump	13618543566298913426
+Random.Xoshiro.Xoshiro256PP.toState_next_snd	5601079871726474885
+Random.Xoshiro.Xoshiro256PP.toState_ofState	4179530902774661009
+Random.Xoshiro.Xoshiro256PP.toState_step	14108168835478174747
+Random.Xoshiro.Xoshiro256PP.toState_update	940964464858397521
+Random.Xoshiro.Xoshiro256PP.update
+Random.Xoshiro.instBEqScrambler
+Random.Xoshiro.instBEqScrambler.beq	5692594704273585983
+Random.Xoshiro.instBEqXoshiro128PP
+Random.Xoshiro.instBEqXoshiro128PP.beq	17616037682562664126
+Random.Xoshiro.instBEqXoshiro256PP
+Random.Xoshiro.instBEqXoshiro256PP.beq	12468782752042602786
+Random.Xoshiro.instEngineStateBitVecWordSize
+Random.Xoshiro.instInhabitedScrambler
+Random.Xoshiro.instInhabitedScrambler.default
+Random.Xoshiro.instInhabitedXoshiro128PP
+Random.Xoshiro.instInhabitedXoshiro128PP.default
+Random.Xoshiro.instInhabitedXoshiro256PP
+Random.Xoshiro.instInhabitedXoshiro256PP.default
+Random.Xoshiro.instReprScrambler
+Random.Xoshiro.instReprScrambler.repr	12674152140989250011
+Random.Xoshiro.instReprXoshiro128PP
+Random.Xoshiro.instReprXoshiro128PP.repr	3476703178259731075
+Random.Xoshiro.instReprXoshiro256PP
+Random.Xoshiro.instReprXoshiro256PP.repr	14993573518739332882
+Random.Xoshiro.instStreamStateBitVecWordSize
+Random.Xoshiro.xoshiro128
+Random.Xoshiro.xoshiro128p
+Random.Xoshiro.xoshiro128pp
+Random.Xoshiro.xoshiro128ss
+Random.Xoshiro.xoshiro256
+Random.Xoshiro.xoshiro256p
+Random.Xoshiro.xoshiro256pp
+Random.Xoshiro.xoshiro256ss
+Random.instBEqSFC64
+Random.instBEqSFC64.beq	9045347963648408319
+Random.instBEqSplitMix64
+Random.instBEqSplitMix64.beq	10835812878555035433
+Random.instInhabitedSFC64
+Random.instInhabitedSFC64.default
+Random.instInhabitedSplitMix64
+Random.instInhabitedSplitMix64.default
+Random.instReprSFC64
+Random.instReprSFC64.repr	96352027140261696
+Random.instReprSplitMix64
+Random.instReprSplitMix64.repr	5532122490224723262
