@@ -5,6 +5,9 @@ public import Random.Compat.Glibc
 public import Random.Compat.Java
 public import Random.Compat.Julia.Random
 public import Random.Compat.Julia.Xoshiro
+public import Random.Compat.NumPy.BitGenerator
+public import Random.Compat.NumPy.Generator
+public import Random.Compat.NumPy.RandomState
 public import Random.Compat.Python
 public import Random.Compat.R
 public import Random.Compat.Rust.Distr
