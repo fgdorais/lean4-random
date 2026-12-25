@@ -2,15 +2,15 @@
  "schema": 1,
  "repo": "fgdorais/lean4-random",
  "branch": "nightly-testing",
- "sha": "b0563e412f09073e94b11779efa747041bccf6fb",
- "run": "https://github.com/fgdorais/lean4-random/actions/runs/51721022804",
- "time": "2026-12-25T04:01:16+00:00",
- "toolchain": "leanprover/lean4:nightly-2026-12-23",
+ "sha": "bb89d3b9fe867c7627f4c835e0c2bf09b4e50fff",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51750879464",
+ "time": "2026-12-25T07:57:46+00:00",
+ "toolchain": "leanprover/lean4:nightly-2026-12-24",
  "packages": [
   {
    "name": "\u00ablean4-scalar-arrays\u00bb",
    "url": "https://github.com/fgdorais/lean4-scalar-arrays",
-   "rev": "aed19ff522a34879bf5ae98b916bc1013564aa98",
+   "rev": "369afc4c3cd715ee9168ff10c79f354b99ab0d65",
    "inputRev": "nightly-testing",
    "subDir": null
   }
@@ -32,8 +32,6 @@
   "Random.Compat.Rust.Generators",
   "Random.Compat.Rust.Rng",
   "Random.Compat.Rust.RngExt",
-  "Random.DiscardBlock",
-  "Random.DiscardBlock.Ranlux",
   "Random.Distribution.Normal",
   "Random.Distribution.Ziggurat",
   "Random.Distribution.Ziggurat.Julia",
@@ -62,17 +60,6 @@
   "Random.Engine.SubtractWithCarry.RanluxBase",
   "Random.Engine.Xoshiro",
   "Random.Engine.Xoshiro.PlusPlus",
-  "Random.IndependentBits",
-  "Random.Java",
-  "Random.LinearCongruential",
-  "Random.LinearCongruential.MinStd",
-  "Random.MersenneTwister",
-  "Random.MersenneTwister.InitByArray",
-  "Random.MersenneTwister.MT19937",
-  "Random.Philox",
-  "Random.Philox.Philox4",
-  "Random.Python",
-  "Random.R",
   "Random.Sample.Choose",
   "Random.Sample.Shuffle",
   "Random.Seed.InitByArray",
@@ -80,10 +67,6 @@
   "Random.Seed.SeedSeq",
   "Random.Seed.SeedSequence",
   "Random.Seed.SplitMix",
-  "Random.ShuffleOrder",
-  "Random.ShuffleOrder.KnuthB",
-  "Random.SubtractWithCarry",
-  "Random.SubtractWithCarry.RanluxBase",
   "Random.Uniform.Bits",
   "Random.Uniform.Float",
   "Random.Uniform.Int",
@@ -109,8 +92,8 @@
   "RandomTest.Xoshiro"
  ],
  "declarations": {
-  "count": 3807,
-  "sha256": "33d002c8b2f8558fe31b380bf6a9cb160bd79cd1ac7ebd52ac2b93379e7a55bb",
+  "count": 2728,
+  "sha256": "36d53db074ee9cd2eff729c9215bca1770011f772b1eb8eef587a2b93324794e",
   "file": "nightly-testing.decls.txt"
  }
 }
