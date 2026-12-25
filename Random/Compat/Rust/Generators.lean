@@ -39,8 +39,8 @@ import Random.Compat.Rust.Generators
 open Random.Rust
 
 #eval (StdRng.seedFromU64 42).nextU32.1 -- 572990626
-#eval (SmallRng.seedFromU64 0).nextU64.1 -- 5987356902031041503
-#eval (Pcg32.new 42 54).nextU32.1 -- 2707161783
+#eval (Rng.nextU64 (SmallRng.seedFromU64 0)).1 -- 5987356902031041503
+#eval (Rng.nextU32 (Pcg32.new 42 54)).1 -- 2707161783
 ```
 -/
 

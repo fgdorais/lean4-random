@@ -34,7 +34,7 @@ import Random.Engine.PCG
 
 open Random.PCG
 
-#eval (State.seed (cfg := pcg32) 42 54).next.1 -- 2707161783#32
+#eval (State.seed (cfg := pcg32) 42 54).next.1.toNat -- 2707161783
 ```
 
 ### References:
