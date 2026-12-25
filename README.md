@@ -2,6 +2,10 @@
 
 Pseudorandom number generators for Lean 4.
 
+**Not for cryptographic uses.** This library aims to reproduce the random numbers of other
+languages exactly. Its generators, including ChaCha, and its hash functions have not been reviewed
+for security and make no attempt to run in constant time or to protect secrets in memory.
+
 This is a half-cell of the [Batteries Cell Network][template]: it follows the toolchains of
 [Batteries](https://github.com/leanprover-community/batteries) and can be safely imported
 together with Batteries and the other cells, but it doesn't require Batteries. Its only
@@ -94,7 +98,7 @@ Namespaces leave out the classification level: `Random.Engine.MersenneTwister` d
 - `Random.Seed.SplitMix`: filling the states of xoshiro generators with SplitMix64, as Vigna
   recommends and Rust's `seed_from_u64` does.
 - `Random.Seed.SHA2`: the SHA-256 and SHA-512 hash functions, for seeding procedures that hash
-  their seeds, as Julia's and Python's.
+  their seeds, as Julia's and Python's. Not for cryptographic uses.
 
 ### Uniform numbers
 
