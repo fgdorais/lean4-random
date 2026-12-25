@@ -1,10 +1,11 @@
-import Random.Cpp.Distribution
-import Random.Cpp.SeedSeq
-import Random.DiscardBlock.Ranlux
-import Random.ShuffleOrder.KnuthB
+import Random.Compat.Cpp
+import Random.Engine.DiscardBlock.Ranlux
+import Random.Engine.ShuffleOrder.KnuthB
+import Random.Seed.SeedSeq
 
 open Random Random.Cpp Random.MersenneTwister Random.LinearCongruential Random.SubtractWithCarry
   Random.DiscardBlock Random.ShuffleOrder
+open Random.Uniform (generateCanonical generateCanonical32)
 
 /-! Sample outputs were generated with g++ 13.3 and libstdc++, as in
 ```cpp

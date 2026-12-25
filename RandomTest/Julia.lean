@@ -1,4 +1,4 @@
-import Random.Julia.Random
+import Random.Compat.Julia.Random
 
 open Random.Julia
 

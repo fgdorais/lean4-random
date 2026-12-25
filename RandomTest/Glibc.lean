@@ -1,4 +1,4 @@
-import Random.Glibc
+import Random.Compat.Glibc
 
 open Random.Glibc
 

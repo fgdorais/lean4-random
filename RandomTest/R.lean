@@ -1,4 +1,4 @@
-import Random.R
+import Random.Compat.R
 
 open Random.R
 

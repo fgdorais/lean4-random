@@ -1,10 +1,16 @@
 import RandomTest.Cpp
+import RandomTest.Distribution
 import RandomTest.Engines
 import RandomTest.Glibc
 import RandomTest.Java
 import RandomTest.Julia
 import RandomTest.MT19937
 import RandomTest.MersenneTwister
+import RandomTest.OtherEngines
+import RandomTest.PCG
 import RandomTest.Philox
 import RandomTest.Python
 import RandomTest.R
+import RandomTest.Seed
+import RandomTest.Uniform
+import RandomTest.Xoshiro
