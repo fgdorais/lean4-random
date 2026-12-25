@@ -1,3 +1,4 @@
+import RandomTest.Distribution
 import RandomTest.Engines
 import RandomTest.Java
 import RandomTest.MT19937

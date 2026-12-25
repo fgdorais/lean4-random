@@ -3,6 +3,11 @@ module
 public import Random.Compat.Java
 public import Random.Compat.Python
 public import Random.Compat.R
+public import Random.Distribution.Normal
+public import Random.Distribution.Ziggurat
+public import Random.Distribution.Ziggurat.Julia
+public import Random.Distribution.Ziggurat.NumPy
+public import Random.Distribution.Ziggurat.Rust
 public import Random.Engine
 public import Random.Engine.ChaCha
 public import Random.Engine.DiscardBlock
@@ -26,6 +31,8 @@ public import Random.Engine.SubtractWithCarry
 public import Random.Engine.SubtractWithCarry.RanluxBase
 public import Random.Engine.Xoshiro
 public import Random.Engine.Xoshiro.PlusPlus
+public import Random.Sample.Choose
+public import Random.Sample.Shuffle
 public import Random.Seed.InitByArray
 public import Random.Seed.SHA2
 public import Random.Seed.SeedSeq
