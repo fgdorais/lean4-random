@@ -1952,6 +1952,26 @@ Random.SubtractWithCarry.ranlux24_base
 Random.SubtractWithCarry.ranlux24_base
 Random.SubtractWithCarry.ranlux48_base
 Random.SubtractWithCarry.ranlux48_base
+Random.Uniform.canon	3589779055243324326
+Random.Uniform.canonicalCount	15843296768686917223
+Random.Uniform.combine	4843636724322700854
+Random.Uniform.division	3589779055243324326
+Random.Uniform.dyadic	8377496625859438493
+Random.Uniform.float23	7321999600658253469
+Random.Uniform.float24	7321999600658253469
+Random.Uniform.float52	4045352132826183886
+Random.Uniform.float53	4045352132826183886
+Random.Uniform.generateCanonical	11443262085208005430
+Random.Uniform.generateCanonical32	12696703177791771885
+Random.Uniform.highBits	3589779055243324326
+Random.Uniform.highFirst	3589779055243324326
+Random.Uniform.lemire	3589779055243324326
+Random.Uniform.lowFirst	3589779055243324326
+Random.Uniform.modulo	3589779055243324326
+Random.Uniform.nextNat	5609185255321346425
+Random.Uniform.open01	4045352132826183886
+Random.Uniform.openClosed01	4045352132826183886
+Random.Uniform.rejection	5941272257276529874
 Random.Xoshiro.Config
 Random.Xoshiro.Config.casesOn
 Random.Xoshiro.Config.ctorIdx
