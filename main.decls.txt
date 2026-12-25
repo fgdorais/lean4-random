@@ -33,6 +33,26 @@ Random.Choose.cumulativeSums	2192731808813804343
 Random.Choose.floyd	9218224050155338103
 Random.Choose.pool	9218224050155338103
 Random.Choose.rejection	9218224050155338103
+Random.Cpp.NormalDistribution
+Random.Cpp.NormalDistribution.casesOn
+Random.Cpp.NormalDistribution.ctorIdx
+Random.Cpp.NormalDistribution.mk
+Random.Cpp.NormalDistribution.mk.inj	12679640800744603747
+Random.Cpp.NormalDistribution.mk.injEq	7564546709020350006
+Random.Cpp.NormalDistribution.mk.noConfusion
+Random.Cpp.NormalDistribution.mk.sizeOf_spec	8249389984208376895
+Random.Cpp.NormalDistribution.noConfusion
+Random.Cpp.NormalDistribution.noConfusionType
+Random.Cpp.NormalDistribution.rec
+Random.Cpp.NormalDistribution.recOn
+Random.Cpp.NormalDistribution.sample	17680666077285760246
+Random.Cpp.NormalDistribution.saved
+Random.Cpp.bernoulli	9000474355818715326
+Random.Cpp.exponential	7180580973603280961
+Random.Cpp.shuffle	14690247428251929380
+Random.Cpp.uniformInt	12903248865073164890
+Random.Cpp.uniformReal	15457202495347342
+Random.Cpp.uniformUnsigned	16896585807156743295
 Random.DiscardBlock.Config
 Random.DiscardBlock.Config
 Random.DiscardBlock.Config.blockSize
@@ -166,6 +186,18 @@ Random.Engine.range
 Random.Engine.rec
 Random.Engine.recOn
 Random.Engine.toNat
+Random.Glibc.Drand48
+Random.Glibc.Drand48.drand48	2383632144716672856
+Random.Glibc.Drand48.init	14618946937908402548
+Random.Glibc.Drand48.lrand48	5478276657058540149
+Random.Glibc.Drand48.mrand48	12269921503597915872
+Random.Glibc.Drand48.srand48	2335353125753284487
+Random.Glibc.Rand
+Random.Glibc.Rand.init	10228443683730465394
+Random.Glibc.Rand.rand	14884762327295528337
+Random.Glibc.Rand.random	14884762327295528337
+Random.Glibc.Rand.srand	6665327456846372562
+Random.Glibc.Rand.srandom	6665327456846372562
 Random.IndependentBits.Params
 Random.IndependentBits.Params
 Random.IndependentBits.Params.casesOn
@@ -313,6 +345,92 @@ Random.Java.Random.shuffle	14670874400539472315
 Random.Java.Random.shuffle	14670874400539472315
 Random.Java.Random.strictLog	14439825383489038388
 Random.Java.Random.strictLog	14439825383489038388
+Random.Julia.Seed
+Random.Julia.Seed.casesOn
+Random.Julia.Seed.ctorElim
+Random.Julia.Seed.ctorElimType
+Random.Julia.Seed.ctorIdx
+Random.Julia.Seed.int
+Random.Julia.Seed.int.elim
+Random.Julia.Seed.int.inj	4206277871292525943
+Random.Julia.Seed.int.injEq	7612639983390102442
+Random.Julia.Seed.int.noConfusion
+Random.Julia.Seed.int.sizeOf_spec	237383480841584670
+Random.Julia.Seed.noConfusion
+Random.Julia.Seed.noConfusionType
+Random.Julia.Seed.rec
+Random.Julia.Seed.recOn
+Random.Julia.Seed.string
+Random.Julia.Seed.string.elim
+Random.Julia.Seed.string.inj	10610599482171175961
+Random.Julia.Seed.string.injEq	11810248819911299630
+Random.Julia.Seed.string.noConfusion
+Random.Julia.Seed.string.sizeOf_spec	4796606110173303347
+Random.Julia.Seed.words32
+Random.Julia.Seed.words32.elim
+Random.Julia.Seed.words32.inj	9869723018583478460
+Random.Julia.Seed.words32.injEq	4837337675699725597
+Random.Julia.Seed.words32.noConfusion
+Random.Julia.Seed.words32.sizeOf_spec	14524359822359161695
+Random.Julia.Seed.words64
+Random.Julia.Seed.words64.elim
+Random.Julia.Seed.words64.inj	11338384522799680351
+Random.Julia.Seed.words64.injEq	8342469882250156879
+Random.Julia.Seed.words64.noConfusion
+Random.Julia.Seed.words64.sizeOf_spec	12386863170087652902
+Random.Julia.Xoshiro
+Random.Julia.Xoshiro.bulk	11584002131141444
+Random.Julia.Xoshiro.casesOn
+Random.Julia.Xoshiro.ctorIdx
+Random.Julia.Xoshiro.engine
+Random.Julia.Xoshiro.jump128	13659043471410520928
+Random.Julia.Xoshiro.jump192	13659043471410520928
+Random.Julia.Xoshiro.lessThanMasked	16768608578816323669
+Random.Julia.Xoshiro.mk
+Random.Julia.Xoshiro.mk.inj	18075172551514442515
+Random.Julia.Xoshiro.mk.injEq	7704823073946505604
+Random.Julia.Xoshiro.mk.noConfusion
+Random.Julia.Xoshiro.mk.sizeOf_spec	14581806013290784358
+Random.Julia.Xoshiro.ndl	9963320620029840816
+Random.Julia.Xoshiro.new	6691099270529624190
+Random.Julia.Xoshiro.next	7807089275645560347
+Random.Julia.Xoshiro.noConfusion
+Random.Julia.Xoshiro.noConfusionType
+Random.Julia.Xoshiro.ofState	17555707894141856422
+Random.Julia.Xoshiro.randArrayF32	3058175378751888525
+Random.Julia.Xoshiro.randArrayF64	11786215949271155556
+Random.Julia.Xoshiro.randArrayWith	8142389179438626140
+Random.Julia.Xoshiro.randBits	6217468744632186914
+Random.Julia.Xoshiro.randBool	3462109648024512753
+Random.Julia.Xoshiro.randBytes	7913599790534402712
+Random.Julia.Xoshiro.randElem	10011490037884245748
+Random.Julia.Xoshiro.randF32	5612773030773544287
+Random.Julia.Xoshiro.randF64	7936344563643564666
+Random.Julia.Xoshiro.randRange	9199821853016542070
+Random.Julia.Xoshiro.randU128	5254811372966584793
+Random.Julia.Xoshiro.randU64	7807089275645560347
+Random.Julia.Xoshiro.randcycle	10029943683123468496
+Random.Julia.Xoshiro.randexp	7936344563643564666
+Random.Julia.Xoshiro.randexpArray	11786215949271155556
+Random.Julia.Xoshiro.randexpOf	1785319542336866235
+Random.Julia.Xoshiro.randn	7936344563643564666
+Random.Julia.Xoshiro.randnArray	11786215949271155556
+Random.Julia.Xoshiro.randnOf	1785319542336866235
+Random.Julia.Xoshiro.randperm	10029943683123468496
+Random.Julia.Xoshiro.rec
+Random.Julia.Xoshiro.recOn
+Random.Julia.Xoshiro.shuffle	5264158594908541289
+Random.Julia.hashSeed	16638587488649918400
+Random.Julia.instBEqXoshiro
+Random.Julia.instBEqXoshiro.beq	7954799778906716883
+Random.Julia.instCoeIntSeed
+Random.Julia.instCoeStringSeed
+Random.Julia.instInhabitedXoshiro
+Random.Julia.instInhabitedXoshiro.default
+Random.Julia.instOfNatSeed
+Random.Julia.instReprXoshiro
+Random.Julia.instReprXoshiro.repr	17973476602297792794
+Random.Julia.seedBytes	16638587488649918400
 Random.LaggedFibonacci.Config
 Random.LaggedFibonacci.Config.casesOn
 Random.LaggedFibonacci.Config.ctorIdx
