@@ -2,6 +2,10 @@
 
 Pseudorandom number generators for Lean 4.
 
+**Not for cryptographic uses.** This library aims to reproduce the random numbers of other
+languages exactly. Its generators, including ChaCha, and its hash functions have not been reviewed
+for security and make no attempt to run in constant time or to protect secrets in memory.
+
 This is a half-cell of the [Batteries Cell Network][template]: it follows the toolchains of
 [Batteries](https://github.com/leanprover-community/batteries) and can be safely imported
 together with Batteries and the other cells, but it doesn't require Batteries. Its only
@@ -60,6 +64,26 @@ Namespaces leave out the classification level: `Random.Engine.MersenneTwister` d
   the `ranlux24`, `ranlux48` and `knuth_b` configurations. `Random.Engine.DiscardBlock.Ranlux` and
   `Random.Engine.ShuffleOrder.KnuthB` have fast versions (`Ranlux24`, `Ranlux48` and `KnuthB`) on
   top of the fast base engines, proved to agree with the generic ones.
+- `Random.Engine.LinearCongruential.Rand48`: a fast version of `rand48`, the 48-bit generator of
+  POSIX's `drand48` and Java's `java.util.Random`, proved to agree with the generic one.
+- `Random.Engine.Xoshiro`: a generic implementation of the xoshiro generators of Blackman and
+  Vigna with four words of state, with the xoshiro256 and xoshiro128 configurations and the
+  scramblers `+`, `++` and `**`, and their jumps. `Random.Engine.Xoshiro.PlusPlus` has fast
+  versions of xoshiro256++ and xoshiro128++ (`Xoshiro256PP` and `Xoshiro128PP`), proved to agree
+  with the generic ones. Xoshiro256++ is the default generator of Julia and Rust's `SmallRng`.
+- `Random.Engine.PCG`: a generic implementation of O'Neill's PCG generators, with the output
+  functions `XSH RR`, `XSL RR` and `DXSM` and the configurations `pcg32`, `pcg64`, `pcg64_mcg`
+  and `pcg64_dxsm`, their reference seeding and jumps. `Random.Engine.PCG.Fast` has fast versions
+  (`PCG32`, `PCG64` and `PCG64DXSM`), proved to agree with the generic ones. PCG64 is the default
+  generator of NumPy.
+- `Random.Engine.ChaCha`: Bernstein's ChaCha stream cipher with 8, 12 or 20 rounds, a 64-bit
+  block counter and a 64-bit stream number, as a counter-based generator. ChaCha12 is Rust's
+  `StdRng`.
+- `Random.Engine.SplitMix`: the SplitMix64 generator of Steele, Lea and Flood, used to fill the
+  states of other generators from a 64-bit seed.
+- `Random.Engine.SFC`: Doty-Humphrey's SFC64 small fast chaotic generator.
+- `Random.Engine.LaggedFibonacci`: a generic implementation of additive lagged Fibonacci
+  generators, with the configuration of glibc's `random()`.
 
 ### Seeding
 

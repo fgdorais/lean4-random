@@ -1,7 +1,10 @@
 import RandomTest.Engines
 import RandomTest.Java
-import RandomTest.MersenneTwister
 import RandomTest.MT19937
+import RandomTest.MersenneTwister
+import RandomTest.OtherEngines
+import RandomTest.PCG
 import RandomTest.Philox
 import RandomTest.Python
 import RandomTest.R
+import RandomTest.Xoshiro
