@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/lean4-random",
  "branch": "main",
- "sha": "ae8757288034a9e534a7e95ff1725c74bf384034",
- "run": "https://github.com/fgdorais/lean4-random/actions/runs/51702467754",
- "time": "2026-12-25T01:35:08+00:00",
+ "sha": "9a197215964f801f7bb3be533d07566597f8dc39",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51703237451",
+ "time": "2026-12-25T01:40:08+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [
   {
@@ -22,6 +22,9 @@
   "Random.Compat.Java",
   "Random.Compat.Julia.Random",
   "Random.Compat.Julia.Xoshiro",
+  "Random.Compat.NumPy.BitGenerator",
+  "Random.Compat.NumPy.Generator",
+  "Random.Compat.NumPy.RandomState",
   "Random.Compat.Python",
   "Random.Compat.R",
   "Random.Compat.Rust.Distr",
@@ -92,6 +95,7 @@
   "RandomTest.Julia",
   "RandomTest.MT19937",
   "RandomTest.MersenneTwister",
+  "RandomTest.NumPy",
   "RandomTest.OtherEngines",
   "RandomTest.PCG",
   "RandomTest.Philox",
@@ -103,8 +107,8 @@
   "RandomTest.Xoshiro"
  ],
  "declarations": {
-  "count": 3493,
-  "sha256": "668c65ea9ddbfd40f250b090f42598fc683a4a5a52919fefd55c9dec39507127",
+  "count": 3702,
+  "sha256": "72b654eaeadb60fd7d278d4e1c2672f1290f11f778f30973aeb50bb875c5718e",
   "file": "main.decls.txt"
  }
 }
