@@ -93,7 +93,7 @@ Namespaces leave out the classification level: `Random.Engine.MersenneTwister` d
 - `Random.Seed.SplitMix`: filling the states of xoshiro generators with SplitMix64, as Vigna
   recommends and Rust's `seed_from_u64` does.
 - `Random.Seed.SHA2`: the SHA-256 and SHA-512 hash functions, for seeding procedures that hash
-  their seeds, as Julia's and Python's.
+  their seeds, as Julia's and Python's. Not for cryptographic uses.
 
 ### Compatibility
 
