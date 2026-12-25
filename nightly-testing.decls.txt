@@ -254,18 +254,18 @@ Random.Java.Random.ctorIdx
 Random.Java.Random.ctorIdx
 Random.Java.Random.instInhabited
 Random.Java.Random.instInhabited
-Random.Java.Random.mask	6909644949462545738
+Random.Java.Random.lcg
 Random.Java.Random.mask	6909644949462545738
 Random.Java.Random.mk
 Random.Java.Random.mk
 Random.Java.Random.mk.inj	208448152338460920
-Random.Java.Random.mk.inj	208448152338460920
+Random.Java.Random.mk.inj	4739956573007272422
 Random.Java.Random.mk.injEq	1937988499292551738
-Random.Java.Random.mk.injEq	1937988499292551738
+Random.Java.Random.mk.injEq	3864058163607684181
 Random.Java.Random.mk.noConfusion
 Random.Java.Random.mk.noConfusion
 Random.Java.Random.mk.sizeOf_spec	10092575996263569640
-Random.Java.Random.mk.sizeOf_spec	10092575996263569640
+Random.Java.Random.mk.sizeOf_spec	8738103491033226707
 Random.Java.Random.multiplier	6909644949462545738
 Random.Java.Random.multiplier	6909644949462545738
 Random.Java.Random.new	730600331025626033
@@ -308,7 +308,6 @@ Random.Java.Random.rec
 Random.Java.Random.rec
 Random.Java.Random.recOn
 Random.Java.Random.recOn
-Random.Java.Random.seed
 Random.Java.Random.seed
 Random.Java.Random.shuffle	14670874400539472315
 Random.Java.Random.shuffle	14670874400539472315
@@ -1463,12 +1462,15 @@ Random.Python.Random.sample	5166004841006873586
 Random.Python.Random.sample	5166004841006873586
 Random.Python.Random.seed	15639494335405209513
 Random.Python.Random.seed	15639494335405209513
+Random.Python.Random.seedBytes	1251841974346348498
 Random.Python.Random.seedKey	2137980011352466846
 Random.Python.Random.seedKey	2137980011352466846
+Random.Python.Random.seedString	4887870687548524592
 Random.Python.Random.shuffle	12864270797655544430
 Random.Python.Random.shuffle	12864270797655544430
 Random.Python.Random.uniform	10981480692896768799
 Random.Python.Random.uniform	10981480692896768799
+Random.Python.Random.word	4746074661127469864
 Random.R.RNG
 Random.R.RNG
 Random.R.RNG.casesOn
