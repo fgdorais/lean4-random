@@ -47,9 +47,50 @@ Random.Cpp.NormalDistribution.rec
 Random.Cpp.NormalDistribution.recOn
 Random.Cpp.NormalDistribution.sample	17680666077285760246
 Random.Cpp.NormalDistribution.saved
+Random.Cpp.TextState
+Random.Cpp.TextState.casesOn
+Random.Cpp.TextState.ctorIdx
+Random.Cpp.TextState.decode
+Random.Cpp.TextState.encode
+Random.Cpp.TextState.mk
+Random.Cpp.TextState.mk.noConfusion
+Random.Cpp.TextState.noConfusion
+Random.Cpp.TextState.noConfusionType
+Random.Cpp.TextState.rec
+Random.Cpp.TextState.recOn
+Random.Cpp.TextValue
+Random.Cpp.TextValue.casesOn
+Random.Cpp.TextValue.ctorIdx
+Random.Cpp.TextValue.mk
+Random.Cpp.TextValue.mk.noConfusion
+Random.Cpp.TextValue.noConfusion
+Random.Cpp.TextValue.noConfusionType
+Random.Cpp.TextValue.ofNat?
+Random.Cpp.TextValue.rec
+Random.Cpp.TextValue.recOn
+Random.Cpp.TextValue.toNat
 Random.Cpp.bernoulli	9000474355818715326
+Random.Cpp.decodeValue	2766991127198980894
+Random.Cpp.decodeValues	6964969273384486105
 Random.Cpp.exponential	7180580973603280961
+Random.Cpp.instTextStateMT19937
+Random.Cpp.instTextStateMT19937_64
+Random.Cpp.instTextStateMinStd
+Random.Cpp.instTextStateRanlux24Base
+Random.Cpp.instTextStateRanlux48Base
+Random.Cpp.instTextStateState
+Random.Cpp.instTextStateStateOfTextValue
+Random.Cpp.instTextStateState_1
+Random.Cpp.instTextStateState_2
+Random.Cpp.instTextStateState_3
+Random.Cpp.instTextStateState_4
+Random.Cpp.instTextValueBitVec
+Random.Cpp.instTextValueUInt32
+Random.Cpp.instTextValueUInt64
+Random.Cpp.ofText!	4375807414071940719
+Random.Cpp.ofText?	1540329354873104071
 Random.Cpp.shuffle	14690247428251929380
+Random.Cpp.toText	4590600446585598727
 Random.Cpp.uniformInt	12903248865073164890
 Random.Cpp.uniformReal	15457202495347342
 Random.Cpp.uniformUnsigned	16896585807156743295
@@ -145,6 +186,7 @@ Random.DiscardBlock.State.recOn
 Random.DiscardBlock.State.recOn
 Random.DiscardBlock.State.update
 Random.DiscardBlock.State.update
+Random.DiscardBlock.instInhabitedState
 Random.DiscardBlock.ranlux24
 Random.DiscardBlock.ranlux24
 Random.DiscardBlock.ranlux24.init
@@ -188,9 +230,11 @@ Random.Engine.recOn
 Random.Engine.toNat
 Random.Glibc.Drand48
 Random.Glibc.Drand48.drand48	2383632144716672856
+Random.Glibc.Drand48.getSeed48	11765746524261011638
 Random.Glibc.Drand48.init	14618946937908402548
 Random.Glibc.Drand48.lrand48	5478276657058540149
 Random.Glibc.Drand48.mrand48	12269921503597915872
+Random.Glibc.Drand48.seed48	6553804816863280690
 Random.Glibc.Drand48.srand48	2335353125753284487
 Random.Glibc.Rand
 Random.Glibc.Rand.init	10228443683730465394
@@ -336,6 +380,7 @@ Random.Java.Random.noConfusion
 Random.Java.Random.noConfusion
 Random.Java.Random.noConfusionType
 Random.Java.Random.noConfusionType
+Random.Java.Random.ofState	13334865060279346377
 Random.Java.Random.rec
 Random.Java.Random.rec
 Random.Java.Random.recOn
@@ -345,6 +390,7 @@ Random.Java.Random.shuffle	14670874400539472315
 Random.Java.Random.shuffle	14670874400539472315
 Random.Java.Random.strictLog	14439825383489038388
 Random.Java.Random.strictLog	14439825383489038388
+Random.Java.Random.toState	4154354976277834829
 Random.Julia.Seed
 Random.Julia.Seed.casesOn
 Random.Julia.Seed.ctorElim
@@ -522,6 +568,7 @@ Random.LinearCongruential.MinStd.init	11483685741936371164
 Random.LinearCongruential.MinStd.init	11483685741936371164
 Random.LinearCongruential.MinStd.instEngineUInt32
 Random.LinearCongruential.MinStd.instEngineUInt32
+Random.LinearCongruential.MinStd.instInhabited
 Random.LinearCongruential.MinStd.instStreamUInt32
 Random.LinearCongruential.MinStd.instStreamUInt32
 Random.LinearCongruential.MinStd.lt	13351815042428024058
@@ -734,6 +781,7 @@ Random.MersenneTwister.MT19937.initByArray	1076216447617669628
 Random.MersenneTwister.MT19937.initByArray	1076216447617669628
 Random.MersenneTwister.MT19937.instEngineUInt32
 Random.MersenneTwister.MT19937.instEngineUInt32
+Random.MersenneTwister.MT19937.instInhabited
 Random.MersenneTwister.MT19937.instStreamUInt32
 Random.MersenneTwister.MT19937.instStreamUInt32
 Random.MersenneTwister.MT19937.mix	9090574479348771530
@@ -756,6 +804,7 @@ Random.MersenneTwister.MT19937.noConfusion
 Random.MersenneTwister.MT19937.noConfusion
 Random.MersenneTwister.MT19937.noConfusionType
 Random.MersenneTwister.MT19937.noConfusionType
+Random.MersenneTwister.MT19937.ofBlock	13930175868757310764
 Random.MersenneTwister.MT19937.ofSeedSeq	4772446651930915223
 Random.MersenneTwister.MT19937.ofState	3016395830191535663
 Random.MersenneTwister.MT19937.ofState	3016395830191535663
@@ -775,6 +824,7 @@ Random.MersenneTwister.MT19937.temper	10111092915186140035
 Random.MersenneTwister.MT19937.temper	10111092915186140035
 Random.MersenneTwister.MT19937.toBitVec_next_fst	5470451625157398433
 Random.MersenneTwister.MT19937.toBitVec_next_fst	5470451625157398433
+Random.MersenneTwister.MT19937.toBlock	2757296776096773083
 Random.MersenneTwister.MT19937.toState	2208626107027486357
 Random.MersenneTwister.MT19937.toState	2208626107027486357
 Random.MersenneTwister.MT19937.toStateHom
@@ -857,6 +907,7 @@ Random.MersenneTwister.MT19937_64.init	133225096369849279
 Random.MersenneTwister.MT19937_64.init	133225096369849279
 Random.MersenneTwister.MT19937_64.instEngineUInt64
 Random.MersenneTwister.MT19937_64.instEngineUInt64
+Random.MersenneTwister.MT19937_64.instInhabited
 Random.MersenneTwister.MT19937_64.instStreamUInt64
 Random.MersenneTwister.MT19937_64.instStreamUInt64
 Random.MersenneTwister.MT19937_64.mix	1782748979771101979
@@ -879,6 +930,7 @@ Random.MersenneTwister.MT19937_64.noConfusion
 Random.MersenneTwister.MT19937_64.noConfusion
 Random.MersenneTwister.MT19937_64.noConfusionType
 Random.MersenneTwister.MT19937_64.noConfusionType
+Random.MersenneTwister.MT19937_64.ofBlock	14429675754260253986
 Random.MersenneTwister.MT19937_64.ofSeedSeq	9934254346874209063
 Random.MersenneTwister.MT19937_64.ofState	15200271917933476690
 Random.MersenneTwister.MT19937_64.ofState	15200271917933476690
@@ -898,6 +950,7 @@ Random.MersenneTwister.MT19937_64.temper	17653051056599688017
 Random.MersenneTwister.MT19937_64.temper	17653051056599688017
 Random.MersenneTwister.MT19937_64.toBitVec_next_fst	3122835478391672788
 Random.MersenneTwister.MT19937_64.toBitVec_next_fst	3122835478391672788
+Random.MersenneTwister.MT19937_64.toBlock	5094075662808137452
 Random.MersenneTwister.MT19937_64.toState	7421324115753670809
 Random.MersenneTwister.MT19937_64.toState	7421324115753670809
 Random.MersenneTwister.MT19937_64.toStateHom
@@ -964,10 +1017,12 @@ Random.MersenneTwister.State.noConfusion
 Random.MersenneTwister.State.noConfusion
 Random.MersenneTwister.State.noConfusionType
 Random.MersenneTwister.State.noConfusionType
+Random.MersenneTwister.State.ofBlock	3268448289214609180
 Random.MersenneTwister.State.rec
 Random.MersenneTwister.State.rec
 Random.MersenneTwister.State.recOn
 Random.MersenneTwister.State.recOn
+Random.MersenneTwister.State.toBlock	7449486811938626832
 Random.MersenneTwister.State.twist	5787283326548398888
 Random.MersenneTwister.State.twist	5787283326548398888
 Random.MersenneTwister.State.update	11357023877847563620
@@ -1048,42 +1103,50 @@ Random.NumPy.Generator.uniform	12797337662903761158
 Random.NumPy.MT19937
 Random.NumPy.MT19937.casesOn
 Random.NumPy.MT19937.ctorIdx
-Random.NumPy.MT19937.first
+Random.NumPy.MT19937.getState	17848025843392181587
 Random.NumPy.MT19937.instBitGenerator
 Random.NumPy.MT19937.legacy	12455877587726636701
 Random.NumPy.MT19937.legacyArray	2763413739899408902
 Random.NumPy.MT19937.mk
-Random.NumPy.MT19937.mk.inj	13729071424599807235
-Random.NumPy.MT19937.mk.injEq	2866500304343893612
+Random.NumPy.MT19937.mk.inj	7032823638999108074
+Random.NumPy.MT19937.mk.injEq	10199628070441361247
 Random.NumPy.MT19937.mk.noConfusion
-Random.NumPy.MT19937.mk.sizeOf_spec	1931286143451853967
+Random.NumPy.MT19937.mk.sizeOf_spec	15640947153674852739
 Random.NumPy.MT19937.mt
 Random.NumPy.MT19937.new	169089652044845507
 Random.NumPy.MT19937.next32	451519339106637950
 Random.NumPy.MT19937.noConfusion
 Random.NumPy.MT19937.noConfusionType
 Random.NumPy.MT19937.ofSeedSequence	16200984282111890460
+Random.NumPy.MT19937.pending
 Random.NumPy.MT19937.rec
 Random.NumPy.MT19937.recOn
+Random.NumPy.MT19937.setState	5031241515211930497
 Random.NumPy.MT19937.word	2103397666913471108
 Random.NumPy.PCG64
 Random.NumPy.PCG64.advance	7775184364295599920
+Random.NumPy.PCG64.getState	17384674561485142316
 Random.NumPy.PCG64.jumped	9852586165295421189
 Random.NumPy.PCG64.new	2794493503411626787
 Random.NumPy.PCG64.next64	3601952104704900204
 Random.NumPy.PCG64.ofSeed	1911842119041546089
 Random.NumPy.PCG64.ofSeedSequence	14650534811758203388
+Random.NumPy.PCG64.setState	13083195552561585937
 Random.NumPy.PCG64DXSM
 Random.NumPy.PCG64DXSM.advance	1869053513542608711
+Random.NumPy.PCG64DXSM.getState	4334846344538774996
 Random.NumPy.PCG64DXSM.jumped	9729232985714267621
 Random.NumPy.PCG64DXSM.new	7104805424175534838
 Random.NumPy.PCG64DXSM.next64	7837621977381774579
 Random.NumPy.PCG64DXSM.ofSeed	6672648598999021902
 Random.NumPy.PCG64DXSM.ofSeedSequence	4660668116064560281
+Random.NumPy.PCG64DXSM.setState	14776872761967299432
 Random.NumPy.Philox
+Random.NumPy.Philox.getState	3473702045079490274
 Random.NumPy.Philox.new	9067953174455432102
 Random.NumPy.Philox.ofKey	9944875115403814589
 Random.NumPy.Philox.ofSeedSequence	16585877060892983241
+Random.NumPy.Philox.setState	10568944326790383971
 Random.NumPy.RandomState
 Random.NumPy.RandomState.bitGenerator
 Random.NumPy.RandomState.bytes	1968810029818140501
@@ -1093,6 +1156,7 @@ Random.NumPy.RandomState.choiceWeighted	2386488471899284644
 Random.NumPy.RandomState.ctorIdx
 Random.NumPy.RandomState.exponential	8846189264540870939
 Random.NumPy.RandomState.gauss
+Random.NumPy.RandomState.getState	2187698494301522868
 Random.NumPy.RandomState.mk
 Random.NumPy.RandomState.mk.inj	8548993898293962460
 Random.NumPy.RandomState.mk.injEq	16119899275266107093
@@ -1108,14 +1172,17 @@ Random.NumPy.RandomState.randint	16029199150085851711
 Random.NumPy.RandomState.randomSample	867445388636528805
 Random.NumPy.RandomState.rec
 Random.NumPy.RandomState.recOn
+Random.NumPy.RandomState.setState	16962017016220520788
 Random.NumPy.RandomState.shuffle	3625039059852479802
 Random.NumPy.RandomState.standardExponential	867445388636528805
 Random.NumPy.RandomState.standardNormal	867445388636528805
 Random.NumPy.RandomState.uniform	13197687041101389582
 Random.NumPy.SFC64
+Random.NumPy.SFC64.getState	9787307069546506813
 Random.NumPy.SFC64.new	2141703667546826014
 Random.NumPy.SFC64.next64	18105620398662594535
 Random.NumPy.SFC64.ofSeedSequence	10110258805668597441
+Random.NumPy.SFC64.setState	996967642612736953
 Random.NumPy.defaultRng	856412320873544188
 Random.NumPy.instBitGeneratorBufferedOfEngineUInt64
 Random.NumPy.pcgJump	2398377018291684143
@@ -1675,6 +1742,7 @@ Random.Python.Random.gaussNext
 Random.Python.Random.gaussNext
 Random.Python.Random.getrandbits	2875838744299890376
 Random.Python.Random.getrandbits	2875838744299890376
+Random.Python.Random.getstate	18177286121756230961
 Random.Python.Random.instInhabited
 Random.Python.Random.instInhabited
 Random.Python.Random.mk
@@ -1719,6 +1787,7 @@ Random.Python.Random.seedBytes	1251841974346348498
 Random.Python.Random.seedKey	2137980011352466846
 Random.Python.Random.seedKey	2137980011352466846
 Random.Python.Random.seedString	4887870687548524592
+Random.Python.Random.setstate	510408165859644426
 Random.Python.Random.shuffle	12864270797655544430
 Random.Python.Random.shuffle	12864270797655544430
 Random.Python.Random.uniform	10981480692896768799
@@ -1750,8 +1819,10 @@ Random.R.RNG.noConfusionType
 Random.R.RNG.noConfusionType
 Random.R.RNG.normRand	14221518128236720996
 Random.R.RNG.normRand	14221518128236720996
+Random.R.RNG.ofRandomSeed	9142209802128977343
 Random.R.RNG.qnorm	14439825383489038388
 Random.R.RNG.qnorm	14439825383489038388
+Random.R.RNG.randomSeed	15112605470575282283
 Random.R.RNG.rbits	11343331052775871650
 Random.R.RNG.rbits	11343331052775871650
 Random.R.RNG.rec
@@ -2045,6 +2116,7 @@ Random.ShuffleOrder.State.table
 Random.ShuffleOrder.State.table
 Random.ShuffleOrder.State.update
 Random.ShuffleOrder.State.update
+Random.ShuffleOrder.instInhabitedState
 Random.ShuffleOrder.knuth_b
 Random.ShuffleOrder.knuth_b
 Random.ShuffleOrder.knuth_b.init
@@ -2144,6 +2216,7 @@ Random.SubtractWithCarry.Ranlux24Base.init	10713062265414217983
 Random.SubtractWithCarry.Ranlux24Base.init	10713062265414217983
 Random.SubtractWithCarry.Ranlux24Base.instEngineUInt32
 Random.SubtractWithCarry.Ranlux24Base.instEngineUInt32
+Random.SubtractWithCarry.Ranlux24Base.instInhabited
 Random.SubtractWithCarry.Ranlux24Base.instStreamUInt32
 Random.SubtractWithCarry.Ranlux24Base.instStreamUInt32
 Random.SubtractWithCarry.Ranlux24Base.mask
@@ -2231,6 +2304,7 @@ Random.SubtractWithCarry.Ranlux48Base.init	7151267505224440587
 Random.SubtractWithCarry.Ranlux48Base.init	7151267505224440587
 Random.SubtractWithCarry.Ranlux48Base.instEngineUInt64
 Random.SubtractWithCarry.Ranlux48Base.instEngineUInt64
+Random.SubtractWithCarry.Ranlux48Base.instInhabited
 Random.SubtractWithCarry.Ranlux48Base.instStreamUInt64
 Random.SubtractWithCarry.Ranlux48Base.instStreamUInt64
 Random.SubtractWithCarry.Ranlux48Base.mask
