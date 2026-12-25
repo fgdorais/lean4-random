@@ -12,8 +12,8 @@ public section
 
 /-! # Philox4x32-10 and Philox4x64-10 on fixed-width words
 
-Implementations of the Philox4x32-10 and Philox4x64-10 generators using `UInt32` and `UInt64`
-words. They produce the same outputs as the generic implementation in `Random.Engine.Philox` with the
+Implementations of the Philox4x32-10 and Philox4x64-10 generators using `UInt32` and `UInt64` words.
+They produce the same outputs as the generic implementation in `Random.Engine.Philox` with the
 configurations `philox4x32` and `philox4x64`, but are much faster since they avoid `BitVec`
 arithmetic. Both `Std.Stream` interfaces are provided, as well as conversions to and from the
 generic states.

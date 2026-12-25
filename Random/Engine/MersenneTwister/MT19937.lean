@@ -16,8 +16,8 @@ public section
 
 Implementations of the standard 32-bit MT19937 and 64-bit MT19937-64 Mersenne Twisters using
 `UInt32` and `UInt64` words. They produce the same outputs as the generic implementation in
-`Random.Engine.MersenneTwister` with the configurations `mt19937` and `mt19937_64`, but are much faster
-since they avoid `BitVec` arithmetic and keep their state unboxed in a `UInt32Array` or
+`Random.Engine.MersenneTwister` with the configurations `mt19937` and `mt19937_64`, but are much
+faster since they avoid `BitVec` arithmetic and keep their state unboxed in a `UInt32Array` or
 `UInt64Array` from `lean4-scalar-arrays`. Both `Std.Stream` interfaces are provided, as well as
 conversions to and from the generic states and, through `toVector` and `ofVector`, to and from
 vectors of words.
@@ -684,7 +684,8 @@ def ofState (s : State mt19937_64) : MT19937_64 := ofVector (s.data.map UInt64.o
 /-- The state in the form of the reference implementation: a block of 312 words and the position of
 the next output in it, `312` when the block is due to be twisted. See `State.toBlock`. -/
 def toBlock (s : MT19937_64) : Vector UInt64 312 × Nat :=
-  if s.index.val = 0 then (s.toVector, 312) else ((s.update (312 - s.index.val)).toVector, s.index.val)
+  if s.index.val = 0 then (s.toVector, 312)
+  else ((s.update (312 - s.index.val)).toVector, s.index.val)
 
 /-- The state of the reference implementation with the block `block` at the position `pos`, as
 Python's `random.setstate`, NumPy's `state` setter, R's `.Random.seed` and libstdc++'s `operator>>`
@@ -835,7 +836,8 @@ Fold `f` over the next `n` outputs, starting from `init`, and return the result 
 state. Whole blocks of 312 words are generated at once when possible, which is much faster than
 `n` calls to `next`.
 -/
-@[specialize] def fold (s : MT19937_64) (n : Nat) (init : β) (f : β → UInt64 → β) : β × MT19937_64 :=
+@[specialize] def fold (s : MT19937_64) (n : Nat) (init : β) (f : β → UInt64 → β) :
+    β × MT19937_64 :=
   if n = 0 then (init, s) else
   if s.index.val = 0 ∧ 312 ≤ n then
     let r := twistBlock s.data s.size_data

@@ -18,8 +18,14 @@ The library is organized by algorithm, from generic to specific:
 - `Random.Engine.*`: the generators, one generic implementation per family, with fast
   versions on machine words proved to agree with the generic ones.
 - `Random.Seed.*`: ways of turning seeds into engine states.
+- `Random.Uniform.*`: ways of turning words into integers in a range and floating point numbers.
+- `Random.Distribution.*` and `Random.Sample.*`: methods for normal and exponential deviates, and
+  for shuffling and sampling.
 - `Random.Compat.*`: the random numbers of particular languages and libraries, as settings and
   adjustments of the generic algorithms.
+
+The functions are pure: each takes a state and returns its result with the new state, which the
+caller passes on to the next call.
 
 Namespaces leave out the classification level: `Random.Engine.MersenneTwister` defines
 `Random.MersenneTwister`, and `Random.Compat.Python` defines `Random.Python`.
@@ -85,6 +91,32 @@ Namespaces leave out the classification level: `Random.Engine.MersenneTwister` d
 - `Random.Engine.LaggedFibonacci`: a generic implementation of additive lagged Fibonacci
   generators, with the configuration of glibc's `random()`.
 
+All the generators and adaptors of the C++ standard library `<random>` are included, and each
+predefined engine gives the 10000th output that the C++ standard requires.
+
+```lean
+import Random
+
+open Random.MersenneTwister
+
+#eval (mt19937.init 5489).next.1.toNat -- 3499211612
+#eval (MT19937.init 5489).next.1 -- 3499211612
+
+open Random.Philox
+
+#eval Philox4x32.init.next.1 -- 3587538684
+-- #v[1713891541, 3781805453, 3159862348, 2600524760]
+#eval Philox4x32.philox #v[0, 0] #v[0, 0, 0, 0]
+
+open Random.DiscardBlock Random.ShuffleOrder
+
+#eval (Ranlux24.init.update 9999).next.1 -- 9901578
+#eval (KnuthB.init.update 9999).next.1 -- 1112339016
+```
+
+The Mersenne Twister code comes from `Batteries.Data.Random.MersenneTwister`, where it lived in
+the `Batteries.Random.MersenneTwister` namespace.
+
 ### Seeding
 
 - `Random.Seed.InitByArray`: `MT19937.initByArray`, the `init_by_array` seeding of the
@@ -149,8 +181,8 @@ reference implementation does, a block of words and a position; `MT19937.toBlock
   - `Random.Compat.Cpp.State`: the text states of `os << e` and `is >> e` of the engines and
     adaptors of `<random>`, in the format of libstdc++.
 - `Random.Compat.Glibc`: the C library's `rand`, `srand`, `random`, `srandom`, `drand48`,
-  `lrand48`, `mrand48`, `srand48` and `seed48`, as in glibc (GNU's C library), which give the same values as
-  glibc.
+  `lrand48`, `mrand48`, `srand48` and `seed48`, as in glibc (GNU's C library), which give the same
+  values as glibc.
 - `Random.Compat.Java`: Java's `java.util.Random`, on the 48-bit generator `Rand48`, with
   `nextInt`, `nextLong`, their bounded versions, `nextBoolean`, `nextFloat`, `nextDouble`,
   `nextGaussian` (with fdlibm's `log`, as `StrictMath.log`), `nextBytes` and
@@ -189,31 +221,6 @@ reference implementation does, a block of words and a position; `MT19937.toBlock
     `chooseWeighted`, with `index::sample` and `WeightedIndex`.
   - `Random.Compat.Rust.Distr`: `StandardNormal`, `Normal`, `Exp1` and `Exp` of `rand_distr`.
 
-All the generators and adaptors of the C++ standard library `<random>` are included, and each
-predefined engine gives the 10000th output that the C++ standard requires.
-
-```lean
-import Random
-
-open Random.MersenneTwister
-
-#eval (mt19937.init 5489).next.1 -- 3499211612
-#eval (MT19937.init 5489).next.1 -- 3499211612
-
-open Random.Philox
-
-#eval Philox4x32.init.next.1 -- 3587538684
-#eval Philox4x32.philox #v[0, 0] #v[0, 0, 0, 0] -- #v[1713891541, 3781805453, 3159862348, 2600524760]
-
-open Random.DiscardBlock Random.ShuffleOrder
-
-#eval (Ranlux24.init.update 9999).next.1 -- 9901578
-#eval (KnuthB.init.update 9999).next.1 -- 1112339016
-```
-
-The Mersenne Twister code comes from `Batteries.Data.Random.MersenneTwister`, where it lived in
-the `Batteries.Random.MersenneTwister` namespace.
-
 ## Usage
 
 Add this to your `lakefile.toml`:
@@ -227,6 +234,43 @@ rev = "main"
 
 Use `rev = "nightly-testing"` to follow the Lean nightly toolchain that Batteries is tested
 with on [leanprover/downstream-lean4](https://github.com/leanprover/downstream-lean4).
+
+### Porting a program
+
+Each call takes the state and returns the new one with its result, so a port passes the state along
+where the original kept it hidden. This Python program
+```python
+import random
+rng = random.Random(42)
+rolls = [rng.randint(1, 6) for _ in range(5)]
+```
+becomes
+```lean
+import Random
+
+open Random.Python
+
+def rolls : List Int := Id.run do
+  let mut rng := Random.seed 42
+  let mut xs := #[]
+  for _ in [0:5] do
+    let (x, r) := rng.randint 1 6
+    xs := xs.push x
+    rng := r
+  return xs.toList
+
+#eval rolls -- [6, 1, 1, 6, 3]
+```
+and NumPy's `rng = np.random.default_rng(42)` followed by `rng.integers(0, 10)` is
+```lean
+import Random
+
+open Random.NumPy
+
+#eval (defaultRng 42).integers 0 10 |>.1 -- 0
+```
+To pick up a state saved by the original, such as the result of Python's `random.getstate()`, pass
+it to the matching function, here `Random.setstate`.
 
 ## Branches and workflows
 

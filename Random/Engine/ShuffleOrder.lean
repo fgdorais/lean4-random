@@ -16,8 +16,8 @@ from C++ [rand.adapt.shuf]: the outputs of a base engine go through a table of `
 output picks the table entry to deliver next, as in Algorithm B of Knuth (1997, §3.2.2), after
 Bays and Durham (1976). Any `Random.Engine` can be used as base engine.
 
-The configuration `knuth_b` with the base engine `minstd_rand0` from `Random.Engine.LinearCongruential`
-agrees with `std::knuth_b`.
+The configuration `knuth_b` with the base engine `minstd_rand0` from
+`Random.Engine.LinearCongruential` agrees with `std::knuth_b`.
 
 Use `cfg.ofEngine e` to adapt an engine state `e`; this fills the table and the first value with
 the first `k + 1` outputs of `e`. For example `knuth_b.ofEngine (minstd_rand0.init seed)` creates a

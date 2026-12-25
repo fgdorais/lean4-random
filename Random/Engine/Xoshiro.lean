@@ -30,7 +30,7 @@ import Random.Engine.Xoshiro
 
 open Random.Xoshiro
 
-#eval (State.ofVector (cfg := xoshiro256pp) #v[1, 2, 3, 4]).next.1 -- 41943041#64
+#eval (State.ofVector (cfg := xoshiro256pp) #v[1, 2, 3, 4]).next.1.toNat -- 41943041
 ```
 
 ### References:

@@ -13,8 +13,8 @@ public section
 /-! # Knuth B generator on fixed-width words
 
 The Knuth B generator, as for `std::knuth_b`, with the fast base generator `MinStdRand0` from
-`Random.Engine.LinearCongruential.MinStd`. Its outputs agree with the generic `knuth_b.init`: `toState`
-is a map of engines and commutes with `init`.
+`Random.Engine.LinearCongruential.MinStd`. Its outputs agree with the generic `knuth_b.init`:
+`toState` is a map of engines and commutes with `init`.
 
 Sample usage:
 ```
