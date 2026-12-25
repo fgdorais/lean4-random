@@ -5,7 +5,7 @@ Authors: François G. Dorais
 -/
 module
 
-public import Random.MersenneTwister.InitByArray
+public import Random.Seed.InitByArray
 public import Std.Data.HashSet
 
 public section
@@ -30,7 +30,7 @@ platform.
 
 Sample usage:
 ```
-import Random.Python
+import Random.Compat.Python
 
 open Random.Python
 

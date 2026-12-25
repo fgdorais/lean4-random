@@ -1,4 +1,4 @@
-import Random.Python
+import Random.Compat.Python
 
 open Random.MersenneTwister Random.Python
 

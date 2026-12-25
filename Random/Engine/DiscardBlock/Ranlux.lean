@@ -5,21 +5,21 @@ Authors: François G. Dorais
 -/
 module
 
-public import Random.DiscardBlock
-public import Random.SubtractWithCarry.RanluxBase
+public import Random.Engine.DiscardBlock
+public import Random.Engine.SubtractWithCarry.RanluxBase
 
 public section
 
 /-! # RANLUX generators on fixed-width words
 
 The RANLUX24 and RANLUX48 generators, as for `std::ranlux24` and `std::ranlux48`, with the fast
-base generators `Ranlux24Base` and `Ranlux48Base` from `Random.SubtractWithCarry.RanluxBase`.
+base generators `Ranlux24Base` and `Ranlux48Base` from `Random.Engine.SubtractWithCarry.RanluxBase`.
 Their outputs agree with the generic `ranlux24.init` and `ranlux48.init`: `toState` is a map of
 engines and commutes with `init`.
 
 Sample usage:
 ```
-import Random.DiscardBlock.Ranlux
+import Random.Engine.DiscardBlock.Ranlux
 
 open Random.DiscardBlock
 

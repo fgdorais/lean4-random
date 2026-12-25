@@ -5,20 +5,20 @@ Authors: François G. Dorais
 -/
 module
 
-public import Random.ShuffleOrder
-public import Random.LinearCongruential.MinStd
+public import Random.Engine.ShuffleOrder
+public import Random.Engine.LinearCongruential.MinStd
 
 public section
 
 /-! # Knuth B generator on fixed-width words
 
 The Knuth B generator, as for `std::knuth_b`, with the fast base generator `MinStdRand0` from
-`Random.LinearCongruential.MinStd`. Its outputs agree with the generic `knuth_b.init`: `toState`
+`Random.Engine.LinearCongruential.MinStd`. Its outputs agree with the generic `knuth_b.init`: `toState`
 is a map of engines and commutes with `init`.
 
 Sample usage:
 ```
-import Random.ShuffleOrder.KnuthB
+import Random.Engine.ShuffleOrder.KnuthB
 
 open Random.ShuffleOrder
 

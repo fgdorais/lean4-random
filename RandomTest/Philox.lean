@@ -1,4 +1,4 @@
-import Random.Philox.Philox4
+import Random.Engine.Philox.Philox4
 
 open Random.Philox
 

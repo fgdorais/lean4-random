@@ -1,4 +1,4 @@
-import Random.MersenneTwister
+import Random.Engine.MersenneTwister
 
 open Random.MersenneTwister
 

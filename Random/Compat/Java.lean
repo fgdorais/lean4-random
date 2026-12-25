@@ -26,7 +26,7 @@ platform.
 
 Sample usage:
 ```
-import Random.Java
+import Random.Compat.Java
 
 open Random.Java
 
