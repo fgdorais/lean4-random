@@ -2,6 +2,10 @@
 
 Pseudorandom number generators for Lean 4.
 
+**Not for cryptographic uses.** This library aims to reproduce the random numbers of other
+languages exactly. Its generators, including ChaCha, and its hash functions have not been reviewed
+for security and make no attempt to run in constant time or to protect secrets in memory.
+
 This is a half-cell of the [Batteries Cell Network][template]: it follows the toolchains of
 [Batteries](https://github.com/leanprover-community/batteries) and can be safely imported
 together with Batteries and the other cells, but it doesn't require Batteries. Its only
