@@ -1,8 +1,16 @@
 module
 
+public import Random.Compat.Cpp
+public import Random.Compat.Glibc
 public import Random.Compat.Java
+public import Random.Compat.Julia.Random
+public import Random.Compat.Julia.Xoshiro
 public import Random.Compat.Python
 public import Random.Compat.R
+public import Random.Compat.Rust.Distr
+public import Random.Compat.Rust.Generators
+public import Random.Compat.Rust.Rng
+public import Random.Compat.Rust.RngExt
 public import Random.Distribution.Normal
 public import Random.Distribution.Ziggurat
 public import Random.Distribution.Ziggurat.Julia

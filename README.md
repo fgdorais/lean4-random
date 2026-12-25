@@ -132,6 +132,13 @@ Each of these modules only sets up the algorithms of the generic layers above as
 which engine and seeding, which way of making uniform numbers, and which methods for deviates and
 sampling.
 
+- `Random.Compat.Cpp`: the distributions of libstdc++ (GCC's C++ library) on any engine:
+  `uniform_int_distribution`, `uniform_real_distribution`, `exponential_distribution`,
+  `bernoulli_distribution`, `normal_distribution` and `std::shuffle`. The standard leaves their
+  algorithms to each library, so other C++ libraries can give other values.
+- `Random.Compat.Glibc`: the C library's `rand`, `srand`, `random`, `srandom`, `drand48`,
+  `lrand48`, `mrand48` and `srand48`, as in glibc (GNU's C library), which give the same values as
+  glibc.
 - `Random.Compat.Java`: Java's `java.util.Random`, on the 48-bit generator `Rand48`, with
   `nextInt`, `nextLong`, their bounded versions, `nextBoolean`, `nextFloat`, `nextDouble`,
   `nextGaussian` (with fdlibm's `log`, as `StrictMath.log`), `nextBytes` and
@@ -140,6 +147,16 @@ sampling.
   from an integer, a `str` or `bytes`, `random`, `getrandbits`, `randrange`, `randint`, `choice`,
   `choices`, `shuffle`, `sample`, `uniform`, `gauss`, `normalvariate`, `expovariate` and
   `randbytes`, which give the same values as CPython.
+- `Random.Compat.Rust`: Rust's `rand` crates, which give the same values as `rand` 0.10.
+  - `Random.Compat.Rust.Generators`: `StdRng` (ChaCha12) and the other ChaCha generators of
+    `rand_chacha` and `chacha20` (with `wordPos`, `setWordPos` and `setStream`), `SmallRng`
+    (Xoshiro256++) and `Xoshiro128PlusPlus`, and `Pcg32`, `Pcg64`, `Pcg64Mcg` and `Pcg64Dxsm` of
+    `rand_pcg` (with `advance`), each with `fromSeed` and `seedFromU64`.
+  - `Random.Compat.Rust.RngExt`: `random` (integers, `bool`, `f64`, `f32`, `Open01`,
+    `OpenClosed01`), `randomRange` (integers of any width, `usize` and floats), `randomBool`,
+    `randomRatio`, `fill`, and the slice methods `shuffle`, `partialShuffle`, `choose`, `sample`,
+    `chooseWeighted`, with `index::sample` and `WeightedIndex`.
+  - `Random.Compat.Rust.Distr`: `StandardNormal`, `Normal`, `Exp1` and `Exp` of `rand_distr`.
 - `Random.Compat.R`: R's default random numbers (`"Mersenne-Twister"`, `"Inversion"` and
   `"Rejection"`) on top of `MT19937`: `set.seed`, `runif`, `rnorm`, `sample` and `qnorm`, which
   give the same values as R.
