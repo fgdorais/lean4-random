@@ -133,9 +133,9 @@ sampling.
   `nextGaussian` (with fdlibm's `log`, as `StrictMath.log`), `nextBytes` and
   `Collections.shuffle`, which give the same values as Java.
 - `Random.Compat.Python`: Python's `random` module (`random.Random`) on top of `MT19937`: seeding
-  from an integer, a `str` or `bytes`, `random`, `getrandbits`, `randrange`, `randint`, `choice`, `choices`,
-  `shuffle`, `sample`, `uniform`, `gauss`, `normalvariate`, `expovariate` and `randbytes`, which
-  give the same values as CPython.
+  from an integer, a `str` or `bytes`, `random`, `getrandbits`, `randrange`, `randint`, `choice`,
+  `choices`, `shuffle`, `sample`, `uniform`, `gauss`, `normalvariate`, `expovariate` and
+  `randbytes`, which give the same values as CPython.
 - `Random.Compat.R`: R's default random numbers (`"Mersenne-Twister"`, `"Inversion"` and
   `"Rejection"`) on top of `MT19937`: `set.seed`, `runif`, `rnorm`, `sample` and `qnorm`, which
   give the same values as R.
