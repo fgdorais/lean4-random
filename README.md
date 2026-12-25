@@ -105,6 +105,18 @@ Namespaces leave out the classification level: `Random.Engine.MersenneTwister` d
 - `Random.Uniform.Float`: floating point numbers in `[0, 1)` from words, as most languages make
   them, and `std::generate_canonical` of C++.
 
+### Distributions and sampling
+
+- `Random.Distribution.Ziggurat`: the ziggurat method for normal and exponential deviates, in the
+  integer form of Marsaglia and Tsang (NumPy, Julia) and the double form of Doornik (Rust), with
+  each library's tables in `Random.Distribution.Ziggurat.*`.
+- `Random.Distribution.Normal`: the polar method (Java, C++, NumPy's legacy), the Box–Muller method
+  and the ratio of uniforms (Python), and the normal quantile function AS 241 (R).
+- `Random.Sample.Shuffle`: Fisher–Yates shuffles down and up, the inside-out shuffle and Sattolo's
+  algorithm.
+- `Random.Sample.Choose`: sampling without replacement from a pool, by rejection and by Floyd's
+  algorithm, and weighted choice by binary search in running sums.
+
 ### Compatibility
 
 The random numbers of other languages are reproduced exactly: from the same seed, these give the
