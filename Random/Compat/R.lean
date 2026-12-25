@@ -5,7 +5,7 @@ Authors: François G. Dorais
 -/
 module
 
-public import Random.MersenneTwister.MT19937
+public import Random.Engine.MersenneTwister.MT19937
 public import Std.Data.HashSet
 
 public section
@@ -28,7 +28,7 @@ when both run on the same platform.
 
 Sample usage:
 ```
-import Random.R
+import Random.Compat.R
 
 open Random.R
 

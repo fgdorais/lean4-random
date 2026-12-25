@@ -5,7 +5,7 @@ Authors: François G. Dorais
 -/
 module
 
-public import Random.SubtractWithCarry
+public import Random.Engine.SubtractWithCarry
 public import ScalarArray.UInt32
 public import ScalarArray.UInt64
 import Std.Tactic.BVDecide
@@ -17,7 +17,7 @@ public section
 Implementations of the subtract-with-carry generators `ranlux24_base` and `ranlux48_base` using
 `UInt32` and `UInt64` words, kept unboxed in a `UInt32Array` or `UInt64Array` from
 `lean4-scalar-arrays`. They produce the same outputs as the generic implementation in
-`Random.SubtractWithCarry`, but are much faster since they avoid `BitVec` arithmetic. Both
+`Random.Engine.SubtractWithCarry`, but are much faster since they avoid `BitVec` arithmetic. Both
 `Std.Stream` and `Random.Engine` interfaces are provided, as well as conversions to and from the
 generic states.
 
@@ -27,7 +27,7 @@ through the generic implementation, which is not much slower since it only runs 
 
 Sample usage:
 ```
-import Random.SubtractWithCarry.RanluxBase
+import Random.Engine.SubtractWithCarry.RanluxBase
 
 open Random.SubtractWithCarry
 

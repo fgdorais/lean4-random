@@ -5,7 +5,7 @@ Authors: François G. Dorais
 -/
 module
 
-public import Random.SubtractWithCarry
+public import Random.Engine.SubtractWithCarry
 
 public section
 
@@ -16,7 +16,7 @@ from C++ [rand.adapt.disc]: from each block of `p` outputs of a base engine, onl
 are used and the rest are discarded. Any `Random.Engine` can be used as base engine.
 
 The configurations `ranlux24` and `ranlux48` with the base engines `ranlux24_base` and
-`ranlux48_base` from `Random.SubtractWithCarry` agree with `std::ranlux24` and `std::ranlux48`,
+`ranlux48_base` from `Random.Engine.SubtractWithCarry` agree with `std::ranlux24` and `std::ranlux48`,
 the RANLUX generators of Lüscher (1994) and James (1994) at luxury levels 3 and 2.
 
 Use `cfg.ofEngine e` to adapt an engine state `e`. For example `ranlux24.ofEngine
@@ -24,7 +24,7 @@ Use `cfg.ofEngine e` to adapt an engine state `e`. For example `ranlux24.ofEngin
 
 Sample usage:
 ```
-import Random.DiscardBlock
+import Random.Engine.DiscardBlock
 
 open Random.DiscardBlock
 

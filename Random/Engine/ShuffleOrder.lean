@@ -5,7 +5,7 @@ Authors: François G. Dorais
 -/
 module
 
-public import Random.LinearCongruential
+public import Random.Engine.LinearCongruential
 
 public section
 
@@ -16,7 +16,7 @@ from C++ [rand.adapt.shuf]: the outputs of a base engine go through a table of `
 output picks the table entry to deliver next, as in Algorithm B of Knuth (1997, §3.2.2), after
 Bays and Durham (1976). Any `Random.Engine` can be used as base engine.
 
-The configuration `knuth_b` with the base engine `minstd_rand0` from `Random.LinearCongruential`
+The configuration `knuth_b` with the base engine `minstd_rand0` from `Random.Engine.LinearCongruential`
 agrees with `std::knuth_b`.
 
 Use `cfg.ofEngine e` to adapt an engine state `e`; this fills the table and the first value with
@@ -25,7 +25,7 @@ Knuth B generator; `knuth_b.init seed` is a shortcut.
 
 Sample usage:
 ```
-import Random.ShuffleOrder
+import Random.Engine.ShuffleOrder
 
 open Random.ShuffleOrder
 

@@ -1,20 +1,20 @@
 module
 
-public import Random.DiscardBlock
-public import Random.DiscardBlock.Ranlux
+public import Random.Compat.Java
+public import Random.Compat.Python
+public import Random.Compat.R
 public import Random.Engine
-public import Random.IndependentBits
-public import Random.Java
-public import Random.LinearCongruential
-public import Random.LinearCongruential.MinStd
-public import Random.MersenneTwister
-public import Random.MersenneTwister.InitByArray
-public import Random.MersenneTwister.MT19937
-public import Random.Philox
-public import Random.Philox.Philox4
-public import Random.Python
-public import Random.R
-public import Random.ShuffleOrder
-public import Random.ShuffleOrder.KnuthB
-public import Random.SubtractWithCarry
-public import Random.SubtractWithCarry.RanluxBase
+public import Random.Engine.DiscardBlock
+public import Random.Engine.DiscardBlock.Ranlux
+public import Random.Engine.IndependentBits
+public import Random.Engine.LinearCongruential
+public import Random.Engine.LinearCongruential.MinStd
+public import Random.Engine.MersenneTwister
+public import Random.Engine.MersenneTwister.MT19937
+public import Random.Engine.Philox
+public import Random.Engine.Philox.Philox4
+public import Random.Engine.ShuffleOrder
+public import Random.Engine.ShuffleOrder.KnuthB
+public import Random.Engine.SubtractWithCarry
+public import Random.Engine.SubtractWithCarry.RanluxBase
+public import Random.Seed.InitByArray

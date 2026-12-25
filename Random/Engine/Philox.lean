@@ -29,7 +29,7 @@ C++ default seed `20111115` is used. Use `Config.ofKey` to start from a full key
 
 Sample usage:
 ```
-import Random.Philox
+import Random.Engine.Philox
 
 open Random.Philox
 
