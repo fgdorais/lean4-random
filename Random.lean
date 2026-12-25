@@ -1,6 +1,9 @@
 module
 
 public import Random.Compat.Java
+public import Random.Compat.NumPy.BitGenerator
+public import Random.Compat.NumPy.Generator
+public import Random.Compat.NumPy.RandomState
 public import Random.Compat.Python
 public import Random.Compat.R
 public import Random.Distribution.Normal

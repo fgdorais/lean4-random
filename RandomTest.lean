@@ -3,6 +3,7 @@ import RandomTest.Engines
 import RandomTest.Java
 import RandomTest.MT19937
 import RandomTest.MersenneTwister
+import RandomTest.NumPy
 import RandomTest.OtherEngines
 import RandomTest.PCG
 import RandomTest.Philox
