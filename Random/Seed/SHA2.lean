@@ -12,6 +12,10 @@ public section
 SHA-256 and SHA-512 (FIPS 180-4) on byte arrays, for the seeding procedures that hash their seeds:
 Julia hashes its seeds with SHA-256 and Python hashes string and bytes seeds with SHA-512.
 
+**Not for cryptographic uses.** This implementation exists only to reproduce those seeds. It has
+not been reviewed for security and makes no attempt to run in constant time or to protect secrets
+in memory.
+
 Sample usage:
 ```
 import Random.Seed.SHA2
