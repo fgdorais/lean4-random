@@ -2,9 +2,9 @@
  "schema": 1,
  "repo": "fgdorais/lean4-random",
  "branch": "main",
- "sha": "79ad1e7ca8c64deaf615c11ecc516150f4de6657",
- "run": "https://github.com/fgdorais/lean4-random/actions/runs/51701300903",
- "time": "2026-12-25T01:25:15+00:00",
+ "sha": "d2a182a970c8e29ab4983709b49da794f2ac6737",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51701642946",
+ "time": "2026-12-25T01:27:41+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [
   {
@@ -22,6 +22,11 @@
   "Random.Compat.R",
   "Random.DiscardBlock",
   "Random.DiscardBlock.Ranlux",
+  "Random.Distribution.Normal",
+  "Random.Distribution.Ziggurat",
+  "Random.Distribution.Ziggurat.Julia",
+  "Random.Distribution.Ziggurat.NumPy",
+  "Random.Distribution.Ziggurat.Rust",
   "Random.Engine",
   "Random.Engine.ChaCha",
   "Random.Engine.DiscardBlock",
@@ -56,6 +61,8 @@
   "Random.Philox.Philox4",
   "Random.Python",
   "Random.R",
+  "Random.Sample.Choose",
+  "Random.Sample.Shuffle",
   "Random.Seed.InitByArray",
   "Random.Seed.SHA2",
   "Random.Seed.SeedSeq",
@@ -69,6 +76,7 @@
   "Random.Uniform.Float",
   "Random.Uniform.Int",
   "RandomTest",
+  "RandomTest.Distribution",
   "RandomTest.Engines",
   "RandomTest.Java",
   "RandomTest.MT19937",
@@ -83,8 +91,8 @@
   "RandomTest.Xoshiro"
  ],
  "declarations": {
-  "count": 3018,
-  "sha256": "d007cd49716407d7526cca2f5ac9df153ded731fc72126ca66eb231ecce7b0d0",
+  "count": 3110,
+  "sha256": "ddafcada535c38ef92c043c39cc922bfb95258e91d9fac932ecf4917815d8801",
   "file": "main.decls.txt"
  }
 }
