@@ -88,6 +88,8 @@ where
       let w := (1812433253 : UInt32) * (w ^^^ (w >>> 30)) + v.size.toUInt32
       loop w v (by simp only [v, UInt32Array.size_push]; lia)
 
+instance : Inhabited MT19937 := ⟨init⟩
+
 /-- Twisting step for one word, given the word, the next word and the middle word. -/
 @[inline] def mix (a b c : UInt32) : UInt32 :=
   let y := a &&& 0x80000000 ||| b &&& 0x7fffffff
@@ -143,6 +145,18 @@ def toState (s : MT19937) : State mt19937 := ⟨s.toVector.map UInt32.toBitVec, 
 
 /-- Convert from a generic `mt19937` state. -/
 def ofState (s : State mt19937) : MT19937 := ofVector (s.data.map UInt32.ofBitVec) s.index
+
+/-- The state in the form of the reference implementation: a block of 624 words and the position of
+the next output in it, `624` when the block is due to be twisted. See `State.toBlock`. -/
+def toBlock (s : MT19937) : Vector UInt32 624 × Nat :=
+  if s.index.val = 0 then (s.toVector, 624)
+  else ((s.update (624 - s.index.val)).toVector, s.index.val)
+
+/-- The state of the reference implementation with the block `block` at the position `pos`, as
+Python's `random.setstate`, NumPy's `state` setter, R's `.Random.seed` and libstdc++'s `operator>>`
+take it. See `State.ofBlock`. -/
+def ofBlock (block : Vector UInt32 624) (pos : Nat) : MT19937 :=
+  ofState (State.ofBlock (block.map UInt32.toBitVec) pos)
 
 /-! ### Agreement with the generic implementation -/
 
@@ -609,6 +623,8 @@ where
       let w := (6364136223846793005 : UInt64) * (w ^^^ (w >>> 62)) + v.size.toUInt64
       loop w v (by simp only [v, UInt64Array.size_push]; lia)
 
+instance : Inhabited MT19937_64 := ⟨init⟩
+
 /-- Twisting step for one word, given the word, the next word and the middle word. -/
 @[inline] def mix (a b c : UInt64) : UInt64 :=
   let y := a &&& 0xffffffff80000000 ||| b &&& 0x7fffffff
@@ -664,6 +680,17 @@ def toState (s : MT19937_64) : State mt19937_64 := ⟨s.toVector.map UInt64.toBi
 
 /-- Convert from a generic `mt19937_64` state. -/
 def ofState (s : State mt19937_64) : MT19937_64 := ofVector (s.data.map UInt64.ofBitVec) s.index
+
+/-- The state in the form of the reference implementation: a block of 312 words and the position of
+the next output in it, `312` when the block is due to be twisted. See `State.toBlock`. -/
+def toBlock (s : MT19937_64) : Vector UInt64 312 × Nat :=
+  if s.index.val = 0 then (s.toVector, 312) else ((s.update (312 - s.index.val)).toVector, s.index.val)
+
+/-- The state of the reference implementation with the block `block` at the position `pos`, as
+Python's `random.setstate`, NumPy's `state` setter, R's `.Random.seed` and libstdc++'s `operator>>`
+take it. See `State.ofBlock`. -/
+def ofBlock (block : Vector UInt64 312) (pos : Nat) : MT19937_64 :=
+  ofState (State.ofBlock (block.map UInt64.toBitVec) pos)
 
 /-! ### Agreement with the generic implementation -/
 

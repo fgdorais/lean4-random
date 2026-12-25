@@ -79,6 +79,17 @@ namespace Drand48
 /-- `srand48(seed)`: the 32 low bits of `seed` followed by `0x330E`. -/
 def srand48 (seed : UInt64) : Drand48 := .init ((seed &&& 0xffffffff) <<< 16 ||| 0x330E)
 
+/-- `seed48(seed16v)`: the state of the three 16-bit words of `seed16v`, least significant first.
+It also restores the multiplier and the increment that `lcong48` can change, which aren't supported
+here. -/
+def seed48 (seed16v : Vector UInt16 3) : Drand48 :=
+  .init (seed16v[0].toUInt64 ||| seed16v[1].toUInt64 <<< 16 ||| seed16v[2].toUInt64 <<< 32)
+
+/-- The three 16-bit words of the state, least significant first, as `seed48` returns those of the
+state before it. -/
+def getSeed48 (s : Drand48) : Vector UInt16 3 :=
+  #v[s.value.toUInt16, (s.value >>> 16).toUInt16, (s.value >>> 32).toUInt16]
+
 /-- The state before any call of `srand48`: `0x1234ABCD330E`. -/
 def init : Drand48 := LinearCongruential.Rand48.init
 

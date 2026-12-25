@@ -1,6 +1,7 @@
 module
 
 public import Random.Compat.Cpp
+public import Random.Compat.Cpp.State
 public import Random.Compat.Glibc
 public import Random.Compat.Java
 public import Random.Compat.Julia.Random

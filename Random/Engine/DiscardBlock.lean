@@ -72,6 +72,8 @@ structure State (cfg : Config) (σ : Type u) where
 /-- Adapt a base engine state; its next output starts a block. -/
 @[expose] def Config.ofEngine (cfg : Config) (e : σ) : State cfg σ := ⟨e, 0⟩
 
+instance [Inhabited σ] : Inhabited (State cfg σ) := ⟨cfg.ofEngine default⟩
+
 namespace State
 variable [Engine σ α]
 
