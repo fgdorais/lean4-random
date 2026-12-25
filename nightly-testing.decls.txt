@@ -984,6 +984,141 @@ Random.Normal.boxMuller	13960815198662824129
 Random.Normal.polar	14619350167108482704
 Random.Normal.quantile	14439825383489038388
 Random.Normal.ratioOfUniforms	17302543945031642113
+Random.NumPy.BitGenerator
+Random.NumPy.BitGenerator.bounded	15240579963468241284
+Random.NumPy.BitGenerator.boundedInt	15710099212115638279
+Random.NumPy.BitGenerator.casesOn
+Random.NumPy.BitGenerator.ctorIdx
+Random.NumPy.BitGenerator.interval	11983879769960081056
+Random.NumPy.BitGenerator.masked	8800700930875833159
+Random.NumPy.BitGenerator.mk
+Random.NumPy.BitGenerator.mk.noConfusion
+Random.NumPy.BitGenerator.next32
+Random.NumPy.BitGenerator.next64
+Random.NumPy.BitGenerator.nextDouble
+Random.NumPy.BitGenerator.noConfusion
+Random.NumPy.BitGenerator.noConfusionType
+Random.NumPy.BitGenerator.rec
+Random.NumPy.BitGenerator.recOn
+Random.NumPy.BitGenerator.standardExponential	2065460839483250851
+Random.NumPy.BitGenerator.standardNormal	2065460839483250851
+Random.NumPy.BitGenerator.word32	6553646832051670657
+Random.NumPy.BitGenerator.word64	6553646832051670657
+Random.NumPy.Buffered
+Random.NumPy.Buffered.buffer
+Random.NumPy.Buffered.casesOn
+Random.NumPy.Buffered.ctorIdx
+Random.NumPy.Buffered.engine
+Random.NumPy.Buffered.mk
+Random.NumPy.Buffered.mk.inj	5984055479085266991
+Random.NumPy.Buffered.mk.injEq	4140820813634737393
+Random.NumPy.Buffered.mk.noConfusion
+Random.NumPy.Buffered.mk.sizeOf_spec	17878640263667171740
+Random.NumPy.Buffered.noConfusion
+Random.NumPy.Buffered.noConfusionType
+Random.NumPy.Buffered.rec
+Random.NumPy.Buffered.recOn
+Random.NumPy.Generator
+Random.NumPy.Generator.bitGenerator
+Random.NumPy.Generator.bytes	6900440204404752316
+Random.NumPy.Generator.casesOn
+Random.NumPy.Generator.cdf	2192731808813804343
+Random.NumPy.Generator.choice	17555809546312711237
+Random.NumPy.Generator.choiceWeighted	4615438051708999347
+Random.NumPy.Generator.choiceWithoutReplacement	17655366910492400729
+Random.NumPy.Generator.ctorIdx
+Random.NumPy.Generator.exponential	3504357048708026040
+Random.NumPy.Generator.integers	9132764569209560461
+Random.NumPy.Generator.mk
+Random.NumPy.Generator.mk.inj	7915329683894504010
+Random.NumPy.Generator.mk.injEq	17674679434427188443
+Random.NumPy.Generator.mk.noConfusion
+Random.NumPy.Generator.mk.sizeOf_spec	14679595355966737419
+Random.NumPy.Generator.noConfusion
+Random.NumPy.Generator.noConfusionType
+Random.NumPy.Generator.normal	12797337662903761158
+Random.NumPy.Generator.permutation	4119531596369376703
+Random.NumPy.Generator.random	12052978859728686858
+Random.NumPy.Generator.rec
+Random.NumPy.Generator.recOn
+Random.NumPy.Generator.shuffle	4199634213840041788
+Random.NumPy.Generator.standardExponential	12052978859728686858
+Random.NumPy.Generator.standardNormal	12052978859728686858
+Random.NumPy.Generator.uniform	12797337662903761158
+Random.NumPy.MT19937
+Random.NumPy.MT19937.casesOn
+Random.NumPy.MT19937.ctorIdx
+Random.NumPy.MT19937.first
+Random.NumPy.MT19937.instBitGenerator
+Random.NumPy.MT19937.legacy	12455877587726636701
+Random.NumPy.MT19937.legacyArray	2763413739899408902
+Random.NumPy.MT19937.mk
+Random.NumPy.MT19937.mk.inj	13729071424599807235
+Random.NumPy.MT19937.mk.injEq	2866500304343893612
+Random.NumPy.MT19937.mk.noConfusion
+Random.NumPy.MT19937.mk.sizeOf_spec	1931286143451853967
+Random.NumPy.MT19937.mt
+Random.NumPy.MT19937.new	169089652044845507
+Random.NumPy.MT19937.next32	451519339106637950
+Random.NumPy.MT19937.noConfusion
+Random.NumPy.MT19937.noConfusionType
+Random.NumPy.MT19937.ofSeedSequence	16200984282111890460
+Random.NumPy.MT19937.rec
+Random.NumPy.MT19937.recOn
+Random.NumPy.MT19937.word	2103397666913471108
+Random.NumPy.PCG64
+Random.NumPy.PCG64.advance	7775184364295599920
+Random.NumPy.PCG64.jumped	9852586165295421189
+Random.NumPy.PCG64.new	2794493503411626787
+Random.NumPy.PCG64.next64	3601952104704900204
+Random.NumPy.PCG64.ofSeed	1911842119041546089
+Random.NumPy.PCG64.ofSeedSequence	14650534811758203388
+Random.NumPy.PCG64DXSM
+Random.NumPy.PCG64DXSM.advance	1869053513542608711
+Random.NumPy.PCG64DXSM.jumped	9729232985714267621
+Random.NumPy.PCG64DXSM.new	7104805424175534838
+Random.NumPy.PCG64DXSM.next64	7837621977381774579
+Random.NumPy.PCG64DXSM.ofSeed	6672648598999021902
+Random.NumPy.PCG64DXSM.ofSeedSequence	4660668116064560281
+Random.NumPy.Philox
+Random.NumPy.Philox.new	9067953174455432102
+Random.NumPy.Philox.ofKey	9944875115403814589
+Random.NumPy.Philox.ofSeedSequence	16585877060892983241
+Random.NumPy.RandomState
+Random.NumPy.RandomState.bitGenerator
+Random.NumPy.RandomState.bytes	1968810029818140501
+Random.NumPy.RandomState.casesOn
+Random.NumPy.RandomState.choice	4545796859267451142
+Random.NumPy.RandomState.choiceWeighted	2386488471899284644
+Random.NumPy.RandomState.ctorIdx
+Random.NumPy.RandomState.exponential	8846189264540870939
+Random.NumPy.RandomState.gauss
+Random.NumPy.RandomState.mk
+Random.NumPy.RandomState.mk.inj	8548993898293962460
+Random.NumPy.RandomState.mk.injEq	16119899275266107093
+Random.NumPy.RandomState.mk.noConfusion
+Random.NumPy.RandomState.mk.sizeOf_spec	7582936291383350413
+Random.NumPy.RandomState.new	12163099283676547122
+Random.NumPy.RandomState.noConfusion
+Random.NumPy.RandomState.noConfusionType
+Random.NumPy.RandomState.normal	13197687041101389582
+Random.NumPy.RandomState.ofArray	16198332930427452697
+Random.NumPy.RandomState.permutation	328364429890255280
+Random.NumPy.RandomState.randint	16029199150085851711
+Random.NumPy.RandomState.randomSample	867445388636528805
+Random.NumPy.RandomState.rec
+Random.NumPy.RandomState.recOn
+Random.NumPy.RandomState.shuffle	3625039059852479802
+Random.NumPy.RandomState.standardExponential	867445388636528805
+Random.NumPy.RandomState.standardNormal	867445388636528805
+Random.NumPy.RandomState.uniform	13197687041101389582
+Random.NumPy.SFC64
+Random.NumPy.SFC64.new	2141703667546826014
+Random.NumPy.SFC64.next64	18105620398662594535
+Random.NumPy.SFC64.ofSeedSequence	10110258805668597441
+Random.NumPy.defaultRng	856412320873544188
+Random.NumPy.instBitGeneratorBufferedOfEngineUInt64
+Random.NumPy.pcgJump	2398377018291684143
 Random.PCG.Config
 Random.PCG.Config.casesOn
 Random.PCG.Config.ctorIdx
