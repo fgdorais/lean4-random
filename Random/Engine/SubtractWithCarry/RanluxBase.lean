@@ -98,6 +98,8 @@ def ofState (s : State ranlux24_base) : Ranlux24Base :=
 the default seed `19780503`. -/
 def init (seed : UInt32 := 0) : Ranlux24Base := ofState (ranlux24_base.init seed.toNat)
 
+instance : Inhabited Ranlux24Base := ⟨init⟩
+
 theorem toState_init (seed : UInt32) : (init seed).toState = ranlux24_base.init seed.toNat :=
   toState_ofState _
 
@@ -255,6 +257,8 @@ def ofState (s : State ranlux48_base) : Ranlux48Base :=
 /-- Initialization given an optional seed, as for `std::ranlux48_base`; a seed of `0` stands for
 the default seed `19780503`. -/
 def init (seed : UInt64 := 0) : Ranlux48Base := ofState (ranlux48_base.init seed.toNat)
+
+instance : Inhabited Ranlux48Base := ⟨init⟩
 
 theorem toState_init (seed : UInt64) : (init seed).toState = ranlux48_base.init seed.toNat :=
   toState_ofState _

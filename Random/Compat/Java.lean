@@ -59,6 +59,16 @@ namespace Random
 /-- `new Random(seed)` and `setSeed(seed)`: the seed is `(seed ^ 0x5DEECE66D) & (2⁴⁸ - 1)`. -/
 def new (seed : Int64) : Random := ⟨.init (seed.toUInt64 ^^^ multiplier), none⟩
 
+/-- The random generator with the private fields `seed` (the low 48 bits of `seed`),
+`nextNextGaussian` and `haveNextNextGaussian`, which Java serializes, with `nextNextGaussian =
+some x` when `haveNextNextGaussian` and `none` otherwise. Unlike `new`, this doesn't scramble
+`seed`. -/
+def ofState (seed : UInt64) (nextNextGaussian : Option Float := none) : Random :=
+  ⟨.init seed, nextNextGaussian⟩
+
+/-- The private fields `seed` and `nextNextGaussian`: see `ofState`. -/
+def toState (s : Random) : UInt64 × Option Float := (s.lcg.value, s.nextNextGaussian)
+
 instance : Inhabited Random := ⟨new 0⟩
 
 /-- `next(bits)`: one step of the generator, returning the high `bits` bits of the new 48-bit seed,

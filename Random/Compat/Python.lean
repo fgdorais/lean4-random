@@ -78,6 +78,18 @@ def seedBytes (a : ByteArray) : Random :=
 /-- `random.seed(a)` for a `str` `a`: `seedBytes` of its UTF-8 encoding. -/
 def seedString (a : String) : Random := seedBytes a.toUTF8
 
+/-- `random.setstate((3, key + (pos,), gaussNext))`: the 624 words and the position of the state
+of the reference implementation (see `MersenneTwister.MT19937.ofBlock`), and the next value of
+`gauss`, `None` for `none`. -/
+def setstate (key : Vector UInt32 624) (pos : Nat) (gaussNext : Option Float := none) : Random :=
+  ⟨.ofBlock key pos, gaussNext⟩
+
+/-- `random.getstate()`: the 624 words, the position and the next value of `gauss`, as for
+`setstate`. -/
+def getstate (s : Random) : Vector UInt32 624 × Nat × Option Float :=
+  let (key, pos) := s.mt.toBlock
+  (key, pos, s.gaussNext)
+
 instance : Inhabited Random := ⟨seed 0⟩
 
 /-- The next 32-bit word of the Mersenne Twister. -/

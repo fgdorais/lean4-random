@@ -75,6 +75,21 @@ def setSeed (seed : Int) : RNG :=
   let x := scramble (seed % 2 ^ 32).toNat.toUInt32 51
   ⟨MT19937.ofVector ⟨fill x #[] 624, size_fill ..⟩ 0⟩
 
+/-- The RNG with the seed vector `.Random.seed`, for the kind `"Mersenne-Twister"`: the kind code
+(`10403` for the default kinds), the position `mti` and the 624 words of the state of the reference
+implementation (see `MersenneTwister.MT19937.ofBlock`), as R's signed integers. The kind code is
+ignored. As in R, `mti ≤ 0` counts as `624`. R reseeds the generator for `mti = 625`, and when all
+the words are `0`, which this doesn't do. -/
+def ofRandomSeed (seed : Vector Int32 626) : RNG :=
+  let pos := if seed[1] ≤ 0 then 624 else seed[1].toNatClampNeg
+  ⟨.ofBlock (Vector.ofFn fun i => seed[i.val + 2].toUInt32) pos⟩
+
+/-- The seed vector `.Random.seed` of the RNG, with the kind code `kind`: see `ofRandomSeed`. -/
+def randomSeed (s : RNG) (kind : Int32 := 10403) : Vector Int32 626 :=
+  let (key, pos) := s.mt.toBlock
+  Vector.ofFn fun i =>
+    if h : 2 ≤ i.val then key[i.val - 2].toInt32 else if i.val = 0 then kind else pos.toInt32
+
 instance : Inhabited RNG := ⟨setSeed 0⟩
 
 /-- `unif_rand()`: a uniform number in `(0, 1)`, the next 32-bit word times `2⁻³²`, with `0`

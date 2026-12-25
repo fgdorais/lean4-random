@@ -135,6 +135,51 @@ where
       let x := x ^^^ x <<< t &&& c
       x ^^^ x >>> l
 
+/-- The state in the form of the reference implementation, of Python's `random.getstate()`, of
+NumPy, of R and of libstdc++: a block of `n` words and a position `pos`. The reference
+implementation twists the whole block at once and then outputs its words in order: the next output
+is the word at `pos`, tempered, and `pos = n` means that the block is due to be twisted.
+
+The state `s` keeps instead the last `n` words, with the oldest one at `s.index`, and twists one
+word for each output. The block is the state after twisting the words from `s.index` to the end. -/
+def State.toBlock (s : State cfg) : Vector (BitVec cfg.wordSize) cfg.stateSize × Nat :=
+  if s.index.val = 0 then (s.data, cfg.stateSize)
+  else ((s.update (cfg.stateSize - s.index.val)).data, s.index.val)
+
+/-- The state of the reference implementation with the block `block` at the position `pos`: the
+inverse of `State.toBlock`. For `pos ≥ n`, this is the block itself at index `0`. Otherwise, the
+words of the block from `pos` on are untwisted to the words that they were twisted from.
+
+This is exact for every block that the generator reaches by twisting, which covers the states of
+Python, R and C++ after any number of outputs. The reference implementation can also hold a block
+that no twist gives, such as that of NumPy's `SeedSequence` seeding at position `n - 1`: the twist
+of the last word depends on the new first word, so only the outputs before the last word agree for
+such a block. `NumPy.MT19937` keeps those words apart instead.
+
+The untwisting needs the top bit of `cfg.xorMask` and `2 ≤ cfg.shiftSize`, as for `mt19937` and
+`mt19937_64`. The low bits of the word at `pos` don't enter any output, and they are those of the
+untwisted word if `0 < pos`, and of the block if `pos = 0`. -/
+def State.ofBlock (block : Vector (BitVec cfg.wordSize) cfg.stateSize) (pos : Nat) : State cfg :=
+  if h : pos < cfg.stateSize then ⟨loop block cfg.stateSize (Nat.le_refl _), ⟨pos, h⟩⟩
+  else ⟨block, 0, cfg.zero_lt_stateSize⟩
+where
+  /-- Untwist the words below `k` from the block, from the top down. The twist of the word at `k`
+  gives the top bit of its old word and the low bits of the next old word. -/
+  loop (p : Vector (BitVec cfg.wordSize) cfg.stateSize) :
+      (k : Nat) → k ≤ cfg.stateSize → Vector (BitVec cfg.wordSize) cfg.stateSize
+    | 0, _ => p
+    | k + 1, hk =>
+      if k + 1 < pos then p else
+        have hm := cfg.shiftSize.is_lt
+        let mid := if h : k + cfg.shiftSize.val < cfg.stateSize then p[k + cfg.shiftSize.val]
+          else block[k + cfg.shiftSize.val - cfg.stateSize]
+        let g := block[k] ^^^ mid
+        let y := if g.msb then (g ^^^ cfg.xorMask) <<< 1 ||| 1 else g <<< 1
+        let p := if pos ≤ k then p.set k (y &&& cfg.uMask ||| p[k] &&& cfg.lMask) else p
+        let p := if h : k + 1 < cfg.stateSize then
+          p.set (k + 1) (p[k + 1] &&& cfg.uMask ||| y &&& cfg.lMask) else p
+        loop p k (by lia)
+
 instance (cfg) : Std.Stream (State cfg) (BitVec cfg.wordSize) where
   next? s := s.next
 
