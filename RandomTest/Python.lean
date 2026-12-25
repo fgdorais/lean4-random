@@ -29,6 +29,8 @@ private def take' (f : Random → α × Random) (s : Random) : Nat → List α �
 #guard (take Random.random (.seed 42) 3).map Float.toBits ==
   [4603934664127807685, 4582866080794091616, 4598626107660798428]
 #guard take (·.getrandbits 32) (.seed (2 ^ 100 + 12345)) 3 == [1910715478, 278772827, 1297592944]
+#guard (Random.seedString "hello").random.1.toBits == 0x3fd6a441bebd6e04
+#guard (Random.seedBytes ⟨#[0x00, 0xff, 0x61, 0x62]⟩).random.1.toBits == 0x3fd07d7a3ce2a754
 #guard take (·.randint 1 6) (.seed (-7)) 10 == [3, 2, 4, 6, 1, 1, 5, 1, 3, 5]
 #guard ((Random.seed 42).shuffle (Array.range 10)).1 == #[7, 3, 2, 8, 5, 6, 9, 4, 0, 1]
 #guard
