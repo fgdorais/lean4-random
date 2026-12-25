@@ -28,6 +28,11 @@ Random.ChaCha.wordPos	16584182563095140961
 Random.ChaCha12
 Random.ChaCha20
 Random.ChaCha8
+Random.Choose.bisectRight	10349781625697963376
+Random.Choose.cumulativeSums	2192731808813804343
+Random.Choose.floyd	9218224050155338103
+Random.Choose.pool	9218224050155338103
+Random.Choose.rejection	9218224050155338103
 Random.DiscardBlock.Config
 Random.DiscardBlock.Config
 Random.DiscardBlock.Config.blockSize
@@ -858,6 +863,10 @@ Random.MersenneTwister.mt19937
 Random.MersenneTwister.mt19937
 Random.MersenneTwister.mt19937_64
 Random.MersenneTwister.mt19937_64
+Random.Normal.boxMuller	13960815198662824129
+Random.Normal.polar	14619350167108482704
+Random.Normal.quantile	14439825383489038388
+Random.Normal.ratioOfUniforms	17302543945031642113
 Random.PCG.Config
 Random.PCG.Config.casesOn
 Random.PCG.Config.ctorIdx
@@ -1574,6 +1583,10 @@ Random.SeedSequence.recOn
 Random.SeedSequence.spawn	86087278879302256
 Random.SeedSequence.spawnKey
 Random.SeedSequence.words	2137980011352466846
+Random.Shuffle.fisherYates	1868541589407721284
+Random.Shuffle.fisherYatesUp	8804615489989679107
+Random.Shuffle.insideOut	13985323837574945571
+Random.Shuffle.sattolo	13985323837574945571
 Random.ShuffleOrder.Config
 Random.ShuffleOrder.Config
 Random.ShuffleOrder.Config.casesOn
@@ -2134,6 +2147,52 @@ Random.Xoshiro.xoshiro256
 Random.Xoshiro.xoshiro256p
 Random.Xoshiro.xoshiro256pp
 Random.Xoshiro.xoshiro256ss
+Random.Ziggurat.FloatTables
+Random.Ziggurat.FloatTables.casesOn
+Random.Ziggurat.FloatTables.ctorIdx
+Random.Ziggurat.FloatTables.f	12988343113625139738
+Random.Ziggurat.FloatTables.fBits
+Random.Ziggurat.FloatTables.mk
+Random.Ziggurat.FloatTables.mk.inj	12528645009255527381
+Random.Ziggurat.FloatTables.mk.injEq	13838264424140316433
+Random.Ziggurat.FloatTables.mk.noConfusion
+Random.Ziggurat.FloatTables.mk.sizeOf_spec	9627555572353370568
+Random.Ziggurat.FloatTables.noConfusion
+Random.Ziggurat.FloatTables.noConfusionType
+Random.Ziggurat.FloatTables.r
+Random.Ziggurat.FloatTables.rec
+Random.Ziggurat.FloatTables.recOn
+Random.Ziggurat.FloatTables.x	12988343113625139738
+Random.Ziggurat.FloatTables.xBits
+Random.Ziggurat.IntTables
+Random.Ziggurat.IntTables.casesOn
+Random.Ziggurat.IntTables.ctorIdx
+Random.Ziggurat.IntTables.f	1192367912903163978
+Random.Ziggurat.IntTables.fBits
+Random.Ziggurat.IntTables.invR
+Random.Ziggurat.IntTables.k
+Random.Ziggurat.IntTables.mk
+Random.Ziggurat.IntTables.mk.inj	5979413809092115965
+Random.Ziggurat.IntTables.mk.injEq	4056613922080338203
+Random.Ziggurat.IntTables.mk.noConfusion
+Random.Ziggurat.IntTables.mk.sizeOf_spec	14382222170491637640
+Random.Ziggurat.IntTables.noConfusion
+Random.Ziggurat.IntTables.noConfusionType
+Random.Ziggurat.IntTables.r
+Random.Ziggurat.IntTables.rec
+Random.Ziggurat.IntTables.recOn
+Random.Ziggurat.IntTables.w	1192367912903163978
+Random.Ziggurat.IntTables.wBits
+Random.Ziggurat.floatZiggurat	12807163469253158454
+Random.Ziggurat.intExponential	800767226342142569
+Random.Ziggurat.intNormal	17429838843582567645
+Random.Ziggurat.juliaExponential	8123922598508330450
+Random.Ziggurat.juliaNormal	8123922598508330450
+Random.Ziggurat.normalTail	11658741516333971227
+Random.Ziggurat.numpyExponential	8123922598508330450
+Random.Ziggurat.numpyNormal	8123922598508330450
+Random.Ziggurat.rustExponential	3910193697868791363
+Random.Ziggurat.rustNormal	3910193697868791363
 Random.instBEqSFC64
 Random.instBEqSFC64.beq	9045347963648408319
 Random.instBEqSplitMix64
