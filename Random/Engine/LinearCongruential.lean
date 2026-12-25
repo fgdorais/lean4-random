@@ -14,7 +14,8 @@ public section
 Generic implementation of linear congruential generators `x ↦ (a * x + c) % m`, following
 `std::linear_congruential_engine` from C++ [rand.eng.lcong]: the output is the new state. The
 configurations `minstd_rand0` and `minstd_rand` agree with `std::minstd_rand0` and
-`std::minstd_rand`, the "minimal standard" generators of Park and Miller (1988, 1993). A
+`std::minstd_rand`, the "minimal standard" generators of Park and Miller (1988, 1993), and
+`rand48` is the 48-bit generator of POSIX's `drand48` and Java's `java.util.Random`. A
 `Std.Stream` interface is provided.
 
 Use `minstd_rand.init seed` to create a generator; if omitted, the C++ default seed `1` is used.
@@ -121,5 +122,16 @@ increment `0`, modulo the Mersenne prime `2 ^ 31 - 1`. -/
 /-- Configuration of `std::minstd_rand`: Park, Miller and Stockmeyer's revised multiplier
 `48271`. -/
 @[expose] def minstd_rand : Config := minstd 48271
+
+/-- Configuration of the 48-bit generator `x ↦ (0x5DEECE66D * x + 11) % 2 ^ 48` of the POSIX
+`drand48` family and Java's `java.util.Random`, with the default seed of `drand48`. -/
+@[expose] def rand48 : Config where
+  wordSize := 48
+  modulus := 2 ^ 48
+  zero_lt_modulus := by decide
+  modulus_le := by decide
+  multiplier := 0x5DEECE66D
+  increment := 11
+  defaultSeed := 0x1234ABCD330E
 
 end Random.LinearCongruential
