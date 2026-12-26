@@ -2,15 +2,15 @@
  "schema": 1,
  "repo": "fgdorais/lean4-random",
  "branch": "main",
- "sha": "d9eebbdfe0a4d359a4504a4c6ca3830f414c7732",
- "run": "https://github.com/fgdorais/lean4-random/actions/runs/51764758459",
- "time": "2026-12-25T09:43:15+00:00",
+ "sha": "fa0663a3256ce989f500bd59dd3e862eae5686cc",
+ "run": "https://github.com/fgdorais/lean4-random/actions/runs/51995198032",
+ "time": "2026-12-26T19:15:42+00:00",
  "toolchain": "leanprover/lean4:v4.38.0-rc2",
  "packages": [
   {
    "name": "\u00ablean4-scalar-arrays\u00bb",
    "url": "https://github.com/fgdorais/lean4-scalar-arrays",
-   "rev": "710f2b60d93cd5f01855f5ff252a99d47e0ad6ed",
+   "rev": "d794a6679c5c803b32b5aaa80a5cdb10db886289",
    "inputRev": "main",
    "subDir": null
   }
@@ -32,8 +32,6 @@
   "Random.Compat.Rust.Generators",
   "Random.Compat.Rust.Rng",
   "Random.Compat.Rust.RngExt",
-  "Random.DiscardBlock",
-  "Random.DiscardBlock.Ranlux",
   "Random.Distribution.Normal",
   "Random.Distribution.Ziggurat",
   "Random.Distribution.Ziggurat.Julia",
@@ -62,17 +60,6 @@
   "Random.Engine.SubtractWithCarry.RanluxBase",
   "Random.Engine.Xoshiro",
   "Random.Engine.Xoshiro.PlusPlus",
-  "Random.IndependentBits",
-  "Random.Java",
-  "Random.LinearCongruential",
-  "Random.LinearCongruential.MinStd",
-  "Random.MersenneTwister",
-  "Random.MersenneTwister.InitByArray",
-  "Random.MersenneTwister.MT19937",
-  "Random.Philox",
-  "Random.Philox.Philox4",
-  "Random.Python",
-  "Random.R",
   "Random.Sample.Choose",
   "Random.Sample.Shuffle",
   "Random.Seed.InitByArray",
@@ -80,10 +67,6 @@
   "Random.Seed.SeedSeq",
   "Random.Seed.SeedSequence",
   "Random.Seed.SplitMix",
-  "Random.ShuffleOrder",
-  "Random.ShuffleOrder.KnuthB",
-  "Random.SubtractWithCarry",
-  "Random.SubtractWithCarry.RanluxBase",
   "Random.Uniform.Bits",
   "Random.Uniform.Float",
   "Random.Uniform.Int",
@@ -109,8 +92,8 @@
   "RandomTest.Xoshiro"
  ],
  "declarations": {
-  "count": 3807,
-  "sha256": "33d002c8b2f8558fe31b380bf6a9cb160bd79cd1ac7ebd52ac2b93379e7a55bb",
+  "count": 2728,
+  "sha256": "36d53db074ee9cd2eff729c9215bca1770011f772b1eb8eef587a2b93324794e",
   "file": "main.decls.txt"
  }
 }
